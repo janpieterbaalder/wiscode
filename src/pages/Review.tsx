@@ -6,7 +6,7 @@ import { canCheck, grade, shuffledOrder, type Response } from '../lib/grade';
 import { ChoiceView, InputView, OrderView } from '../steps/QuestionViews';
 import { Md } from '../components/Md';
 import { Widget } from '../widgets';
-import { IconCheckCircle, IconAlert } from '../components/Icons';
+import { IconCheckCircle, IconAlert, IconClose } from '../components/Icons';
 import { TopBar } from './Home';
 
 function initial(card: Card): Response {
@@ -131,13 +131,13 @@ function Session({ cards, onEnd }: { cards: Card[]; onEnd: () => void }) {
   return (
     <div className="player">
       <div className="player-top">
-        <button className="iconbtn" onClick={onEnd} aria-label="Stoppen">✕</button>
+        <button className="iconbtn" onClick={onEnd} aria-label="Stoppen"><IconClose /></button>
         <div className="progress">{cards.map((_, k) => <i key={k} className={k < i ? 'on' : k === i ? 'cur' : ''} />)}</div>
         <span className="tiny muted" style={{ minWidth: 40, textAlign: 'right', fontWeight: 600 }}>{i + 1}/{cards.length}</span>
       </div>
       <div className="player-body">
         <div className="muted small" style={{ fontWeight: 600, marginTop: 6 }}>{c?.title} · {allLessons.find((l) => l.lesson.id === card.lessonId)?.lesson.title}</div>
-        {step.title && <h2 className="step-title">{step.title}</h2>}
+        {step.title && <h2 className="step-title"><Md src={step.title} inline /></h2>}
         {step.body && <Md src={step.body} />}
         {step.widget && <Widget spec={step.widget} />}
         {step.kind === 'choice' && <ChoiceView step={step} value={r as number[]} onChange={setR} checked={status !== 'idle'} />}

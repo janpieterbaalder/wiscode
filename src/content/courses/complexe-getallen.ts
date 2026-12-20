@@ -51,7 +51,7 @@ Sleep in de figuur $z$ en $w$; de zwarte pijl is hun **product**. Daar komen we 
           title: 'Vermenigvuldigen',
           body: `Vermenigvuldig haakjes uit zoals altijd, en vervang $i^2$ door $-1$:
 
-$$(a + bi)(c + di) = ac + adi + bci + bd\\,i^2 = (ac - bd) + (ad + bc)i.$$`,
+$$\\begin{aligned} (a + bi)(c + di) &= ac + adi + bci + bd\\,i^2 \\\\ &= (ac - bd) + (ad + bc)i. \\end{aligned}$$`,
         },
         {
           kind: 'input',
@@ -164,7 +164,7 @@ Nu het verrassende: vermenigvuldig je twee complexe getallen, dan **vermenigvuld
           title: 'De verdubbelingsformules gratis',
           body: `Waarom tellen de hoeken op? Vermenigvuldig twee getallen op de eenheidscirkel:
 
-$$(\\cos a + i\\sin a)(\\cos b + i\\sin b) = (\\cos a\\cos b - \\sin a\\sin b) + i(\\sin a\\cos b + \\cos a\\sin b).$$
+$$\\begin{aligned} &(\\cos a + i\\sin a)(\\cos b + i\\sin b) \\\\ &\\quad = (\\cos a\\cos b - \\sin a\\sin b) \\\\ &\\qquad + i(\\sin a\\cos b + \\cos a\\sin b). \\end{aligned}$$
 
 Rechts staan precies de **somformules** uit de goniometrie: $\\cos(a + b)$ en $\\sin(a + b)$. Wie complex kan vermenigvuldigen, hoeft die formules nooit meer uit het hoofd te leren.
 

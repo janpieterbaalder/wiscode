@@ -30,7 +30,11 @@ De **deelsommen** zijn $\\tfrac12, \\tfrac34, \\tfrac78, \\tfrac{15}{16}, \\ldot
           title: 'De meetkundige reeks',
           body: `Een reeks waarin elke term $r$ keer de vorige is, heet **meetkundig**. Truc: noem de som $S$ en trek $rS$ ervan af.
 
-$$\\begin{aligned} S &= 1 + r + r^2 + r^3 + \\cdots \\\\ rS &= \\phantom{1 + {}} r + r^2 + r^3 + \\cdots \\\\ S - rS &= 1 \\end{aligned} \\qquad\\Rightarrow\\qquad \\sum_{k=0}^{\\infty} r^k = \\frac{1}{1 - r} \\quad (|r| < 1).$$
+$$\\begin{aligned} S &= 1 + r + r^2 + \\cdots \\\\ rS &= \\phantom{1 + {}} r + r^2 + \\cdots \\\\ S - rS &= 1 \\end{aligned}$$
+
+Dus
+
+$$\\sum_{k=0}^{\\infty} r^k = \\frac{1}{1 - r} \\qquad (|r| < 1).$$
 
 Voor $|r| \\geq 1$ groeien de termen niet naar nul en is er geen som. Hieronder zie je de deelsommen als veeltermen in $x$, tegen de functie $\\frac1{1-x}$. Buiten $|x| < 1$ waaieren ze uit.`,
           widget: { type: 'taylor', props: { fn: 'geo', n0: 4 } },

@@ -108,7 +108,9 @@ def van_binair(s):
 
 Vrijwel elke computer gebruikt daarom **two's complement**: het linkerbit telt niet als $+2^{n-1}$ maar als $-2^{n-1}$. Bij 8 bits:
 
-$$11111111_2 = -128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = -1.$$
+$$11111111_2 = -128 + 127 = -1,$$
+
+want de zeven andere bits zijn samen $64 + 32 + \\cdots + 1 = 127$.
 
 Zet de schakelaar op *two's complement* en speel met de bits.`,
           widget: { type: 'bits', props: { n: 8, signed0: true, start: 251 } },

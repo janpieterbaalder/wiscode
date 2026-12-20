@@ -156,7 +156,7 @@ function Player({ lessonId }: { lessonId: string }) {
       </div>
       <div className="player-body">
         {idx === 0 && <div className="muted small" style={{ fontWeight: 600, marginTop: 6 }}>{course.title}</div>}
-        <h2 className="step-title">{step.title ?? (idx === 0 ? lesson.title : defaultTitle(step))}</h2>
+        <h2 className="step-title"><Md src={step.title ?? (idx === 0 ? lesson.title : defaultTitle(step))} inline /></h2>
         {step.body && <Md src={step.body} />}
         {step.widget && <Widget spec={step.widget} />}
         {step.kind === 'choice' && <ChoiceView step={step} value={st.r as number[]} onChange={(v) => patch(idx, { r: v })} checked={st.status !== 'idle'} />}

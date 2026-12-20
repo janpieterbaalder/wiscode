@@ -13,7 +13,8 @@ export interface RunResult {
 }
 
 const PYODIDE_VERSION = '0.29.5';
-const PYODIDE_URL = `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
+// Overschrijfbaar met VITE_PYODIDE_URL, bijvoorbeeld om Pyodide zelf te hosten.
+const PYODIDE_URL: string = import.meta.env.VITE_PYODIDE_URL || `https://cdn.jsdelivr.net/pyodide/v${PYODIDE_VERSION}/full/`;
 
 // ---------------- JavaScript ----------------
 

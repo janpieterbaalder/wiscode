@@ -138,7 +138,7 @@ def kgv(a, b):
 
 We schrijven $a \\equiv b \\pmod n$ (spreek uit: *$a$ is congruent met $b$ modulo $n$*) als $a$ en $b$ dezelfde rest geven bij deling door $n$ — oftewel: als $n$ een deler is van $a - b$.
 
-$$14 \\equiv 2 \\pmod{12}, \\qquad 100 \\equiv 1 \\pmod{9}, \\qquad -1 \\equiv 6 \\pmod 7.$$`,
+$$\\begin{gathered} 14 \\equiv 2 \\pmod{12} \\\\ 100 \\equiv 1 \\pmod{9} \\\\ -1 \\equiv 6 \\pmod 7 \\end{gathered}$$`,
         },
         {
           kind: 'input',

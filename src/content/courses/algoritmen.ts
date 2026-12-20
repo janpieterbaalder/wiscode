@@ -37,7 +37,11 @@ Het maximum van een lijst vinden kost $n - 1$ vergelijkingen: elke waarde moet j
           title: 'De O-notatie',
           body: `We schrijven $f(n) = O(g(n))$ als $f$ voor grote $n$ hooguit een constante keer $g$ is:
 
-$$f(n) = O(g(n)) \\iff \\text{er zijn } C, n_0 \\text{ met } f(n) \\leq C\\,g(n) \\text{ voor alle } n \\geq n_0.$$
+$$f(n) = O(g(n))$$
+
+als er constanten $C$ en $n_0$ bestaan met
+
+$$f(n) \\leq C\\,g(n) \\quad \\text{voor alle } n \\geq n_0.$$
 
 Constanten en lagere termen vallen weg: $3n^2 + 100n + 7 = O(n^2)$. Dat is geen slordigheid maar het hele punt: voor grote $n$ wint de hoogste orde altijd.
 
@@ -472,9 +476,9 @@ Vul een tabel van $M(0)$ tot $M(\\text{bedrag})$ van klein naar groot.`,
 
 Laat $D(i, j)$ de afstand zijn tussen de eerste $i$ letters van $a$ en de eerste $j$ letters van $b$. Kijk naar de laatste letters:
 
-$$D(i, j) = \\min\\begin{cases} D(i - 1, j) + 1 & \\text{(verwijder)} \\\\ D(i, j - 1) + 1 & \\text{(voeg in)} \\\\ D(i - 1, j - 1) + [a_i \\neq b_j] & \\text{(vervang of behoud)} \\end{cases}$$
+$$D(i, j) = \\min\\begin{cases} D(i - 1, j) + 1 \\\\ D(i, j - 1) + 1 \\\\ D(i - 1, j - 1) + [a_i \\neq b_j] \\end{cases}$$
 
-met $D(i, 0) = i$ en $D(0, j) = j$.`,
+De drie regels zijn: letter $a_i$ **verwijderen**, letter $b_j$ **invoegen**, of $a_i$ **vervangen** door $b_j$ (gratis als ze al gelijk zijn). Begin met $D(i, 0) = i$ en $D(0, j) = j$.`,
         },
         {
           kind: 'input',
