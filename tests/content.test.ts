@@ -69,12 +69,27 @@ for (const { lesson, course } of allLessons) {
       });
     });
     it('rendert alle wiskunde zonder fouten', () => {
-      for (const s of lesson.steps) for (const t of texts(s)) for (const m of mathSegments(t)) {
+      for (const s of lesson.steps) for (const t of [lesson.summary, ...texts(s)]) for (const m of mathSegments(t)) {
         expect(() => katex.renderToString(m.tex, { displayMode: m.display, throwOnError: true, strict: 'ignore' }), `${lesson.id}: ${m.tex}`).not.toThrow();
       }
     });
   });
 }
+
+describe('cursusteksten', () => {
+  it('rendert wiskunde in beschrijvingen en geplande lessen', () => {
+    for (const c of courses) {
+      for (const t of [c.title, c.tagline, c.description, ...(c.planned ?? []).flatMap((p) => [p.title, p.summary])]) {
+        for (const m of mathSegments(t)) {
+          expect(() => katex.renderToString(m.tex, { displayMode: m.display, throwOnError: true, strict: 'ignore' }), `${c.id}: ${m.tex}`).not.toThrow();
+        }
+      }
+    }
+  });
+  it('elke cursus heeft lessen of geplande lessen', () => {
+    for (const c of courses) expect(c.lessons.length + (c.planned?.length ?? 0), c.id).toBeGreaterThan(0);
+  });
+});
 
 // ---------- code-oefeningen ----------
 

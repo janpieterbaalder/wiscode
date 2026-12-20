@@ -27,7 +27,7 @@ export function CoursePage({ id }: { id: string }) {
         <div>
           <div className="kicker"><span>{c.track === 'wiskunde' ? 'Wiskunde' : 'Code'}</span><span style={{ color: 'var(--ink-3)' }}>·</span><span style={{ color: 'var(--ink-2)' }}><Level level={c.level} /></span></div>
           <h1>{c.title}</h1>
-          <p className="desc">{c.description}</p>
+          <p className="desc"><Md src={c.description} inline /></p>
           <div className="facts">
             <span><b>{c.lessons.length}</b>lessen</span>
             <span><b>{exercises}</b>oefeningen</span>
@@ -67,7 +67,7 @@ export function CoursePage({ id }: { id: string }) {
             <span className="node">{c.lessons.length + i + 1}</span>
             <div className="row">
               <div className="lt">{p.title}</div>
-              <div className="ls">{p.summary}</div>
+              <div className="ls"><Md src={p.summary} inline /></div>
               <div className="lm">In ontwikkeling</div>
             </div>
           </li>
