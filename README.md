@@ -4,14 +4,15 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 
 ## Wat er in zit
 
-**14 cursussen met 77 lessen en 563 oefeningen** (en 24 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
+**15 cursussen met 84 lessen en 614 oefeningen** (en 23 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
 
 | Wiskunde | Code |
 |---|---|
 | Rekenen vanaf nul — getallenlijn, breuken, procenten, machten | Programmeren in Python |
 | Algebra vanaf nul — letters, vergelijkingen, lijnen, parabolen | Hoe een computer rekent — bits, two's complement, IEEE 754, poorten |
-| Fundamenten — priemgetallen, breuken, machten, functies | Algoritmen — O-notatie, zoeken, sorteren, recursie, DP, grafen |
-| Logica, bewijs en grafen — waarheidstabellen, inductie, Euler | Machine learning vanaf nul — tot backpropagation |
+| Meetkunde en goniometrie — hoeken, Pythagoras, sinus, de aarde meten | Algoritmen — O-notatie, zoeken, sorteren, recursie, DP, grafen |
+| Fundamenten — priemgetallen, breuken, machten, functies | Machine learning vanaf nul — tot backpropagation |
+| Logica, bewijs en grafen — waarheidstabellen, inductie, Euler | |
 | Analyse — limieten, afgeleiden, integralen, integratietechnieken | |
 | Lineaire algebra als meetkunde — van vectoren tot SVD | |
 | Getaltheorie en cryptografie — tot RSA | |
@@ -19,7 +20,7 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 | Complexe getallen — Euler, Mandelbrot | |
 | Oneindige reeksen en Fourier — Taylor, Parseval, DFT | |
 
-Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (42 widgets), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (65) die in de browser draaien en automatisch getest worden.
+Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (48 widgets), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (66) die in de browser draaien en automatisch getest worden.
 
 Verder: herhaling met gespreide herhaling (Leitner), een Lab met code-speeltuin en functieplotter, zoeken, voortgang, reeksen en XP, licht/donker thema. Alles werkt zonder account; voortgang staat in `localStorage`.
 

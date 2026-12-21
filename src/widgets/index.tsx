@@ -15,6 +15,7 @@ const groups: Record<Group, Loader> = {
   algo: () => import('./algo'),
   computer: () => import('./computer'),
   ml: () => import('./ml'),
+  meetkunde: () => import('./meetkunde'),
 };
 
 
