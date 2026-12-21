@@ -1,11 +1,630 @@
-import type { Course } from '../../types';
+import type { Course, Lesson } from '../../types';
+
+const stelsels: Lesson = {
+  id: 'la-stelsels',
+  title: 'Stelsels en de veegmethode',
+  summary: 'Meerdere vergelijkingen tegelijk oplossen door rijen te vegen — en zien wanneer het niet kan.',
+  minutes: 14,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Twee vergelijkingen, twee onbekenden',
+      body: `Twee koffie en een koek kosten $7$ euro. Eén koffie en een koek kosten $4$ euro. Met $x$ voor de koffie en $y$ voor de koek:
+
+$$\\begin{aligned} 2x + y &= 7 \\\\ x + y &= 4 \\end{aligned}$$
+
+Trek de tweede regel van de eerste af: de koek valt weg en er blijft $x = 3$ over.`,
+    },
+    {
+      kind: 'input',
+      question: 'Een koffie kost $3$ euro. Wat kost de koek, als $x + y = 4$?',
+      mode: 'number',
+      answer: 1,
+      unit: 'euro',
+      explain: '$3 + y = 4$, dus $y = 1$. Controle in de eerste vergelijking: $2 \\cdot 3 + 1 = 7$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Elke vergelijking is een lijn',
+      body: `De punten $(x, y)$ die aan $2x + y = 7$ voldoen, vormen een rechte lijn. Net zo voor $x + y = 4$. Een oplossing van **beide** ligt op beide lijnen: het snijpunt $(3, 1)$.
+
+Klik op *Volgende stap*. De lijnen draaien, maar het snijpunt blijft staan.`,
+      widget: { type: 'gauss', props: { rows: [[2, 1, 7], [1, 1, 4]] } },
+    },
+    {
+      kind: 'learn',
+      title: 'Drie veilige bewerkingen',
+      body: `Met deze drie **rijoperaties** veranderen de oplossingen nooit:
+
+1. twee vergelijkingen van plaats wisselen;
+2. een vergelijking met een getal $\\neq 0$ vermenigvuldigen;
+3. een veelvoud van één vergelijking bij een andere optellen.
+
+Waarom veilig? Elke stap kun je terugdraaien. Wat vóór de stap een oplossing was, is het erna ook, en andersom.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Welke bewerking is **niet** veilig?',
+      options: [
+        { text: 'Een vergelijking met $0$ vermenigvuldigen', correct: true, why: 'Dan staat er $0 = 0$: de informatie is weg en je kunt niet meer terug.' },
+        { text: 'Rij 1 en rij 2 wisselen', why: 'De volgorde van de vergelijkingen maakt niet uit.' },
+        { text: 'Rij 2 met $-2$ vermenigvuldigen', why: '$-2 \\neq 0$, dus je kunt terug door te delen door $-2$.' },
+        { text: '$3$ keer rij 1 bij rij 2 optellen', why: 'Terugdraaien: trek $3$ keer rij 1 er weer af.' },
+      ],
+      explain: 'Een stap is veilig als je hem ongedaan kunt maken. Met $0$ vermenigvuldigen kan dat niet.',
+    },
+    {
+      kind: 'learn',
+      title: 'Alleen de getallen',
+      body: `De letters schuiven nooit; alleen de getallen veranderen. Daarom schrijven we het stelsel als een tabel, de **aangevulde matrix**:
+
+$$\\left(\\begin{array}{cc|c} 2 & 1 & 7 \\\\ 1 & 1 & 4 \\end{array}\\right)$$
+
+Elke rij is een vergelijking. Achter de streep staat de rechterkant.`,
+    },
+    {
+      kind: 'learn',
+      title: 'De veegmethode',
+      body: `Het plan: werk kolom voor kolom. Maak een $1$ op de diagonaal en **veeg** de rest van die kolom leeg. Aan het eind staat er een $1$ per onbekende en lees je de oplossing zo af.
+
+Hier drie vergelijkingen met drie onbekenden. Loop de stappen door.`,
+      widget: { type: 'gauss', props: { rows: [[1, 1, 1, 6], [2, -1, 1, 3], [1, 2, -1, 2]] } },
+    },
+    {
+      kind: 'input',
+      question: 'Wat is $z$ in de oplossing van het stelsel hierboven?',
+      mode: 'number',
+      answer: 3,
+      explain: 'De laatste stap geeft $x = 1$, $y = 2$, $z = 3$. Controle in de eerste vergelijking: $1 + 2 + 3 = 6$.',
+    },
+    {
+      kind: 'order',
+      question: 'Los $x + 2y = 5$, $3x + 4y = 11$ op. Zet de stappen in volgorde.',
+      items: [
+        '$R_2 \\leftarrow R_2 - 3R_1$: rij 2 wordt $(0,\\ -2 \\mid -4)$',
+        '$R_2 \\leftarrow R_2 : (-2)$: rij 2 wordt $(0,\\ 1 \\mid 2)$',
+        '$R_1 \\leftarrow R_1 - 2R_2$: rij 1 wordt $(1,\\ 0 \\mid 1)$',
+        'Aflezen: $x = 1$ en $y = 2$',
+      ],
+      explain: 'Eerst $x$ wegvegen uit rij 2, dan daar een $1$ maken, dan $y$ wegvegen uit rij 1. Controle: $1 + 4 = 5$ en $3 + 8 = 11$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Als het niet kan',
+      body: `Neem $x + y = 2$ en $x + y = 5$. Dat zijn twee **evenwijdige** lijnen: ze snijden nooit.
+
+Vegen laat het zien: $R_2 - R_1$ geeft $0 = 3$. Een onmogelijke rij betekent: **geen oplossing**.`,
+      widget: { type: 'gauss', props: { rows: [[1, 1, 2], [1, 1, 5]] } },
+    },
+    {
+      kind: 'learn',
+      title: 'Als het op oneindig veel manieren kan',
+      body: `Neem $x + y = 2$ en $2x + 2y = 4$. De tweede zegt precies hetzelfde als de eerste: het is **dezelfde lijn**.
+
+Vegen geeft een rij $0 = 0$. Die rij is waar, maar zegt niets. Er blijft één vergelijking over voor twee onbekenden: kies $y$ vrij, dan is $x = 2 - y$.`,
+      widget: { type: 'gauss', props: { rows: [[1, 1, 2], [2, 2, 4]] } },
+    },
+    {
+      kind: 'choice',
+      question: 'Na vegen staat er een rij $(0 \\ \\ 0 \\mid 0)$. Wat betekent dat?',
+      options: [
+        { text: 'Die vergelijking voegde niets toe: ze volgde uit de andere', correct: true, why: 'Daarom verdween ze tot $0 = 0$.' },
+        { text: 'Het stelsel heeft geen oplossing', why: 'Dat geldt voor $0 = c$ met $c \\neq 0$. Maar $0 = 0$ is gewoon waar.' },
+        { text: 'De oplossing is $x = y = 0$', why: 'De rij zegt niets over $x$ en $y$; ze is voor elk punt waar.' },
+      ],
+      explain: 'Een nulrij is een "overbodige" vergelijking. Of er dan één of oneindig veel oplossingen zijn, hangt af van hoeveel echte vergelijkingen er overblijven.',
+    },
+    {
+      kind: 'learn',
+      title: 'Rang',
+      body: `Het aantal rijen dat na vegen een $1$ (een **spil**) krijgt, heet de **rang**. Het telt de echt verschillende vergelijkingen.
+
+- Rang $=$ aantal onbekenden, en geen tegenspraak: precies **één** oplossing.
+- Rang kleiner, en geen tegenspraak: **oneindig veel** oplossingen.
+- Een rij $0 = c$ met $c \\neq 0$: **geen** oplossing.
+
+Bij een vierkante matrix is "rang vol" hetzelfde als $\\det \\neq 0$.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Drie vergelijkingen met drie onbekenden geven na vegen twee spillen en een rij $0 = 0$. Hoeveel oplossingen zijn er?',
+      options: [
+        { text: 'Oneindig veel', correct: true, why: 'Rang $2$ bij $3$ onbekenden: één onbekende mag je vrij kiezen.' },
+        { text: 'Precies één', why: 'Daarvoor zou je drie spillen nodig hebben.' },
+        { text: 'Geen', why: 'Er is geen tegenspraak: $0 = 0$ is waar.' },
+      ],
+      explain: 'Meetkundig: drie vlakken in de ruimte die elkaar in een hele lijn snijden.',
+    },
+    {
+      kind: 'input',
+      question: 'Welke $y$ maakt $(2, y)$ tot een oplossing van $x + 2y = 0$ (en dus ook van $2x + 4y = 0$)?',
+      mode: 'number',
+      answer: -1,
+      explain: '$2 + 2y = 0$ geeft $y = -1$. Alle veelvouden van $(2, -1)$ werken: samen heten ze de **kern** van de matrix. Is de kern alleen de nulvector, dan is elke oplossing uniek.',
+    },
+    {
+      kind: 'code',
+      title: 'Programmeer de veegmethode',
+      body: `Schrijf \`los_op(A, b)\` voor een vierkant stelsel met precies één oplossing.
+
+Kies als spil in elke kolom de rij met de **grootste** absolute waarde. Dan wissel je ook als er een $0$ op de diagonaal staat, en blijven afrondfouten klein.`,
+      lang: 'python',
+      starter: `def los_op(A, b):
+    n = len(A)
+    M = [rij[:] + [b[i]] for i, rij in enumerate(A)]  # aangevulde matrix
+    for k in range(n):
+        # 1. zoek de rij p >= k met de grootste |M[p][k]| en wissel hem naar plek k
+        # 2. deel rij k door M[k][k]
+        # 3. veeg kolom k leeg in alle andere rijen
+        pass
+    return [M[i][n] for i in range(n)]
+
+print(los_op([[2, 1], [1, -1]], [5, 1]))
+`,
+      solution: `def los_op(A, b):
+    n = len(A)
+    M = [rij[:] + [b[i]] for i, rij in enumerate(A)]
+    for k in range(n):
+        p = max(range(k, n), key=lambda i: abs(M[i][k]))
+        M[k], M[p] = M[p], M[k]
+        f = M[k][k]
+        M[k] = [v / f for v in M[k]]
+        for i in range(n):
+            if i != k:
+                g = M[i][k]
+                M[i] = [vi - g * vk for vi, vk in zip(M[i], M[k])]
+    return [M[i][n] for i in range(n)]
+
+print(los_op([[2, 1], [1, -1]], [5, 1]))
+`,
+      tests: [
+        { name: 'twee onbekenden: (2, 1)', code: 'x = los_op([[2, 1], [1, -1]], [5, 1])\nassert all(abs(u - v) < 1e-9 for u, v in zip(x, [2, 1]))' },
+        { name: 'drie onbekenden: (1, 2, 3)', code: 'x = los_op([[1, 1, 1], [2, -1, 1], [1, 2, -1]], [6, 3, 2])\nassert all(abs(u - v) < 1e-9 for u, v in zip(x, [1, 2, 3]))' },
+        { name: 'een 0 op de diagonaal vraagt om wisselen', code: 'x = los_op([[0, 1], [1, 0]], [3, 4])\nassert all(abs(u - v) < 1e-9 for u, v in zip(x, [4, 3]))' },
+      ],
+      hint: '`max(range(k, n), key=lambda i: abs(M[i][k]))` geeft de beste spilrij.',
+      explain: 'Dit is in essentie wat elke rekenbibliotheek doet. De methode is oud: een Chinees rekenboek, de *Negen hoofdstukken*, beschreef haar al rond het begin van onze jaartelling met rekenstokjes op een bord. Gauss gebruikte haar rond 1810 om de baan van de planetoïde Pallas te berekenen.',
+    },
+  ],
+};
+
+const basis: Lesson = {
+  id: 'la-basis',
+  title: 'Basis, dimensie en coördinaten',
+  summary: 'Elk rooster is goed, zolang het het hele vlak bedekt zonder dubbelingen.',
+  minutes: 13,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Coördinaten zijn recepten',
+      body: `Het punt $(3, 2)$ betekent eigenlijk: neem $3$ keer de pijl $(1, 0)$ en $2$ keer de pijl $(0, 1)$.
+
+Maar niets dwingt je tot die twee pijlen. Je kunt elk paar pijlen als "meetlatten" kiezen.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Een scheef rooster',
+      body: `Kies als meetlatten $\\mathbf b_1 = (2, 1)$ (rood) en $\\mathbf b_2 = (0, 1)$ (blauw). Het blauwe rooster in de figuur is hun rooster: elke kruising is een combinatie met hele getallen.
+
+Het punt $(4, 5)$ is $2\\mathbf b_1 + 3\\mathbf b_2$, want $2(2, 1) + 3(0, 1) = (4, 5)$. In dit rooster heeft het dus de **coördinaten** $(2, 3)$.`,
+      widget: { type: 'matrix', props: { m0: [2, 0, 1, 1], showDet: false } },
+    },
+    {
+      kind: 'input',
+      question: 'Neem $\\mathbf b_1 = (1, 0)$ en $\\mathbf b_2 = (1, 1)$. Het punt $(5, 2)$ is $c_1\\mathbf b_1 + c_2\\mathbf b_2$. Wat is $c_1$?',
+      mode: 'number',
+      answer: 3,
+      hint: 'Alleen $\\mathbf b_2$ heeft een $y$-component. Dus $c_2 = 2$.',
+      explain: '$c_2 = 2$ levert $(2, 2)$; er ontbreekt nog $(3, 0) = 3\\mathbf b_1$. Controle: $3(1, 0) + 2(1, 1) = (5, 2)$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Opspannen',
+      body: `Alle combinaties $c_1\\mathbf b_1 + c_2\\mathbf b_2$ samen heten het **opspansel**.
+
+- Twee pijlen die niet op één lijn liggen, spannen het hele vlak op.
+- Twee pijlen op één lijn spannen alleen die lijn op: je komt nooit naast de lijn.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Welke paren spannen het hele vlak op? Kies alle juiste.',
+      multi: true,
+      options: [
+        { text: '$(1, 0)$ en $(0, 1)$', correct: true, why: 'Het gewone assenstelsel.' },
+        { text: '$(1, 1)$ en $(1, -1)$', correct: true, why: 'Twee verschillende richtingen (zelfs loodrecht).' },
+        { text: '$(1, 2)$ en $(2, 4)$', why: '$(2, 4) = 2 \\cdot (1, 2)$: dezelfde richting, dus alleen een lijn.' },
+        { text: '$(3, 0)$ en $(-1, 0)$', why: 'Beide liggen op de $x$-as. Je komt nooit boven of onder die as.' },
+      ],
+      explain: 'In het vlak volstaan twee pijlen, zolang ze niet dezelfde (of tegengestelde) richting hebben.',
+    },
+    {
+      kind: 'learn',
+      title: 'Onafhankelijk',
+      body: `Pijlen heten **lineair onafhankelijk** als geen van hen een combinatie van de andere is. Er zit dan niets dubbels in.
+
+Voor twee pijlen in het vlak is er een snelle test: zet ze als kolommen in een matrix. Ze zijn onafhankelijk precies als de **determinant niet nul** is. (Determinant nul betekent: het vlak klapt in tot een lijn.)`,
+    },
+    {
+      kind: 'input',
+      question: 'Voor welke $k$ zijn $(1, 2)$ en $(3, k)$ afhankelijk (liggen ze op één lijn)?',
+      mode: 'number',
+      answer: 6,
+      explain: '$\\det\\begin{pmatrix} 1 & 3 \\\\ 2 & k \\end{pmatrix} = k - 6 = 0$ geeft $k = 6$. Dan is $(3, 6) = 3 \\cdot (1, 2)$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Basis',
+      body: `Een **basis** is een stel pijlen dat
+
+1. de hele ruimte opspant (je kunt overal komen), en
+2. onafhankelijk is (niets dubbels).
+
+Dan heeft elk punt **precies één** stel coördinaten: minstens één dankzij 1, hooguit één dankzij 2.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Dimensie',
+      body: `Een lijn heeft bases van $1$ pijl, het vlak van $2$, de ruimte van $3$. Elke basis van dezelfde ruimte heeft **evenveel** pijlen. Dat aantal heet de **dimensie**.
+
+Het is dus geen toeval dat je in het vlak twee getallen nodig hebt: minder lukt niet, meer is dubbelop.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Je hebt drie pijlen in het vlak. Wat weet je zeker?',
+      options: [
+        { text: 'Ze zijn afhankelijk: een van hen is een combinatie van de andere', correct: true, why: 'Het vlak heeft dimensie $2$; drie onafhankelijke pijlen passen er niet in.' },
+        { text: 'Ze vormen een basis', why: 'Een basis van het vlak heeft precies twee pijlen.' },
+        { text: 'Ze spannen het vlak op', why: 'Niet als ze alle drie op één lijn liggen.' },
+      ],
+      explain: 'Meer pijlen dan de dimensie betekent altijd afhankelijk. Minder pijlen betekent dat je niet alles kunt bereiken.',
+    },
+    {
+      kind: 'learn',
+      title: 'Niet alleen pijlen',
+      body: `Alles wat je kunt optellen en met getallen vermenigvuldigen, gedraagt zich zo. Neem polynomen van graad hooguit $2$:
+
+$$a + bx + cx^2.$$
+
+Een basis is $1, x, x^2$, dus de dimensie is $3$, en het polynoom hoort bij de coördinaten $(a, b, c)$. Differentiëren wordt dan een matrix: $a + bx + cx^2$ gaat naar $b + 2cx$, oftewel $(a, b, c) \\mapsto (b, 2c, 0)$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de dimensie van de polynomen van graad hooguit $4$?',
+      mode: 'number',
+      answer: 5,
+      explain: 'Een basis is $1, x, x^2, x^3, x^4$: vijf elementen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Van basis wisselen',
+      body: `Zet de basispijlen als kolommen in een matrix $P$. Dan geldt:
+
+$$\\text{punt} = P \\cdot \\text{coördinaten}, \\qquad \\text{coördinaten} = P^{-1} \\cdot \\text{punt}.$$
+
+Met $\\mathbf b_1 = (2, 1)$ en $\\mathbf b_2 = (0, 1)$ is $P = \\begin{pmatrix} 2 & 0 \\\\ 1 & 1 \\end{pmatrix}$, en inderdaad $P\\binom23 = \\binom45$.`,
+    },
+    {
+      kind: 'input',
+      question: 'In de basis van eigenvectoren $(1, 1)$ en $(1, -1)$ wordt $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$ een diagonaalmatrix. Welk getal staat linksboven?',
+      mode: 'number',
+      answer: 3,
+      hint: 'Wat doet $A$ met $(1, 1)$?',
+      explain: '$A\\binom11 = \\binom33 = 3\\binom11$, dus langs de eerste basispijl rekt $A$ met $3$. Linksboven staat de eigenwaarde $3$, rechtsonder $1$. Daarom zoek je eigenvectoren: in de goede basis wordt een matrix zo simpel als rekken langs de assen.',
+    },
+  ],
+};
+
+const orthogonaal: Lesson = {
+  id: 'la-orthogonaal',
+  title: 'Loodrecht en kleinste kwadraten',
+  summary: 'Projecties, orthonormale bases, Gram–Schmidt en de best passende lijn door meetpunten.',
+  minutes: 15,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Loodrecht is inproduct nul',
+      body: `Twee pijlen staan loodrecht precies als hun inproduct nul is:
+
+$$\\mathbf a \\cdot \\mathbf b = a_1 b_1 + a_2 b_2 = 0.$$
+
+Sleep de pijlen in de figuur tot $\\theta = 90^\\circ$ en kijk naar $\\mathbf a \\cdot \\mathbf b$.`,
+      widget: { type: 'vectors', props: { a0: [3, 1], b0: [-1, 2.5], mode0: 'dot' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Staan $(2, 3)$ en $(3, -2)$ loodrecht op elkaar?',
+      options: [
+        { text: 'Ja', correct: true, why: '$2 \\cdot 3 + 3 \\cdot (-2) = 6 - 6 = 0$.' },
+        { text: 'Nee', why: 'Reken het inproduct uit: $6 - 6 = 0$.' },
+      ],
+      explain: 'Wissel de twee getallen om en zet een min voor één ervan: dan krijg je altijd een loodrechte pijl.',
+    },
+    {
+      kind: 'input',
+      question: 'Voor welke $k$ staat $(1, k)$ loodrecht op $(4, 2)$?',
+      mode: 'number',
+      answer: -2,
+      explain: '$4 + 2k = 0$ geeft $k = -2$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Een orthonormale basis',
+      body: `Een basis heet **orthonormaal** als de pijlen lengte $1$ hebben en onderling loodrecht staan. Voorbeeld:
+
+$$\\mathbf q_1 = (0{,}6;\\ 0{,}8), \\qquad \\mathbf q_2 = (-0{,}8;\\ 0{,}6).$$
+
+Het voordeel: coördinaten vinden kost geen stelsel meer. De coördinaat langs $\\mathbf q_i$ is gewoon $\\mathbf v \\cdot \\mathbf q_i$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Met $\\mathbf q_1 = (0{,}6;\\ 0{,}8)$: wat is de coördinaat van $\\mathbf v = (5, 0)$ langs $\\mathbf q_1$?',
+      mode: 'number',
+      answer: 3,
+      explain: '$\\mathbf v \\cdot \\mathbf q_1 = 5 \\cdot 0{,}6 + 0 \\cdot 0{,}8 = 3$. Langs $\\mathbf q_2$: $5 \\cdot (-0{,}8) = -4$. Controle: $3\\mathbf q_1 - 4\\mathbf q_2 = (1{,}8 + 3{,}2;\\ 2{,}4 - 2{,}4) = (5, 0)$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Projectie: het dichtstbijzijnde punt',
+      body: `Welk punt op de lijn door $\\mathbf a$ ligt het dichtst bij $\\mathbf b$? Laat een loodlijn vallen:
+
+$$\\text{proj}_{\\mathbf a}\\mathbf b = \\frac{\\mathbf a \\cdot \\mathbf b}{\\mathbf a \\cdot \\mathbf a}\\,\\mathbf a.$$
+
+Het verschil $\\mathbf b - \\text{proj}$ staat loodrecht op $\\mathbf a$. Dat is geen toeval: de kortste weg naar een lijn is altijd loodrecht.`,
+    },
+    {
+      kind: 'input',
+      question: 'Projecteer $\\mathbf b = (2, 4)$ op de lijn door $\\mathbf a = (1, 1)$. Wat is de eerste coördinaat van de projectie?',
+      mode: 'number',
+      answer: 3,
+      explain: '$\\mathbf a \\cdot \\mathbf b = 6$ en $\\mathbf a \\cdot \\mathbf a = 2$, dus de projectie is $3(1, 1) = (3, 3)$. Het verschil $(-1, 1)$ staat inderdaad loodrecht op $(1, 1)$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Gram–Schmidt',
+      body: `Van elke basis maak je een orthonormale:
+
+1. Neem $\\mathbf a_1$ en maak hem lengte $1$: dat is $\\mathbf q_1$.
+2. Haal van $\\mathbf a_2$ zijn projectie op $\\mathbf q_1$ af. Wat overblijft staat loodrecht op $\\mathbf q_1$. Maak het lengte $1$: dat is $\\mathbf q_2$.
+
+Voorbeeld: $\\mathbf a_1 = (3, 4)$ geeft $\\mathbf q_1 = (0{,}6;\\ 0{,}8)$. Dan $\\mathbf a_2 = (1, 0)$ min $0{,}6\\,\\mathbf q_1$ is $(0{,}64;\\ -0{,}48)$, met lengte $0{,}8$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Deel $(0{,}64;\\ -0{,}48)$ door zijn lengte $0{,}8$. Wat is de tweede coördinaat van $\\mathbf q_2$?',
+      mode: 'number',
+      answer: -0.6,
+      explain: '$\\mathbf q_2 = (0{,}8;\\ -0{,}6)$. Controle: $\\mathbf q_1 \\cdot \\mathbf q_2 = 0{,}48 - 0{,}48 = 0$ en de lengte is $\\sqrt{0{,}64 + 0{,}36} = 1$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Te veel vergelijkingen',
+      body: `Je meet drie punten: $(1, 2)$, $(2, 3)$ en $(3, 7)$. Geen rechte lijn $y = c + mx$ gaat door alle drie. Het stelsel
+
+$$\\begin{aligned} c + m &= 2 \\\\ c + 2m &= 3 \\\\ c + 3m &= 7 \\end{aligned}$$
+
+heeft geen oplossing. Wat nu? Zoek de lijn waarvoor de **som van de gekwadrateerde fouten** zo klein mogelijk is. Sleep de punten en kijk hoe die lijn meebeweegt.`,
+      widget: { type: 'regression', props: { pts0: [[1, 2], [2, 3], [3, 7]] } },
+    },
+    {
+      kind: 'learn',
+      title: 'Kleinste kwadraten is projecteren',
+      body: `Schrijf het stelsel als $A\\mathbf x = \\mathbf b$. Alle mogelijke $A\\mathbf x$ vormen een vlak; $\\mathbf b$ ligt ernaast. De beste benadering is de **projectie** van $\\mathbf b$ op dat vlak. De fout staat dan loodrecht op elke kolom van $A$:
+
+$$A^{\\mathsf T}(\\mathbf b - A\\mathbf x) = \\mathbf 0 \\quad\\Longleftrightarrow\\quad A^{\\mathsf T}A\\,\\mathbf x = A^{\\mathsf T}\\mathbf b.$$
+
+Dit zijn de **normaalvergelijkingen**.`,
+    },
+    {
+      kind: 'input',
+      question: 'Voor de punten $(1, 2)$, $(2, 3)$, $(3, 7)$ zijn de normaalvergelijkingen $3c + 6m = 12$ en $6c + 14m = 29$. Wat is de helling $m$ van de best passende lijn?',
+      mode: 'number',
+      answer: 2.5,
+      hint: 'Haal $c$ weg: trek $2$ keer de eerste vergelijking van de tweede af.',
+      explain: '$2m = 5$, dus $m = 2{,}5$ en dan $c = -1$: de lijn $y = -1 + 2{,}5x$. De fouten zijn $0{,}5$, $-1$ en $0{,}5$; ze tellen op tot nul.',
+    },
+    {
+      kind: 'learn',
+      title: 'Een planeet terugvinden',
+      body: `Op 1 januari 1801 ontdekte Giuseppe Piazzi de dwergplaneet Ceres. Na een paar weken verdween ze achter de zon. Uit de weinige metingen berekende de 24-jarige Gauss een baan, en eind 1801 werd Ceres precies daar teruggevonden. Zijn geheime wapen: kleinste kwadraten. Legendre publiceerde de methode als eerste, in 1805.`,
+    },
+    {
+      kind: 'code',
+      title: 'De best passende lijn',
+      body: `Schrijf \`fit(xs, ys)\` die $(c, m)$ teruggeeft voor de lijn $y = c + mx$ met de kleinste kwadratensom. Meet je $x$ vanaf het gemiddelde $\\bar x$, dan staan de kolommen van $A$ loodrecht en splitsen de normaalvergelijkingen vanzelf. Dat geeft
+
+$$m = \\frac{\\sum (x - \\bar x)(y - \\bar y)}{\\sum (x - \\bar x)^2}, \\qquad c = \\bar y - m\\bar x.$$`,
+      lang: 'python',
+      starter: `def fit(xs, ys):
+    n = len(xs)
+    gx = sum(xs) / n
+    gy = sum(ys) / n
+    m = 0.0
+    # bereken m met de formule
+    c = gy - m * gx
+    return c, m
+
+print(fit([1, 2, 3], [2, 3, 7]))
+`,
+      solution: `def fit(xs, ys):
+    n = len(xs)
+    gx = sum(xs) / n
+    gy = sum(ys) / n
+    teller = sum((x - gx) * (y - gy) for x, y in zip(xs, ys))
+    noemer = sum((x - gx) ** 2 for x in xs)
+    m = teller / noemer
+    c = gy - m * gx
+    return c, m
+
+print(fit([1, 2, 3], [2, 3, 7]))
+`,
+      tests: [
+        { name: 'drie punten: y = −1 + 2,5x', code: 'c, m = fit([1, 2, 3], [2, 3, 7])\nassert abs(c + 1) < 1e-9 and abs(m - 2.5) < 1e-9' },
+        { name: 'punten op een lijn: precies die lijn', code: 'c, m = fit([0, 1, 2, 3], [1, 3, 5, 7])\nassert abs(c - 1) < 1e-9 and abs(m - 2) < 1e-9' },
+        { name: 'de fouten staan loodrecht op de x-kolom', code: 'xs, ys = [1, 2, 4, 7], [2, 3, 3, 8]\nc, m = fit(xs, ys)\nassert abs(sum(x * (y - c - m * x) for x, y in zip(xs, ys))) < 1e-9' },
+      ],
+      hint: 'Gebruik `zip(xs, ys)` om de paren langs te lopen.',
+      explain: 'Dezelfde formule zit achter elke trendlijn in een spreadsheet. In de cursus Machine learning zie je dezelfde lijn terug, gevonden met gradiëntafdaling.',
+    },
+  ],
+};
+
+const svd: Lesson = {
+  id: 'la-svd',
+  title: 'De singuliere-waardenontbinding',
+  summary: 'Elke matrix is draaien, rekken, draaien — met beeldcompressie als toepassing.',
+  minutes: 14,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Wat een matrix met een cirkel doet',
+      body: `Teken de cirkel met straal $1$ en pas een matrix toe. Er komt altijd een **ellips** uit (of, als de matrix het vlak platdrukt, een lijnstuk).
+
+Kies een paar voorbeelden met de knoppen onder de figuur.`,
+      widget: { type: 'svd', props: { m0: [1, 1, 0, 1] } },
+    },
+    {
+      kind: 'learn',
+      title: 'Draaien, rekken, draaien',
+      body: `Schuif de fase terug naar $0$ en dan langzaam vooruit. Je ziet drie eenvoudige stappen:
+
+1. $V^{\\mathsf T}$: **draaien**, zodat twee speciale loodrechte richtingen op de assen komen;
+2. $\\Sigma$: **rekken** langs de assen, met factoren $\\sigma_1 \\geq \\sigma_2 \\geq 0$;
+3. $U$: nog een keer **draaien** (of spiegelen).
+
+Samen: $M = U\\Sigma V^{\\mathsf T}$. Dit kan voor **elke** matrix, ook voor niet-vierkante.`,
+      widget: { type: 'svd', props: { m0: [2, 1, 1, 1] } },
+    },
+    {
+      kind: 'choice',
+      question: 'Wat zijn $\\sigma_1$ en $\\sigma_2$ meetkundig?',
+      options: [
+        { text: 'De halve lange en halve korte as van de ellips', correct: true, why: 'Het rekken in stap 2 maakt van de cirkel een ellips met die halve assen; draaien verandert hun lengte niet.' },
+        { text: 'De eigenwaarden van $M$', why: 'Alleen bij symmetrische matrices met positieve eigenwaarden is dat hetzelfde. Een draaiing heeft $\\sigma_1 = \\sigma_2 = 1$ maar complexe eigenwaarden.' },
+        { text: 'De lengtes van de kolommen van $M$', why: 'Die kolommen zijn de beelden van $(1, 0)$ en $(0, 1)$, en dat zijn meestal niet de assen van de ellips.' },
+      ],
+      explain: 'Singuliere waarden meten hoeveel de matrix maximaal en minimaal rekt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Twee makkelijke gevallen',
+      body: `- $\\begin{pmatrix} 3 & 0 \\\\ 0 & 1 \\end{pmatrix}$ rekt al langs de assen: $\\sigma_1 = 3$, $\\sigma_2 = 1$, en er hoeft niets gedraaid.
+- Een draaiing rekt niets: $\\sigma_1 = \\sigma_2 = 1$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de grootste singuliere waarde van $\\begin{pmatrix} 0 & 2 \\\\ -3 & 0 \\end{pmatrix}$?',
+      mode: 'number',
+      answer: 3,
+      hint: 'De kolommen $(0, -3)$ en $(2, 0)$ staan al loodrecht.',
+      explain: 'De matrix stuurt $(1, 0)$ naar een pijl van lengte $3$ en $(0, 1)$ naar een pijl van lengte $2$, en die beelden staan loodrecht. Dus $\\sigma_1 = 3$ en $\\sigma_2 = 2$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Uitrekenen',
+      body: `De kwadraten $\\sigma^2$ zijn de eigenwaarden van $M^{\\mathsf T}M$. Voor de afschuiving $M = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$:
+
+$$M^{\\mathsf T}M = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}, \\qquad \\lambda^2 - 3\\lambda + 1 = 0.$$
+
+Dus $\\lambda = \\tfrac{3 \\pm \\sqrt5}{2}$, en $\\sigma_1 = \\sqrt{\\lambda_1}$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $\\sigma_1 = \\sqrt{(3 + \\sqrt5)/2}$ voor de afschuiving. (Een uitdrukking of een decimaal getal mag.)',
+      mode: 'number',
+      answer: '(1+sqrt(5))/2',
+      tolerance: 1e-3,
+      explain: '$\\sigma_1 \\approx 1{,}618$: de gulden snede $\\varphi$, want $\\varphi^2 = \\varphi + 1 = \\tfrac{3 + \\sqrt5}{2}$. En $\\sigma_2 = 1/\\varphi \\approx 0{,}618$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Voor de afschuiving is $\\sigma_1 \\cdot \\sigma_2 = \\varphi \\cdot \\tfrac1\\varphi = 1$. Met welk getal komt dat overeen?',
+      options: [
+        { text: 'De absolute waarde van de determinant', correct: true, why: 'Draaien verandert oppervlakte niet; rekken met $\\sigma_1$ en $\\sigma_2$ vermenigvuldigt haar met $\\sigma_1\\sigma_2$.' },
+        { text: 'Het spoor', why: 'Het spoor van de afschuiving is $2$.' },
+        { text: 'De rang', why: 'De rang telt het aantal $\\sigma$ dat niet nul is: hier $2$.' },
+      ],
+      explain: 'Altijd geldt $|\\det M| = \\sigma_1\\sigma_2$. Een afschuiving houdt de oppervlakte gelijk, ook al rekt ze in de ene richting met $1{,}618$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Lagen van rang 1',
+      body: `Je kunt $M = U\\Sigma V^{\\mathsf T}$ ook uitschrijven als een som van lagen:
+
+$$M = \\sigma_1\\,\\mathbf u_1\\mathbf v_1^{\\mathsf T} + \\sigma_2\\,\\mathbf u_2\\mathbf v_2^{\\mathsf T} + \\cdots$$
+
+Elke laag $\\mathbf u\\mathbf v^{\\mathsf T}$ is een matrix waarin elke rij een veelvoud is van dezelfde rij $\\mathbf v^{\\mathsf T}$. Bijvoorbeeld $\\binom12(3\\ \\ 1) = \\begin{pmatrix} 3 & 1 \\\\ 6 & 2 \\end{pmatrix}$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat staat er in de tweede rij, eerste kolom van $\\binom{2}{5}\\,(4\\ \\ 1)$?',
+      mode: 'number',
+      answer: 20,
+      explain: 'Element $(i, j)$ is $u_i v_j$: $5 \\cdot 4 = 20$. De hele matrix is $\\begin{pmatrix} 8 & 2 \\\\ 20 & 5 \\end{pmatrix}$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Beeldcompressie',
+      body: `Een zwart-witfoto is een matrix met grijswaarden. Bij echte foto's zijn de eerste paar $\\sigma$'s groot en de rest klein. Houd je alleen de $k$ grootste lagen, dan zie je bijna hetzelfde beeld.
+
+Een foto van $1000 \\times 1000$ pixels heeft een miljoen getallen. Met $k = 50$ lagen bewaar je per laag $\\mathbf u$ ($1000$ getallen), $\\mathbf v$ ($1000$) en $\\sigma$ ($1$): samen $50 \\cdot 2001 = 100\\,050$ getallen, ongeveer $10\\%$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel getallen bewaar je voor $k = 20$ lagen van een foto van $500 \\times 800$ pixels?',
+      mode: 'number',
+      answer: 26020,
+      explain: '$20 \\cdot (500 + 800 + 1) = 26\\,020$ getallen, tegen $400\\,000$ voor de hele foto: ongeveer $6{,}5\\%$.',
+    },
+    {
+      kind: 'code',
+      title: 'De grootste σ vinden',
+      body: `Herhaal $\\mathbf v \\leftarrow M^{\\mathsf T}M\\,\\mathbf v$ en maak $\\mathbf v$ steeds weer lengte $1$. Dan draait $\\mathbf v$ naar de richting die het meest gerekt wordt. Daarna is $\\sigma_1 = |M\\mathbf v|$. Dit heet **machtsiteratie**.`,
+      lang: 'python',
+      starter: `import math
+
+def sigma1(M, stappen=100):
+    n = len(M[0])
+    v = [1.0] * n
+    for _ in range(stappen):
+        # w = M v, dan v = Mᵀ w, en maak v weer lengte 1
+        pass
+    Mv = [sum(M[i][j] * v[j] for j in range(n)) for i in range(len(M))]
+    return math.sqrt(sum(x * x for x in Mv))
+
+print(sigma1([[1, 1], [0, 1]]))
+`,
+      solution: `import math
+
+def sigma1(M, stappen=100):
+    n = len(M[0])
+    v = [1.0] * n
+    for _ in range(stappen):
+        w = [sum(M[i][j] * v[j] for j in range(n)) for i in range(len(M))]
+        v = [sum(M[i][j] * w[i] for i in range(len(M))) for j in range(n)]
+        lengte = math.sqrt(sum(x * x for x in v))
+        v = [x / lengte for x in v]
+    Mv = [sum(M[i][j] * v[j] for j in range(n)) for i in range(len(M))]
+    return math.sqrt(sum(x * x for x in Mv))
+
+print(sigma1([[1, 1], [0, 1]]))
+`,
+      tests: [
+        { name: 'afschuiving: σ₁ = φ', code: 'import math\nassert abs(sigma1([[1, 1], [0, 1]]) - (1 + math.sqrt(5)) / 2) < 1e-9' },
+        { name: 'diagonaal: σ₁ = 3', code: 'assert abs(sigma1([[3, 0], [0, 1]]) - 3) < 1e-9' },
+        { name: 'niet-vierkant (3 × 2)', code: 'import math\nassert abs(sigma1([[1, 2], [3, 4], [5, 6]]) - math.sqrt((91 + math.sqrt(8185)) / 2)) < 1e-9' },
+      ],
+      hint: '`w[i] = Σⱼ M[i][j]·v[j]` en daarna `v[j] = Σᵢ M[i][j]·w[i]`.',
+      explain: 'Machtsiteratie is eenvoudig en verrassend krachtig: dezelfde truc vindt de grootste eigenvector in PageRank. De SVD zelf zit in compressie, aanbevelingssystemen, ruisonderdrukking en in PCA uit de cursus Machine learning.',
+    },
+  ],
+};
 
 export const linalg: Course = {
   id: 'lineaire-algebra',
   track: 'wiskunde',
   title: 'Lineaire algebra als meetkunde',
   tagline: 'Vectoren, matrices en eigenwaarden — gezien als bewegingen van de ruimte.',
-  description: 'Lineaire algebra is de taal van computergraphics, kwantummechanica, statistiek en machine learning. Hier leer je haar zoals ze bedoeld is: een matrix is een transformatie van de ruimte, de determinant meet hoeveel oppervlakte er verandert, en eigenvectoren zijn de richtingen die niet van koers veranderen.',
+  description: 'Lineaire algebra is de taal van computergraphics, kwantummechanica, statistiek en machine learning. Hier leer je haar zoals ze bedoeld is: een matrix is een transformatie van de ruimte, de determinant meet hoeveel oppervlakte er verandert, en eigenvectoren zijn de richtingen die niet van koers veranderen. Daarna los je stelsels op met de veegmethode, zoek je de best passende lijn door meetpunten en ontleed je elke matrix in draaien, rekken en draaien.',
   level: 'midden',
   art: 'matrix',
   prereq: ['fundamenten'],
@@ -257,6 +876,7 @@ De kolommen van $AB$ zijn $A$ toegepast op de kolommen van $B$. Daarom is matrix
         },
       ],
     },
+    stelsels,
     {
       id: 'la-determinant',
       title: 'De determinant',
@@ -327,6 +947,7 @@ Probeer de knop *Projectie*.`,
         },
       ],
     },
+    basis,
     {
       id: 'la-eigen',
       title: 'Eigenvectoren en eigenwaarden',
@@ -450,11 +1071,7 @@ def fib(n):
         },
       ],
     },
-  ],
-  planned: [
-    { title: 'Stelsels en Gauss-eliminatie', summary: 'Lineaire vergelijkingen systematisch oplossen; rang en kern.' },
-    { title: 'Basis, dimensie en coördinaten', summary: 'Abstracte vectorruimten en basiswissels.' },
-    { title: 'Orthogonaliteit en kleinste kwadraten', summary: 'Gram–Schmidt, projecties en regressie.' },
-    { title: 'De singuliere-waardenontbinding', summary: 'Elke matrix is draaien, rekken, draaien — met toepassing op beeldcompressie.' },
+    orthogonaal,
+    svd,
   ],
 };

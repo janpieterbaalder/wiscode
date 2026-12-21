@@ -418,7 +418,6 @@ def train_xor(rondes=5000, eta=1.0, verborgen=4, seed=1):
   planned: [
     { title: 'Overfitting en regularisatie', summary: 'Waarom een model dat alles onthoudt niets leert.' },
     { title: 'Convolutionele netwerken', summary: 'Hoe een netwerk randen, vormen en gezichten leert zien.' },
-    { title: 'Attention en transformers', summary: 'De bouwsteen van moderne taalmodellen.' },
     { title: 'Clustering en dimensiereductie', summary: 'k-means en PCA: structuur vinden zonder labels.' },
   ],
 };

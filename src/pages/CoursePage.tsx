@@ -1,4 +1,5 @@
-import { courseById, courses } from '../content';
+import { useEffect } from 'react';
+import { courseById, courses, prefetchCourse } from '../content';
 import { useStore } from '../lib/store';
 import { mastery } from '../lib/srs';
 import { Plate } from '../components/Plate';
@@ -9,13 +10,14 @@ import { Md } from '../components/Md';
 export function CoursePage({ id }: { id: string }) {
   const c = courseById(id);
   const s = useStore((x) => x);
+  useEffect(() => prefetchCourse(id), [id]);
   if (!c) {
     return <div className="wrap empty"><h2>Cursus niet gevonden</h2><p className="muted">Deze cursus bestaat niet (meer).</p><a className="btn" href="#leren">Naar het overzicht</a></div>;
   }
   const done = c.lessons.filter((l) => s.lessons[l.id]?.done);
   const next = c.lessons.find((l) => !s.lessons[l.id]?.done);
   const minutes = c.lessons.reduce((a, l) => a + (l.minutes ?? 10), 0);
-  const exercises = c.lessons.reduce((a, l) => a + l.steps.filter((st) => st.kind !== 'learn').length, 0);
+  const exercises = c.lessons.reduce((a, l) => a + l.exercises, 0);
   const m = mastery(s, c.lessons.map((l) => l.id));
   const pre = (c.prereq ?? []).map(courseById).filter(Boolean);
   return (
@@ -57,7 +59,7 @@ export function CoursePage({ id }: { id: string }) {
               <a href={`#les-${l.id}`}>
                 <div className="lt">{l.title}</div>
                 <div className="ls"><Md src={l.summary} inline /></div>
-                <div className="lm">{l.steps.length} stappen · ≈ {l.minutes ?? 10} min{st?.done ? ` · beste score ${Math.round(st.best * 100)}%` : ''}</div>
+                <div className="lm">{l.stepCount} stappen · ≈ {l.minutes ?? 10} min{st?.done ? ` · beste score ${Math.round(st.best * 100)}%` : ''}</div>
               </a>
             </li>
           );

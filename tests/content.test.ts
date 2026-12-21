@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import vm from 'node:vm';
 import katex from 'katex';
-import { courses, allLessons } from '../src/content';
+import { courses, allLessons, entries } from '../src/content/all';
+import { toCatalog } from '../src/content/catalog';
 import { WIDGETS } from '../src/widgets/registry';
 import { gradeInput } from '../src/lib/grade';
 import { numberValue, parse } from '../src/lib/expr';
@@ -42,6 +43,20 @@ describe('cursusstructuur', () => {
   });
 });
 const cids = () => courses.map((c) => c.id);
+
+describe('catalogus', () => {
+  const cat = toCatalog(entries);
+  it('beschrijft elke cursus en les zonder stappen', () => {
+    expect(cat.map((c) => c.id)).toEqual(courses.map((c) => c.id));
+    expect(cat.flatMap((c) => c.lessons.map((l) => l.id))).toEqual(allLessons.map((l) => l.lesson.id));
+    expect(JSON.stringify(cat)).not.toContain('"steps"');
+    for (const c of cat) expect(c.file, c.id).toMatch(/^\.\/courses\/[a-z0-9-]+\.ts$/);
+  });
+  it('blijft klein ten opzichte van de inhoud', () => {
+    const full = JSON.stringify(courses).length;
+    expect(JSON.stringify(cat).length).toBeLessThan(full / 5);
+  });
+});
 
 for (const { lesson, course } of allLessons) {
   describe(`${course.id} / ${lesson.id}`, () => {
@@ -104,7 +119,7 @@ def assert_equal(actual, expected, msg=None):
             pass
     if not ok:
         raise AssertionError((msg + ': ' if msg else '') + 'verwacht ' + repr(expected) + ', maar kreeg ' + repr(actual))
-spec = json.load(open(sys.argv[1]))
+spec = json.load(open(sys.argv[1], encoding='utf-8'))
 g = {'__name__': '__main__', 'assert_equal': assert_equal}
 res = {'error': None, 'tests': []}
 old = sys.stdout
@@ -123,13 +138,16 @@ sys.stdout = old
 print(json.dumps(res))
 `;
 
+// Op Windows heet de interpreter meestal `python`; overschrijfbaar met PYTHON=...
+const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+
 const dir = mkdtempSync(join(tmpdir(), 'wiscode-'));
 writeFileSync(join(dir, 'harness.py'), PY_HARNESS);
 
 function runPy(code: string, step: CodeStep) {
   const f = join(dir, 'spec.json');
   writeFileSync(f, JSON.stringify({ code, tests: step.tests }));
-  const out = execFileSync('python3', [join(dir, 'harness.py'), f], { timeout: 20000 }).toString();
+  const out = execFileSync(PYTHON, [join(dir, 'harness.py'), f], { timeout: 20000 }).toString();
   return JSON.parse(out.trim().split('\n').pop()!) as { error: string | null; tests: (true | string)[] };
 }
 

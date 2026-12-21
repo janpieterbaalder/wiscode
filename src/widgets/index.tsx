@@ -5,6 +5,8 @@ import { WIDGETS, type Group } from './registry';
 // Register: type → component. Elke groep wordt pas geladen als een les hem nodig heeft.
 type Loader = () => Promise<Record<string, unknown>>;
 const groups: Record<Group, Loader> = {
+  basis: () => import('./basis'),
+  discreet: () => import('./discreet'),
   calculus: () => import('./calculus'),
   linalg: () => import('./linalg'),
   complex: () => import('./complex'),

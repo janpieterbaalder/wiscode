@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useStore, getState, addXp, addDays, dayKey } from '../lib/store';
-import { dueCards, gradeCard, isQuestion, cardId, INTERVALS, type Card } from '../lib/srs';
-import { allLessons, courseById } from '../content';
+import { dueCards, gradeCard, isQuestion, cardId, cardCourses, INTERVALS, type Card } from '../lib/srs';
+import { allLessons, courseById, fullLesson, lessonById, useCourses } from '../content';
 import { canCheck, grade, shuffledOrder, type Response } from '../lib/grade';
 import { ChoiceView, InputView, OrderView } from '../steps/QuestionViews';
 import { Md } from '../components/Md';
@@ -20,7 +20,8 @@ export function Review() {
   const [session, setSession] = useState<Card[] | null>(null);
   const s = useStore((x) => x);
   const today = dayKey();
-  const due = useMemo(() => dueCards(s, 1000), [s]);
+  const { ready } = useCourses(cardCourses(s));
+  const due = useMemo(() => (ready ? dueCards(s, 1000) : []), [s, ready]);
   const total = Object.keys(s.cards).length;
   const upcoming = useMemo(() => {
     const days = Array.from({ length: 7 }, (_, i) => addDays(today, i + 1));
@@ -38,7 +39,7 @@ export function Review() {
     const pool: Card[] = [];
     for (const { lesson, course } of allLessons) {
       if (!s.lessons[lesson.id]?.done) continue;
-      lesson.steps.forEach((st, i) => { if (isQuestion(st)) pool.push({ id: cardId(lesson.id, i), lessonId: lesson.id, courseId: course.id, step: st }); });
+      (fullLesson(lesson.id)?.steps ?? []).forEach((st, i) => { if (isQuestion(st)) pool.push({ id: cardId(lesson.id, i), lessonId: lesson.id, courseId: course.id, step: st }); });
     }
     for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
     setSession(pool.slice(0, 10));
@@ -57,7 +58,7 @@ export function Review() {
         <div className="two">
           <div className="panel" style={{ display: 'grid', gap: 14, alignContent: 'start' }}>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
-              <span className="display" style={{ fontSize: 64, color: due.length ? 'var(--red)' : 'var(--ink)' }}>{due.length}</span>
+              <span className="display" style={{ fontSize: 64, color: due.length ? 'var(--red)' : 'var(--ink)' }}>{ready ? due.length : '…'}</span>
               <span className="muted">{due.length === 1 ? 'vraag staat klaar' : 'vragen staan klaar'}</span>
             </div>
             {due.length > 0 ? (
@@ -136,7 +137,7 @@ function Session({ cards, onEnd }: { cards: Card[]; onEnd: () => void }) {
         <span className="tiny muted" style={{ minWidth: 40, textAlign: 'right', fontWeight: 600 }}>{i + 1}/{cards.length}</span>
       </div>
       <div className="player-body">
-        <div className="muted small" style={{ fontWeight: 600, marginTop: 6 }}>{c?.title} · {allLessons.find((l) => l.lesson.id === card.lessonId)?.lesson.title}</div>
+        <div className="muted small" style={{ fontWeight: 600, marginTop: 6 }}>{c?.title} · {lessonById(card.lessonId)?.lesson.title}</div>
         {step.title && <h2 className="step-title"><Md src={step.title} inline /></h2>}
         {step.body && <Md src={step.body} />}
         {step.widget && <Widget spec={step.widget} />}

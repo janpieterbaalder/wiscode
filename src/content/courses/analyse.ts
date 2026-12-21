@@ -1,11 +1,315 @@
-import type { Course } from '../../types';
+import type { Course, Lesson } from '../../types';
+
+const technieken: Lesson = {
+  id: 'an-technieken',
+  title: 'Integratietechnieken',
+  summary: 'Substitutie, partiële integratie en breuksplitsen: rekenregels voor afgeleiden, achterstevoren gelezen.',
+  minutes: 16,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Primitiveren is terugrekenen',
+      body: `Integreren betekent: zoek een functie $F$ waarvan de afgeleide $f$ is. Een paar ken je al door de rekenregels om te draaien:
+
+| $f(x)$ | primitieve $F(x)$ |
+|---|---|
+| $x^n$ ($n \\neq -1$) | $\\dfrac{x^{n+1}}{n+1}$ |
+| $\\dfrac1x$ | $\\ln\\lvert x\\rvert$ |
+| $e^x$ | $e^x$ |
+| $\\cos x$ | $\\sin x$ |
+| $\\sin x$ | $-\\cos x$ |
+
+Controleer een primitieve altijd door te differentiëren.`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $\\displaystyle\\int_0^2 (3x^2 + 4x)\\,dx$.',
+      mode: 'number',
+      answer: 16,
+      hint: 'Een primitieve is $x^3 + 2x^2$.',
+      explain: '$F(x) = x^3 + 2x^2$, dus $F(2) - F(0) = 8 + 8 = 16$.',
+    },
+    {
+      kind: 'learn',
+      title: 'De kettingregel achterstevoren',
+      body: `Met de kettingregel is $\\big(\\sin(x^2)\\big)' = \\cos(x^2) \\cdot 2x$. Lees het andersom:
+
+$$\\int 2x\\cos(x^2)\\,dx = \\sin(x^2) + C.$$
+
+Het patroon: een functie **van** $g(x)$, keer de afgeleide $g'(x)$. Zie je dat, dan is integreren makkelijk.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Bij welke integraal zie je het patroon $f(g(x)) \\cdot g\'(x)$ meteen?',
+      options: [
+        { text: '$\\int 2x\\,e^{x^2}\\,dx$', correct: true, why: '$g(x) = x^2$ en $g\'(x) = 2x$ staat er al bij. Uitkomst: $e^{x^2} + C$.' },
+        { text: '$\\int e^{x^2}\\,dx$', why: 'Hier ontbreekt de $2x$. Deze integraal heeft zelfs geen primitieve in formulevorm.' },
+        { text: '$\\int x\\,e^{x}\\,dx$', why: 'De binnenfunctie is $x$; de factor $x$ ervoor is geen afgeleide van iets binnenin. Dit vraagt partiële integratie.' },
+      ],
+      explain: 'Substitutie werkt als de afgeleide van de binnenfunctie (op een constante na) al als factor in de integraal staat.',
+    },
+    {
+      kind: 'learn',
+      title: 'Substitutie: een nieuwe letter',
+      body: `Maak het patroon zichtbaar met een nieuwe letter. Bij $\\int 2x(x^2 + 1)^3\\,dx$:
+
+1. Kies $u = x^2 + 1$. Dan $\\dfrac{du}{dx} = 2x$, dus $du = 2x\\,dx$.
+2. De integraal wordt $\\int u^3\\,du = \\tfrac14 u^4 + C$.
+3. Terugzetten: $\\tfrac14 (x^2 + 1)^4 + C$.
+
+Controle: differentiëren geeft $(x^2 + 1)^3 \\cdot 2x$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $\\displaystyle\\int_0^1 2x(x^2 + 1)^3\\,dx$.',
+      mode: 'number',
+      answer: 3.75,
+      hint: 'Vul $x = 1$ en $x = 0$ in in $\\tfrac14(x^2 + 1)^4$.',
+      explain: '$\\tfrac14 \\cdot 2^4 - \\tfrac14 \\cdot 1^4 = 4 - \\tfrac14 = 3{,}75$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Grenzen meenemen',
+      body: `Je hoeft niet terug te zetten als je de grenzen meevertaalt. Bij $u = x^2 + 1$ hoort $x = 0$ bij $u = 1$, en $x = 1$ bij $u = 2$:
+
+$$\\int_0^1 2x(x^2 + 1)^3\\,dx = \\int_1^2 u^3\\,du = \\tfrac14(16 - 1) = 3{,}75.$$`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $\\displaystyle\\int_0^{\\pi/2} \\sin x\\cos x\\,dx$ met $u = \\sin x$.',
+      mode: 'number',
+      answer: 0.5,
+      hint: '$du = \\cos x\\,dx$. Welke $u$-grenzen horen bij $x = 0$ en $x = \\pi/2$?',
+      explain: 'De grenzen worden $u = 0$ en $u = 1$: $\\int_0^1 u\\,du = \\tfrac12$.',
+    },
+    {
+      kind: 'learn',
+      title: 'De productregel achterstevoren',
+      body: `Uit de productregel $(fg)' = f'g + fg'$ volgt **partiële integratie**:
+
+$$\\int f\\,g'\\,dx = f\\,g - \\int f'\\,g\\,dx.$$
+
+Voorbeeld: $\\int x\\,e^x\\,dx$. Kies $f = x$ (wordt simpeler: $f' = 1$) en $g' = e^x$ (dus $g = e^x$):
+
+$$\\int x\\,e^x\\,dx = x\\,e^x - \\int e^x\\,dx = (x - 1)\\,e^x + C.$$`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $\\displaystyle\\int_0^1 x\\,e^x\\,dx$.',
+      mode: 'number',
+      answer: 1,
+      explain: '$\\big[(x - 1)e^x\\big]_0^1 = 0 - (-1) = 1$. Een mooi rond antwoord voor een integraal met $e$ erin.',
+    },
+    {
+      kind: 'choice',
+      question: 'Je wilt $\\int x\\cos x\\,dx$ partieel integreren. Wat kies je als $f$?',
+      options: [
+        { text: '$f = x$, want $f\' = 1$ maakt de nieuwe integraal simpeler', correct: true, why: 'Dan blijft $\\int \\sin x\\,dx$ over: makkelijk.' },
+        { text: '$f = \\cos x$', why: 'Dan wordt $g = \\tfrac12 x^2$ en krijg je $\\int \\tfrac12 x^2 \\sin x\\,dx$: erger dan je begon.' },
+        { text: 'Maakt niet uit', why: 'Het maakt veel uit: de ene keuze lost het op, de andere maakt het moeilijker.' },
+      ],
+      explain: 'Kies als $f$ wat eenvoudiger wordt door te differentiëren (zoals $x$ of $\\ln x$), en als $g\'$ wat je makkelijk primitiveert.',
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $\\displaystyle\\int_0^{\\pi} x\\sin x\\,dx$. (Typ gerust `pi`.)',
+      mode: 'number',
+      answer: 'pi',
+      tolerance: 1e-4,
+      hint: '$f = x$, $g\' = \\sin x$, dus $g = -\\cos x$.',
+      explain: '$\\big[-x\\cos x\\big]_0^{\\pi} + \\int_0^{\\pi}\\cos x\\,dx = \\pi + 0 = \\pi$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Een truc voor ln x',
+      body: `Hoe primitiveer je $\\ln x$? Lees het als $\\ln x \\cdot 1$ en kies $f = \\ln x$, $g' = 1$:
+
+$$\\int \\ln x\\,dx = x\\ln x - \\int x \\cdot \\frac1x\\,dx = x\\ln x - x + C.$$`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $\\displaystyle\\int_1^e \\ln x\\,dx$.',
+      mode: 'number',
+      answer: 1,
+      explain: '$\\big[x\\ln x - x\\big]_1^e = (e - e) - (0 - 1) = 1$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Breuken splitsen',
+      body: `Sommige breuken zijn een verschil van twee eenvoudige breuken:
+
+$$\\frac{1}{x(x + 1)} = \\frac1x - \\frac{1}{x + 1}.$$
+
+(Controleer: op één noemer brengen geeft $\\tfrac{(x + 1) - x}{x(x + 1)}$.) Elk stuk primitiveer je met $\\ln$:
+
+$$\\int \\frac{dx}{x(x + 1)} = \\ln\\lvert x\\rvert - \\ln\\lvert x + 1\\rvert + C.$$`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $\\displaystyle\\int_1^2 \\frac{dx}{x(x + 1)}$. (Een uitdrukking met `ln` mag.)',
+      mode: 'number',
+      answer: 'ln(4/3)',
+      tolerance: 1e-4,
+      explain: '$(\\ln 2 - \\ln 3) - (\\ln 1 - \\ln 2) = 2\\ln 2 - \\ln 3 = \\ln\\tfrac43 \\approx 0{,}2877$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Welke techniek past bij $\\int x^2 e^{x^3}\\,dx$?',
+      options: [
+        { text: 'Substitutie met $u = x^3$', correct: true, why: '$du = 3x^2\\,dx$: de $x^2$ staat er al. Uitkomst $\\tfrac13 e^{x^3} + C$.' },
+        { text: 'Partiële integratie', why: 'Dan moet je $e^{x^3}$ primitiveren, en dat lukt niet zonder substitutie.' },
+        { text: 'Breuksplitsen', why: 'Er is geen breuk om te splitsen.' },
+      ],
+      explain: 'Kijk eerst of de afgeleide van een binnenfunctie al als factor aanwezig is. Zo ja: substitutie.',
+    },
+    {
+      kind: 'learn',
+      title: 'Niet alles lukt',
+      body: `Differentiëren lukt altijd met de regels. Integreren niet: $\\int e^{-x^2}\\,dx$ heeft **geen** primitieve in formulevorm. Joseph Liouville bewees in de jaren 1830 dat zulke integralen echt onmogelijk zijn, niet alleen lastig.
+
+Toch weten we dat $\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt\\pi$, en de computer rekent elke bepaalde integraal numeriek uit. Deze integraal is het hart van de normale verdeling.`,
+    },
+  ],
+};
+
+const toepassingen: Lesson = {
+  id: 'an-toepassingen',
+  title: 'Toepassingen van integralen',
+  summary: 'Gemiddelden, oppervlakten tussen grafieken, volumes, afstand, arbeid en booglengte.',
+  minutes: 14,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Kleine stukjes optellen',
+      body: `Een integraal is een som van heel veel heel kleine stukjes. Dat idee werkt niet alleen voor oppervlakte. Steeds dezelfde drie stappen:
+
+1. hak het geheel in dunne plakjes;
+2. schrijf op wat één plakje bijdraagt;
+3. tel op met een integraal.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Het gemiddelde van een functie',
+      body: `Het gemiddelde van $n$ getallen is hun som gedeeld door $n$. Voor een functie op $[a, b]$ wordt de som een integraal:
+
+$$\\bar f = \\frac{1}{b - a}\\int_a^b f(x)\\,dx.$$
+
+Voorbeeld: het gemiddelde van $x^2$ op $[0, 3]$ is $\\tfrac13 \\cdot 9 = 3$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is het gemiddelde van $\\sin x$ op $[0, \\pi]$? (Een uitdrukking mag.)',
+      mode: 'number',
+      answer: '2/pi',
+      tolerance: 1e-4,
+      hint: '$\\int_0^{\\pi}\\sin x\\,dx = 2$.',
+      explain: '$\\tfrac{1}{\\pi} \\cdot 2 = \\tfrac2\\pi \\approx 0{,}637$. Daarom is de gemiddelde waarde van een wisselspanning ongeveer $64\\%$ van de top (over een halve golf).',
+    },
+    {
+      kind: 'learn',
+      title: 'Tussen twee grafieken',
+      body: `De oppervlakte tussen een bovenste grafiek $g$ en een onderste $f$ is
+
+$$\\int_a^b \\big(g(x) - f(x)\\big)\\,dx.$$
+
+Tussen $y = x$ en $y = x^2$ (ze snijden in $0$ en $1$) is dat $\\int_0^1 (x - x^2)\\,dx = \\tfrac12 - \\tfrac13 = \\tfrac16$.`,
+      widget: { type: 'plot', props: { fns: ['x', 'x^2'], x: [-0.3, 1.4], y: [-0.2, 1.4], legend: ['y = x', 'y = x²'] } },
+    },
+    {
+      kind: 'input',
+      question: 'Bereken de oppervlakte tussen $y = 2x$ en $y = x^2$. (Ze snijden in $x = 0$ en $x = 2$.)',
+      mode: 'number',
+      answer: '4/3',
+      tolerance: 1e-6,
+      explain: '$\\int_0^2 (2x - x^2)\\,dx = \\big[x^2 - \\tfrac13 x^3\\big]_0^2 = 4 - \\tfrac83 = \\tfrac43$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Volume met schijfjes',
+      body: `Draai de grafiek van $f$ rond de $x$-as. Er ontstaat een draailichaam. Snijd het in dunne schijfjes: elk schijfje is een cilindertje met straal $f(x)$ en dikte $dx$, dus volume $\\pi f(x)^2\\,dx$. Samen:
+
+$$V = \\pi\\int_a^b f(x)^2\\,dx.$$`,
+    },
+    {
+      kind: 'input',
+      question: 'Draai $y = x$ op $[0, 3]$ rond de $x$-as. Er ontstaat een kegel. Wat is het volume? (Typ bijvoorbeeld `9pi`.)',
+      mode: 'number',
+      answer: '9*pi',
+      tolerance: 1e-4,
+      explain: '$\\pi\\int_0^3 x^2\\,dx = \\pi \\cdot 9 = 9\\pi \\approx 28{,}3$. Controle met de kegelformule $\\tfrac13\\pi r^2 h = \\tfrac13\\pi \\cdot 9 \\cdot 3 = 9\\pi$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom staat er $f(x)^2$ in de volumeformule?',
+      options: [
+        { text: 'Elk schijfje is een cirkel met straal $f(x)$, en de oppervlakte van een cirkel is $\\pi r^2$', correct: true, why: 'Oppervlakte van het schijfje keer de dikte $dx$ geeft zijn volume.' },
+        { text: 'Om negatieve waarden kwijt te raken', why: 'Dat is een bijeffect. De reden is de cirkeloppervlakte $\\pi r^2$.' },
+        { text: 'Omdat volume altijd een kwadraat is', why: 'Volume heeft drie dimensies: $r^2$ uit het schijfje en $dx$ uit de dikte.' },
+      ],
+      explain: 'Zo kwam ook de bolformule tot stand: met $f(x) = \\sqrt{r^2 - x^2}$ geeft de integraal $\\tfrac43\\pi r^3$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Afstand uit snelheid',
+      body: `Rij je met snelheid $v(t)$, dan leg je in een klein tijdje $dt$ ongeveer $v(t)\\,dt$ af. De totale afstand is
+
+$$s = \\int_{t_0}^{t_1} v(t)\\,dt.$$
+
+Een auto remt af met $v(t) = 10 - 2t$ meter per seconde. Na $5$ seconden staat hij stil.`,
+      widget: { type: 'plot', props: { fns: ['10 - 2*x'], x: [-0.4, 6], y: [-1, 11], caption: 'Snelheid (m/s) tegen tijd (s). De oppervlakte is de remweg.' } },
+    },
+    {
+      kind: 'input',
+      question: 'Hoe lang is de remweg $\\int_0^5 (10 - 2t)\\,dt$ in meter?',
+      mode: 'number',
+      answer: 25,
+      unit: 'm',
+      explain: '$\\big[10t - t^2\\big]_0^5 = 50 - 25 = 25$ meter. Het is ook gewoon de driehoek onder de grafiek: $\\tfrac12 \\cdot 5 \\cdot 10$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Arbeid',
+      body: `Arbeid is kracht keer afstand. Verandert de kracht onderweg, dan tel je stukjes $F(x)\\,dx$ op. Een veer trekt terug met kracht $F = kx$ (de wet van Hooke). Uitrekken over afstand $s$ kost
+
+$$W = \\int_0^s kx\\,dx = \\tfrac12 k s^2.$$`,
+    },
+    {
+      kind: 'input',
+      question: 'Een veer heeft $k = 200$ N/m. Hoeveel joule kost het om hem $0{,}1$ m uit te rekken?',
+      mode: 'number',
+      answer: 1,
+      unit: 'J',
+      explain: '$\\tfrac12 \\cdot 200 \\cdot 0{,}1^2 = 100 \\cdot 0{,}01 = 1$ joule.',
+    },
+    {
+      kind: 'learn',
+      title: 'De lengte van een kromme',
+      body: `Een klein stukje kromme is bijna recht: $dx$ opzij en $f'(x)\\,dx$ omhoog. Volgens Pythagoras is het $\\sqrt{1 + f'(x)^2}\\,dx$ lang. Dus
+
+$$L = \\int_a^b \\sqrt{1 + f'(x)^2}\\,dx.$$`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoe lang is de lijn $y = 2x$ van $x = 0$ tot $x = 3$, volgens de formule? (Een uitdrukking mag.)',
+      mode: 'number',
+      answer: '3*sqrt(5)',
+      tolerance: 1e-4,
+      explain: '$f\' = 2$, dus $\\int_0^3 \\sqrt{5}\\,dx = 3\\sqrt5 \\approx 6{,}71$. Controle zonder integraal: van $(0, 0)$ naar $(3, 6)$ is $\\sqrt{9 + 36} = \\sqrt{45} = 3\\sqrt5$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Ouder dan de analyse',
+      body: `Het idee van dunne plakjes is ruim tweeduizend jaar oud. Archimedes bewees rond $250$ v.Chr. dat een stuk parabool precies $\\tfrac43$ keer zo groot is als de driehoek die erin past, door het gebied op te vullen met steeds kleinere driehoekjes. Newton en Leibniz maakten er in de zeventiende eeuw een rekenmethode van.`,
+    },
+  ],
+};
 
 export const analyse: Course = {
   id: 'analyse',
   track: 'wiskunde',
   title: 'Analyse: verandering',
   tagline: 'Afgeleiden en integralen vanuit één vraag: hoe snel verandert iets?',
-  description: 'De analyse begint bij een eenvoudige vraag: hoe snel verandert iets op één bepaald moment? Je bouwt de afgeleide op uit hellingen, leert de rekenregels begrijpen in plaats van stampen, zet ze in om te optimaliseren en vergelijkingen op te lossen, en ontdekt dat de integraal er de omgekeerde bewerking van is.',
+  description: 'De analyse begint bij een eenvoudige vraag: hoe snel verandert iets op één bepaald moment? Je bouwt de afgeleide op uit hellingen, leert de rekenregels begrijpen in plaats van stampen, zet ze in om te optimaliseren en vergelijkingen op te lossen, en ontdekt dat de integraal er de omgekeerde bewerking van is. Tot slot leer je integralen uitrekenen met substitutie en partiële integratie, en gebruik je ze voor volumes, afstanden en gemiddelden.',
   level: 'midden',
   art: 'tangent',
   prereq: ['fundamenten'],
@@ -504,9 +808,7 @@ print(integreer(math.sin, 0, math.pi, 100))
         },
       ],
     },
-  ],
-  planned: [
-    { title: 'Integratietechnieken', summary: 'Substitutie, partiële integratie en breuksplitsen.' },
-    { title: 'Toepassingen van integralen', summary: 'Volumes, booglengte, arbeid en gemiddelden.' },
+    technieken,
+    toepassingen,
   ],
 };
