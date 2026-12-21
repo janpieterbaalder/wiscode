@@ -410,6 +410,7 @@ p { margin: 0 0 0.9em; }
 .ttable td.ok { color: var(--ok); font-weight: 700; }
 .ttable td.no { color: var(--ink-3); }
 .ttable tr.cur td { background: var(--red-soft); }
+.ttable.tight th, .ttable.tight td { padding: 6px 9px; white-space: nowrap; }
 .gmat { display: grid; gap: 4px 6px; align-items: center; font-family: var(--mono); font-size: 16px; padding: 12px 2px 4px; max-width: 440px; }
 .gmat .gh { text-align: center; color: var(--ink-3); font-size: 13px; font-style: italic; }
 .gmat .gl { font-size: 13px; color: var(--ink-3); padding-right: 4px; font-weight: 700; }

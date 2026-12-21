@@ -252,25 +252,6 @@ export const planned: Course[] = [
   },
   // ---------- nieuw: code ----------
   {
-    id: 'data',
-    track: 'code',
-    title: 'Werken met data in Python',
-    tagline: 'Van een rommelig bestand naar een helder antwoord, in een paar regels Python.',
-    description: 'De meeste code ter wereld verwerkt data: metingen, verkopen, temperaturen, inschrijvingen. Je leert een CSV-bestand inlezen, gegevens opschonen, filteren, groeperen en samenvatten, en de uitkomst zo laten zien dat een ander hem begrijpt. Alles in gewoon Python, zodat je ziet wat bibliotheken als pandas voor je doen.',
-    level: 'basis',
-    art: 'table',
-    prereq: ['python'],
-    lessons: [],
-    planned: [
-      { title: 'Tabellen als lijsten van rijen', summary: 'Een CSV-bestand lezen en de eerste vragen stellen.' },
-      { title: 'Opschonen', summary: 'Lege cellen, tikfouten en getallen die als tekst binnenkomen.' },
-      { title: 'Filteren en sorteren', summary: 'Alleen de rijen die ertoe doen, in de goede volgorde.' },
-      { title: 'Groeperen en samenvatten', summary: 'Totalen en gemiddelden per categorie met een woordenboek.' },
-      { title: 'Tabellen koppelen', summary: 'Twee bestanden samenvoegen via een gemeenschappelijke sleutel.' },
-      { title: 'Laten zien', summary: 'Een grafiek in tekst, en de regels voor een eerlijke figuur.' },
-    ],
-  },
-  {
     id: 'software',
     track: 'code',
     title: 'Goed programmeren: testen en debuggen',
