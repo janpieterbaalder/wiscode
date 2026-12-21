@@ -933,6 +933,744 @@ assert_equal(afstand_bfs(g, (0, 0), (n - 1, n - 1)), 2 * (n - 1))`,
   ],
 };
 
+const dijkstra: Lesson = {
+  id: 'al-dijkstra',
+  title: 'Kortste paden: Dijkstra en A*',
+  summary: 'Routeplanners en prioriteitswachtrijen.',
+  minutes: 16,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Wegen hebben een lengte',
+      body: `BFS telt het aantal wegen: elke kant telt als $1$. Maar een routeplanner wil de kortste **afstand**, en wegen zijn niet even lang.
+
+In de graaf hieronder staat bij elke weg de lengte. Je wilt van $A$ naar $F$.`,
+      widget: { type: 'dijkstra', props: { mode0: 'graaf' } },
+    },
+    {
+      kind: 'choice',
+      question: 'De route $A \\to C \\to E \\to F$ gebruikt maar drie wegen. Is dat de kortste route?',
+      options: [
+        { text: 'Nee: die is $2 + 10 + 2 = 14$, en er is een kortere', correct: true, why: 'Er is een route met meer wegen die toch korter is. Zoek maar.' },
+        { text: 'Ja: met minder wegen ben je eerder', why: 'Alleen als alle wegen even lang zijn. De weg van $C$ naar $E$ is $10$ lang.' },
+      ],
+      explain: 'Minder wegen is niet hetzelfde als minder kilometers. Daarvoor heb je een ander algoritme nodig.',
+    },
+    {
+      kind: 'learn',
+      title: 'Het idee van Dijkstra',
+      body: `Edsger Dijkstra bedacht in $1956$ een oplossing, naar eigen zeggen in twintig minuten op een terras in Amsterdam. Het idee:
+
+1. Geef elke knoop een voorlopige afstand: $0$ voor de start, $\\infty$ voor de rest.
+2. Kies de knoop met de **kleinste** voorlopige afstand die nog niet vastligt. Die afstand ligt nu vast.
+3. Kijk naar zijn buren: is de route via deze knoop korter, verbeter dan hun voorlopige afstand.
+4. Herhaal tot alles vastligt.
+
+Druk op "Stap" en volg de getallen bij de knopen.`,
+      widget: { type: 'dijkstra', props: { mode0: 'graaf' } },
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de kortste afstand van $A$ naar $F$?',
+      mode: 'number',
+      answer: 13,
+      explain: 'De route $A \\to C \\to B \\to D \\to E \\to F$: $2 + 1 + 5 + 3 + 2 = 13$. Vijf wegen, maar korter dan elke route met drie.',
+    },
+    {
+      kind: 'choice',
+      question: 'In welke volgorde komen de knopen vast te liggen?',
+      options: [
+        { text: '$A, C, B, D, E, F$', correct: true, why: 'Op volgorde van afstand: $0, 2, 3, 8, 11, 13$.' },
+        { text: '$A, B, C, D, E, F$', why: 'Niet op alfabet. $C$ (afstand $2$) is eerder aan de beurt dan $B$ (afstand $3$).' },
+        { text: '$A, C, E, F$', why: 'Dat is een route, geen volgorde. Dijkstra legt alle knopen vast.' },
+      ],
+      explain: 'Dijkstra werkt als BFS, maar in volgorde van **afstand** in plaats van aantal stappen.',
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom mag de knoop met de kleinste voorlopige afstand meteen vastliggen?',
+      options: [
+        { text: 'Elke andere route loopt via een knoop die al minstens zo ver is, en wegen kunnen de afstand niet kleiner maken', correct: true, why: 'Een omweg via een verdere knoop kan nooit korter uitkomen, zolang geen weg een negatieve lengte heeft.' },
+        { text: 'Omdat hij het dichtst bij het doel ligt', why: 'Dijkstra kijkt naar de afstand vanaf de start, niet naar het doel.' },
+        { text: 'Dat mag niet altijd: soms moet je later terug', why: 'Bij lengtes van $0$ of meer klopt het altijd. Dat is het mooie van Dijkstra.' },
+      ],
+      explain: 'Met negatieve lengtes gaat dit mis: dan kan een omweg ineens korter zijn. Daarvoor bestaan andere algoritmen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Een prioriteitswachtrij',
+      body: `Steeds de kleinste uit de wachtrij halen moet snel gaan. Daarvoor is er de **prioriteitswachtrij**. In Python heet die \`heapq\`:
+
+\`\`\`python
+import heapq
+rij = []
+heapq.heappush(rij, (5, "D"))
+heapq.heappush(rij, (2, "C"))
+heapq.heappush(rij, (3, "B"))
+heapq.heappop(rij)    # (2, "C")
+\`\`\`
+
+\`heappop\` geeft altijd het kleinste element, en kost maar zo'n $\\log n$ stappen.`,
+    },
+    {
+      kind: 'input',
+      question: 'Je doet `heappush` met $7$, $4$, $9$ en $1$, en daarna twee keer `heappop`. Wat geeft de tweede `heappop`?',
+      mode: 'number',
+      answer: 4,
+      explain: 'De eerste geeft $1$, de tweede de kleinste van wat er overblijft: $4$.',
+    },
+    {
+      kind: 'code',
+      title: 'Dijkstra schrijven',
+      body: 'Maak `dijkstra(graaf, start)` af. `graaf[knoop]` is een lijst van paren `(buur, lengte)`. Geef een dict terug met de kortste afstand naar elke bereikbare knoop. Het ophalen uit de wachtrij staat er al. Bekijk de buren: is `d + lengte` korter dan wat je al had, sla het dan op en zet de buur in de wachtrij.',
+      lang: 'python',
+      starter: `import heapq
+
+def dijkstra(graaf, start):
+    afstand = {start: 0}
+    wachtrij = [(0, start)]
+    klaar = set()
+    while wachtrij:
+        d, knoop = heapq.heappop(wachtrij)
+        if knoop in klaar:
+            continue
+        klaar.add(knoop)
+        # bekijk hier de buren van knoop
+    return afstand
+`,
+      solution: `import heapq
+
+def dijkstra(graaf, start):
+    afstand = {start: 0}
+    wachtrij = [(0, start)]
+    klaar = set()
+    while wachtrij:
+        d, knoop = heapq.heappop(wachtrij)
+        if knoop in klaar:
+            continue
+        klaar.add(knoop)
+        for buur, lengte in graaf[knoop]:
+            nieuw = d + lengte
+            if buur not in afstand or nieuw < afstand[buur]:
+                afstand[buur] = nieuw
+                heapq.heappush(wachtrij, (nieuw, buur))
+    return afstand
+`,
+      tests: [
+        { name: 'de graaf uit de les', code: 'g = {}\nfor a, b, w in [("A", "B", 4), ("A", "C", 2), ("C", "B", 1), ("B", "D", 5), ("C", "E", 10), ("D", "E", 3), ("D", "F", 6), ("E", "F", 2)]:\n    g.setdefault(a, []).append((b, w))\n    g.setdefault(b, []).append((a, w))\nassert_equal(dijkstra(g, "A"), {"A": 0, "B": 3, "C": 2, "D": 8, "E": 11, "F": 13})' },
+        { name: 'een omweg kan korter zijn', code: 'g = {"S": [("T", 100), ("X", 1)], "X": [("T", 1)], "T": []}\nassert_equal(dijkstra(g, "S")["T"], 2)' },
+        { name: 'onbereikbaar blijft weg', code: 'g = {"A": [("B", 1)], "B": [], "C": [("A", 1)]}\nassert_equal(dijkstra(g, "A"), {"A": 0, "B": 1})' },
+      ],
+      hint: '`for buur, lengte in graaf[knoop]:` en dan `nieuw = d + lengte`. Is `buur` nog onbekend of `nieuw` kleiner, sla op en doe `heapq.heappush(wachtrij, (nieuw, buur))`.',
+      explain: 'Een knoop kan meerdere keren in de wachtrij komen, met steeds een betere afstand. De regel `if knoop in klaar: continue` slaat de oude, verouderde exemplaren over.',
+    },
+    {
+      kind: 'learn',
+      title: 'A*: zoeken in de goede richting',
+      body: `Dijkstra kijkt in alle richtingen even ver, als een cirkel die groeit. Maar een routeplanner weet waar het doel ligt. **A*** (Hart, Nilsson en Raphael, $1968$) gebruikt dat: hij kiest steeds de knoop met de kleinste
+
+$$\\text{afgelegde afstand} + \\text{geschatte rest}.$$
+
+Hieronder lopen ze allebei door een rooster met een muur. Elke stap is $1$ lang, en de schatting is het aantal stappen als de muur er niet was. Vergelijk het aantal bekeken vakjes.`,
+      widget: { type: 'dijkstra', props: { mode0: 'rooster' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Welke schatting voor de rest mag A* gebruiken op een wegenkaart, als je het echt kortste pad wilt?',
+      options: [
+        { text: 'De afstand hemelsbreed tot het doel', correct: true, why: 'Over de weg is het nooit korter dan hemelsbreed. De schatting is dus nooit te hoog, en dan vindt A* gegarandeerd de kortste route.' },
+        { text: 'Twee keer de afstand hemelsbreed', why: 'Die kan te hoog zijn. Dan kan A* een kortere route over het hoofd zien.' },
+        { text: 'Een willekeurig getal', why: 'Een slechte schatting stuurt A* de verkeerde kant op, of laat hem de kortste route missen.' },
+      ],
+      explain: 'Een schatting die nooit te hoog is, heet **toelaatbaar**. Met schatting $0$ is A* precies Dijkstra.',
+    },
+    {
+      kind: 'input',
+      question: 'Je mag alleen horizontaal en verticaal stappen. Wat is de schatting zonder muren van vakje $(0, 0)$ naar $(5, 3)$?',
+      mode: 'number',
+      answer: 8,
+      explain: '$5$ stappen opzij en $3$ omhoog: $5 + 3 = 8$. Deze afstand heet de **manhattanafstand**, naar de rechte straten van Manhattan.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- **Dijkstra** legt knopen vast in volgorde van afstand. Steeds de dichtstbijzijnde onzekere knoop is definitief, zolang geen weg negatief is.
+- Een **prioriteitswachtrij** (\`heapq\`) geeft snel de kleinste.
+- **A*** telt er een schatting van de rest bij op. Is die nooit te hoog, dan vindt hij net zo goed de kortste route, met veel minder zoekwerk.`,
+    },
+  ],
+};
+
+const hashing: Lesson = {
+  id: 'al-hashing',
+  title: 'Hashing',
+  summary: 'Hoe een dictionary in constante tijd zoekt.',
+  minutes: 16,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Zoeken zonder te zoeken',
+      body: `In een lijst van een miljoen woorden kost zoeken een miljoen stappen. Is de lijst gesorteerd, dan zijn het met binair zoeken nog zo'n $20$. Een Python-\`dict\` doet het in gemiddeld **één** stap, hoe groot hij ook is.
+
+Hoe kan dat? Door niet te zoeken, maar uit te **rekenen** waar iets staat.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Een kast met laatjes',
+      body: `Neem een kast met $10$ laatjes. Een **hashfunctie** maakt van elke sleutel een getal, bijvoorbeeld door de lettercodes op te tellen:
+
+$$\\texttt{kat} \\to 107 + 97 + 116 = 320.$$
+
+De rest bij deling door $10$ zegt welk laatje: $320$ gaat in laatje $0$. Wil je later \`kat\` terugvinden, dan reken je hetzelfde uit en open je alleen laatje $0$.`,
+    },
+    {
+      kind: 'input',
+      question: 'De lettercodes van `a` en `b` zijn $97$ en $98$. In welk van de $10$ laatjes komt `ab`?',
+      mode: 'number',
+      answer: 5,
+      explain: '$97 + 98 = 195$, en de rest bij deling door $10$ is $5$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Probeer het',
+      body: `Voeg hieronder woorden toe en kijk in welk laatje ze komen. Een rood laatje bevat meer dan één woord: daar zijn sleutels **gebotst**.`,
+      widget: { type: 'hashtabel', props: {} },
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom komen `kat` en `tak` met de som van de letters altijd in hetzelfde laatje?',
+      options: [
+        { text: 'Ze hebben dezelfde letters, dus dezelfde som', correct: true, why: 'Optellen trekt zich niets aan van de volgorde.' },
+        { text: 'Omdat ze allebei drie letters hebben', why: 'Woorden van drie letters kunnen best een andere som hebben, zoals `vis` en `kat`.' },
+        { text: 'Dat is toeval', why: 'Het gebeurt bij elk aantal laatjes: de som is gewoon gelijk.' },
+      ],
+      explain: 'Alle **anagrammen** (woorden met dezelfde letters) botsen met deze hashfunctie. Dat is een teken dat hij niet goed is.',
+    },
+    {
+      kind: 'learn',
+      title: 'Botsingen zijn onvermijdelijk',
+      body: `Er zijn veel meer mogelijke woorden dan laatjes, dus botsingen zijn niet te voorkomen. En ze komen sneller dan je denkt. In een groep van $23$ mensen is de kans al groter dan $50\\%$ dat twee dezelfde verjaardag hebben, terwijl er $365$ "laatjes" zijn.
+
+De oplossing is simpel: elk laatje bevat een kleine lijst. Bij zoeken loop je alleen die ene lijst langs. Zolang de lijsten kort blijven, is dat snel.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Een betere hashfunctie',
+      body: `Een goede hashfunctie verspreidt de sleutels zo gelijk mogelijk. Laat bijvoorbeeld ook de volgorde meetellen: begin met $h = 0$ en doe per letter
+
+$$h = 31 \\cdot h + \\text{lettercode}.$$
+
+Nu krijgen \`kat\` en \`tak\` een andere waarde. Neem je ook nog een priemgetal als aantal laatjes, dan verdelen de sleutels zich nog beter. Kies hieronder "31·h + letter" en "13 laatjes", en voeg alle woorden toe.`,
+      widget: { type: 'hashtabel', props: {} },
+    },
+    {
+      kind: 'learn',
+      title: 'Vol is vol',
+      body: `De **vullingsgraad** is het aantal sleutels gedeeld door het aantal laatjes. Dat is ook de gemiddelde lengte van een lijst. Wordt hij te groot, dan wordt zoeken trager.
+
+Daarom maakt een hashtabel zichzelf op tijd groter: ongeveer twee keer zoveel laatjes, en alle sleutels opnieuw verdelen. Dat kost af en toe veel werk, maar gemiddeld blijft elke toevoeging één stap. Python doet dat bij een vullingsgraad van ongeveer $\\tfrac23$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Een tabel heeft $8$ laatjes en $6$ sleutels. Wat is de vullingsgraad?',
+      mode: 'number',
+      answer: 0.75,
+      explain: '$\\frac{6}{8} = 0{,}75$. Gemiddeld zit er dus driekwart sleutel in een laatje.',
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom moet je bij het vergroten **alle** sleutels opnieuw verdelen?',
+      options: [
+        { text: 'Het laatje is de rest bij deling door het aantal laatjes, en dat aantal verandert', correct: true, why: 'Met $10$ laatjes ging $320$ in laatje $0$, met $13$ laatjes in laatje $8$.' },
+        { text: 'Omdat de hashfunctie verandert', why: 'De hashfunctie blijft hetzelfde. Alleen de deling door het aantal laatjes geeft een andere rest.' },
+        { text: 'Dat hoeft niet: de oude sleutels kunnen blijven staan', why: 'Dan zoek je later in het verkeerde laatje en vind je ze niet meer.' },
+      ],
+      explain: '$320 = 24 \\cdot 13 + 8$. Een sleutel die blijft liggen, kun je niet meer terugvinden.',
+    },
+    {
+      kind: 'code',
+      title: 'Zelf een hashtabel',
+      body: 'Een tabel is een lijst van laatjes, en elk laatje is een lijst van paren `(sleutel, waarde)`. Maak `voeg_toe` en `zoek` af. Staat de sleutel er al, dan vervangt `voeg_toe` de waarde. `zoek` geeft de waarde, of `None` als de sleutel er niet is.',
+      lang: 'python',
+      starter: `def h(sleutel):
+    waarde = 0
+    for c in sleutel:
+        waarde = (waarde * 31 + ord(c)) % 1000000007
+    return waarde
+
+def maak_tabel(m):
+    return [[] for _ in range(m)]
+
+def voeg_toe(tabel, sleutel, waarde):
+    laatje = tabel[h(sleutel) % len(tabel)]
+    laatje.append((sleutel, waarde))
+
+def zoek(tabel, sleutel):
+    return None
+`,
+      solution: `def h(sleutel):
+    waarde = 0
+    for c in sleutel:
+        waarde = (waarde * 31 + ord(c)) % 1000000007
+    return waarde
+
+def maak_tabel(m):
+    return [[] for _ in range(m)]
+
+def voeg_toe(tabel, sleutel, waarde):
+    laatje = tabel[h(sleutel) % len(tabel)]
+    for i, (s, w) in enumerate(laatje):
+        if s == sleutel:
+            laatje[i] = (sleutel, waarde)
+            return
+    laatje.append((sleutel, waarde))
+
+def zoek(tabel, sleutel):
+    laatje = tabel[h(sleutel) % len(tabel)]
+    for s, w in laatje:
+        if s == sleutel:
+            return w
+    return None
+`,
+      tests: [
+        { name: 'toevoegen en terugvinden', code: 't = maak_tabel(8)\nvoeg_toe(t, "kat", 1)\nvoeg_toe(t, "hond", 2)\nassert_equal(zoek(t, "kat"), 1)\nassert_equal(zoek(t, "hond"), 2)' },
+        { name: 'ontbrekende sleutel', code: 't = maak_tabel(8)\nvoeg_toe(t, "kat", 1)\nassert zoek(t, "vis") is None' },
+        { name: 'vervangen', code: 't = maak_tabel(8)\nvoeg_toe(t, "kat", 1)\nvoeg_toe(t, "kat", 5)\nassert_equal(zoek(t, "kat"), 5)\nassert_equal(sum(len(l) for l in t), 1)' },
+        { name: 'duizend sleutels in 64 laatjes', code: 't = maak_tabel(64)\nfor i in range(1000):\n    voeg_toe(t, f"woord{i}", i)\nassert all(zoek(t, f"woord{i}") == i for i in range(1000))' },
+      ],
+      hint: 'In beide functies: loop het juiste laatje langs met `for s, w in laatje:` en vergelijk `s == sleutel`. Gebruik in `voeg_toe` `enumerate` om de plek te weten.',
+      explain: 'Waarom `[[] for _ in range(m)]` en niet `[[]] * m`? Dat laatste maakt $m$ namen voor **dezelfde** lege lijst: alles zou in één laatje belanden.',
+    },
+    {
+      kind: 'code',
+      title: 'Anagrammen groeperen',
+      body: 'Schrijf `groepeer(woorden)`: een lijst van groepjes woorden die uit dezelfde letters bestaan. Gebruik een dict met als sleutel de gesorteerde letters, zoals `"".join(sorted("tak"))`, wat `"akt"` geeft.',
+      lang: 'python',
+      starter: `def groepeer(woorden):
+    return [[w] for w in woorden]
+`,
+      solution: `def groepeer(woorden):
+    groepen = {}
+    for w in woorden:
+        sleutel = "".join(sorted(w))
+        groepen.setdefault(sleutel, []).append(w)
+    return list(groepen.values())
+`,
+      tests: [
+        { name: 'kat en tak', code: 'uit = sorted(sorted(g) for g in groepeer(["kat", "tak", "vis"]))\nassert_equal(uit, [["kat", "tak"], ["vis"]])' },
+        { name: 'drie keer hetzelfde', code: 'uit = sorted(sorted(g) for g in groepeer(["pot", "top", "opt", "rest", "ster", "melk", "klem"]))\nassert_equal(uit, [["klem", "melk"], ["opt", "pot", "top"], ["rest", "ster"]])' },
+      ],
+      hint: '`groepen.setdefault(sleutel, []).append(w)` maakt de lijst aan als die er nog niet is, en voegt `w` toe.',
+      explain: 'Je bedenkt zelf een sleutel waarbij alles wat bij elkaar hoort dezelfde waarde krijgt. Elk woord kost maar één keer sorteren en één keer opzoeken, ook bij een miljoen woorden.',
+    },
+    {
+      kind: 'learn',
+      title: 'Hashing overal',
+      body: `Hashfuncties zitten overal. Een website bewaart niet je wachtwoord, maar alleen een hash ervan. Bij het inloggen hasht hij wat je intypt en vergelijkt de uitkomsten. Bij een download staat vaak een **controlegetal**, zoals een SHA-256-hash. Ook \`git\` geeft elke versie van je code een hash als naam.
+
+Daarvoor gebruik je **cryptografische** hashfuncties. Daarbij is het in de praktijk onmogelijk om twee invoeren met dezelfde hash te vinden, of terug te rekenen wat de invoer was.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom bewaart een website alleen een hash van je wachtwoord?',
+      options: [
+        { text: 'Lekt de database uit, dan hebben aanvallers niet meteen alle wachtwoorden', correct: true, why: 'Uit een goede hash kun je het wachtwoord niet terugrekenen. Wel kunnen aanvallers veelgebruikte wachtwoorden proberen, dus kies een lang en uniek wachtwoord.' },
+        { text: 'Omdat een hash minder ruimte kost', why: 'Dat scheelt weinig. Het gaat om veiligheid.' },
+        { text: 'Zodat de website je wachtwoord kan terugsturen als je het vergeten bent', why: 'Dat kan juist niet: daarom krijg je een link om een nieuw wachtwoord te kiezen.' },
+      ],
+      explain: 'Kan een website je je oude wachtwoord terugsturen, dan bewaart hij het niet als hash. Dat is een slecht teken.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Een **hashfunctie** maakt van een sleutel een getal. De rest bij deling door het aantal laatjes zegt waar de sleutel staat.
+- **Botsingen** zijn onvermijdelijk. Elk laatje bevat daarom een korte lijst.
+- Een goede hashfunctie verspreidt de sleutels gelijkmatig. Bij een te hoge **vullingsgraad** worden de laatjes verdubbeld.
+- Zo zoekt een \`dict\` gemiddeld in één stap.`,
+    },
+  ],
+};
+
+const gretig: Lesson = {
+  id: 'al-gretig',
+  title: 'Gretige algoritmen en minimale opspannende bomen',
+  summary: 'Wanneer de lokaal beste keuze ook globaal de beste is.',
+  minutes: 16,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Pak wat het beste lijkt',
+      body: `Een **gretig** algoritme kiest bij elke stap wat op dat moment het beste lijkt, en kijkt nooit meer terug.
+
+Wisselgeld is een voorbeeld. Moet je $87$ cent teruggeven met euromunten ($50, 20, 10, 5, 2, 1$), dan pak je steeds de grootste munt die nog past: $50 + 20 + 10 + 5 + 2 = 87$. Dat zijn $5$ munten, en minder kan niet.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel euromunten geeft de gretige methode voor $68$ cent?',
+      mode: 'number',
+      answer: 5,
+      explain: '$50 + 10 + 5 + 2 + 1 = 68$: vijf munten.',
+    },
+    {
+      kind: 'learn',
+      title: 'Wanneer het misgaat',
+      body: `Gretig is niet altijd goed. Stel dat er munten van $1$, $3$ en $4$ zijn, en je moet $6$ teruggeven. Gretig pakt eerst de $4$, en dan nog twee keer $1$. Maar $3 + 3$ kan met twee munten.
+
+In de les over dynamisch programmeren loste je dit exact op met een tabel. Gretig is sneller, maar je moet zeker weten dat het werkt.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Wanneer is een gretig algoritme goed?',
+      options: [
+        { text: 'Alleen als je kunt bewijzen dat de lokaal beste keuze nooit een betere oplossing blokkeert', correct: true, why: 'Bij euromunten kan dat, bij munten van $1$, $3$ en $4$ niet.' },
+        { text: 'Altijd: de beste stap levert het beste antwoord', why: 'Het voorbeeld met $6$ laat zien dat het mis kan gaan.' },
+        { text: 'Nooit: je moet altijd alles proberen', why: 'Soms werkt gretig wel, en dan is het veel sneller dan alles proberen.' },
+      ],
+      explain: 'De kunst is dus niet het algoritme bedenken, maar bewijzen dat het klopt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Zoveel mogelijk afspraken',
+      body: `Een zaal, en een lijst afspraken met een begin- en eindtijd. Hoeveel afspraken passen er zonder overlap in?
+
+Er zijn verschillende gretige regels te bedenken: kies steeds de kortste afspraak, of de afspraak die het vroegst begint. Maar de regel die altijd werkt is: **kies steeds de afspraak die het eerst afloopt**, en sla alles over wat daarmee botst. Wie het eerst klaar is, laat de meeste tijd over voor de rest.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Afspraken van $1$ tot $6$, van $5$ tot $7$ en van $6$ tot $10$ uur. Wat doet de regel "kortste eerst"?',
+      options: [
+        { text: 'Hij kiest $5$ tot $7$, en dan past er niets meer', correct: true, why: 'Die korte afspraak botst met beide andere. "Eerst klaar" kiest $1$ tot $6$ en $6$ tot $10$: twee afspraken.' },
+        { text: 'Hij kiest $1$ tot $6$ en $6$ tot $10$', why: 'Dat doet "eerst klaar". De kortste afspraak is $5$ tot $7$, van twee uur.' },
+        { text: 'Hij kiest alle drie', why: 'Ze overlappen: $5$ tot $7$ botst met allebei de andere.' },
+      ],
+      explain: 'Eén tegenvoorbeeld is genoeg om een gretige regel af te schieten.',
+    },
+    {
+      kind: 'code',
+      title: 'Afspraken kiezen',
+      body: 'De functie `kies(afspraken)` kiest gretig afspraken `(begin, eind)`. Hij sorteert nu op begintijd, en dat gaat mis. Laat hem sorteren op eindtijd. Een afspraak mag beginnen op het moment dat de vorige eindigt.',
+      lang: 'python',
+      starter: `def kies(afspraken):
+    gekozen = []
+    eind = float("-inf")
+    for begin, einde in sorted(afspraken):
+        if begin >= eind:
+            gekozen.append((begin, einde))
+            eind = einde
+    return gekozen
+`,
+      solution: `def kies(afspraken):
+    gekozen = []
+    eind = float("-inf")
+    for begin, einde in sorted(afspraken, key=lambda a: a[1]):
+        if begin >= eind:
+            gekozen.append((begin, einde))
+            eind = einde
+    return gekozen
+`,
+      tests: [
+        { name: 'één lange afspraak blokkeert niet alles', code: 'assert_equal(len(kies([(0, 24), (1, 3), (4, 6), (7, 9)])), 3)' },
+        { name: 'het voorbeeld uit de les', code: 'assert_equal(kies([(1, 6), (5, 7), (6, 10)]), [(1, 6), (6, 10)])' },
+        { name: 'een drukke dag', code: 'a = [(9, 10), (9, 12), (10, 11), (11, 13), (12, 14), (13, 15), (10, 16)]\nassert_equal(len(kies(a)), 4)' },
+      ],
+      hint: '`sorted(afspraken, key=lambda a: a[1])` sorteert op het tweede getal: de eindtijd.',
+      explain: 'Waarom werkt dit? Stel dat een beste planning een andere eerste afspraak kiest. Ruil die om voor de afspraak die het eerst afloopt: er past dan nog steeds alles. Zo\'n **ruilargument** is de standaardmanier om een gretig algoritme te bewijzen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Kabels leggen',
+      body: `Acht dorpen moeten op het glasvezelnet, met zo weinig mogelijk kabel. Elk dorp moet met elk ander verbonden zijn, maar mag via andere dorpen lopen.
+
+De beste oplossing heeft geen kringetjes: een overbodige kabel in een kring kun je altijd weghalen. Zo'n verbonden netwerk zonder kringen heet een **boom**. De kortste boom die alle dorpen verbindt, heet een **minimale opspannende boom**.`,
+    },
+    {
+      kind: 'input',
+      question: 'Een boom verbindt $8$ dorpen. Hoeveel kabels heeft hij?',
+      mode: 'number',
+      answer: 7,
+      explain: 'Elke kabel verbindt één nieuw dorp aan het net. Na het eerste dorp heb je er nog $7$ nodig. Een boom met $n$ knopen heeft altijd $n - 1$ kanten.',
+    },
+    {
+      kind: 'learn',
+      title: 'Kruskal',
+      body: `Het algoritme van **Kruskal** ($1956$) is gretig: bekijk de kabels van kort naar lang, en leg elke kabel aan, **behalve** als de twee dorpen al verbonden zijn. Dan zou hij een kringetje maken.
+
+Druk op "Volgende kabel".`,
+      widget: { type: 'kruskal', props: {} },
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de totale lengte van de minimale opspannende boom in de figuur?',
+      mode: 'number',
+      answer: 28,
+      explain: 'De kabels $3 + 3 + 4 + 4 + 4 + 5 + 5 = 28$. Zeven kabels voor acht dorpen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Waarom gretig hier wel werkt',
+      body: `Verdeel de dorpen in twee groepen, hoe dan ook. Er moet minstens één kabel tussen de groepen lopen. De **kortste** kabel tussen de groepen is altijd veilig om te nemen. Zat er in een beste oplossing een langere kabel tussen de groepen, dan ruil je die om en wordt het netwerk alleen maar korter.
+
+Kruskal neemt steeds zo'n kortste kabel tussen twee stukken. Daarom is het resultaat altijd optimaal. Het eerste algoritme voor dit probleem kwam van Otakar Borůvka, in $1926$, voor het elektriciteitsnet van Moravië.`,
+    },
+    {
+      kind: 'code',
+      title: 'Kruskal schrijven',
+      body: 'Maak `kruskal(n, kabels)` af. De dorpen zijn $0$ tot en met $n - 1$, en een kabel is `(a, b, lengte)`. `ouder` houdt bij welk dorp de "baas" van elke groep is, en `vind(x)` geeft de baas van de groep van `x`. Neem een kabel alleen als `a` en `b` verschillende bazen hebben. Voeg daarna de groepen samen met `ouder[baas_a] = baas_b`.',
+      lang: 'python',
+      starter: `def kruskal(n, kabels):
+    ouder = list(range(n))
+
+    def vind(x):
+        while ouder[x] != x:
+            x = ouder[x]
+        return x
+
+    gekozen = []
+    for a, b, lengte in sorted(kabels, key=lambda k: k[2]):
+        # neem de kabel alleen als a en b nog niet verbonden zijn
+        gekozen.append((a, b, lengte))
+    return gekozen
+`,
+      solution: `def kruskal(n, kabels):
+    ouder = list(range(n))
+
+    def vind(x):
+        while ouder[x] != x:
+            x = ouder[x]
+        return x
+
+    gekozen = []
+    for a, b, lengte in sorted(kabels, key=lambda k: k[2]):
+        baas_a, baas_b = vind(a), vind(b)
+        if baas_a != baas_b:
+            ouder[baas_a] = baas_b
+            gekozen.append((a, b, lengte))
+    return gekozen
+`,
+      tests: [
+        { name: 'een driehoek', code: 'k = kruskal(3, [(0, 1, 1), (1, 2, 2), (0, 2, 3)])\nassert_equal(sum(e[2] for e in k), 3)' },
+        { name: 'de dorpen uit de figuur', code: 'kabels = [(0, 1, 4), (0, 4, 6), (0, 5, 7), (1, 2, 5), (1, 5, 3), (2, 3, 6), (2, 5, 4), (2, 6, 5), (3, 6, 4), (3, 7, 8), (4, 5, 5), (5, 6, 6), (6, 7, 3)]\nk = kruskal(8, kabels)\nassert_equal(len(k), 7)\nassert_equal(sum(e[2] for e in k), 28)' },
+      ],
+      hint: '`baas_a, baas_b = vind(a), vind(b)`, en dan `if baas_a != baas_b:` met daarin het samenvoegen en het toevoegen.',
+      explain: 'Deze manier om groepen bij te houden heet **union-find**. Met een paar extra trucs kost elke `vind` bijna geen tijd, zelfs bij miljoenen knopen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Een **gretig** algoritme kiest steeds wat nu het beste lijkt. Dat is snel, maar alleen goed als je het kunt bewijzen.
+- Bij afspraken werkt "eerst klaar". Bij munten van $1$, $3$ en $4$ werkt gretig niet.
+- **Kruskal** vindt een **minimale opspannende boom**: neem kabels van kort naar lang, behalve als ze een kringetje maken.`,
+    },
+  ],
+};
+
+const stroom: Lesson = {
+  id: 'al-stroom',
+  title: 'Stroomnetwerken',
+  summary: 'Maximale stroom en minimale snede.',
+  minutes: 16,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Hoeveel past erdoor?',
+      body: `Een netwerk van buizen, wegen of datakabels. Elke verbinding heeft een **capaciteit**: hoeveel er per seconde doorheen kan. Hoeveel kan er in totaal van de **bron** $s$ naar de **put** $t$?
+
+Twee regels:
+- door een verbinding gaat nooit meer dan de capaciteit;
+- bij elke tussenknoop gaat er evenveel uit als erin komt.`,
+      widget: { type: 'stroom', props: {} },
+    },
+    {
+      kind: 'choice',
+      question: 'Knoop $a$ krijgt hoogstens $9$ binnen, en heeft uitgangen met capaciteit $6$ en $4$. Hoeveel kan er hoogstens uit $a$ wegstromen?',
+      options: [
+        { text: '$9$', correct: true, why: 'Er kan $10$ uit, maar er komt maar $9$ binnen. Wat erin komt, moet eruit, en meer niet.' },
+        { text: '$10$', why: 'Dan zou er bij $a$ iets uit het niets ontstaan.' },
+        { text: '$6$', why: 'Er zijn twee uitgangen. Samen kunnen ze meer dan $6$ aan.' },
+      ],
+      explain: 'De smalste plek bepaalt hoeveel er doorheen kan, net als in het verkeer.',
+    },
+    {
+      kind: 'learn',
+      title: 'Een pad vol duwen',
+      body: `Een eenvoudig plan: zoek een pad van $s$ naar $t$ waar nog ruimte is. Het smalste stuk van dat pad, het **knelpunt**, bepaalt hoeveel je er extra doorheen kunt sturen. Duw dat erdoor en zoek het volgende pad. Stop als er geen pad met ruimte meer is.
+
+Druk hieronder op "Volgend pad".`,
+      widget: { type: 'stroom', props: {} },
+    },
+    {
+      kind: 'input',
+      question: 'Het pad $s \\to a \\to c \\to t$ heeft nog ruimte $9$, $6$ en $8$. Hoeveel kun je er extra doorheen sturen?',
+      mode: 'number',
+      answer: 6,
+      explain: 'Het smalste stuk is $a \\to c$ met $6$. Meer past er niet door.',
+    },
+    {
+      kind: 'learn',
+      title: 'Terugduwen',
+      body: `Er is één addertje: een ongelukkig gekozen pad kan de weg versperren voor een betere verdeling. De oplossing van Ford en Fulkerson ($1956$): je mag stroom ook **terugduwen**. Stroomt er $3$ van $u$ naar $v$, dan mag een volgend pad die $3$ weer "terugnemen" van $v$ naar $u$. Zo wordt de stroom omgeleid.
+
+Kies je steeds het pad met de minste stappen (met BFS), dan ben je ook gegarandeerd snel klaar. Dat bewezen Edmonds en Karp in $1972$.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom mag een pad stroom terugduwen?',
+      options: [
+        { text: 'Zo kun je een eerdere, ongelukkige keuze herstellen, zonder opnieuw te beginnen', correct: true, why: 'Terugduwen leidt stroom om naar een betere route. Zonder dat kun je vastlopen onder het maximum.' },
+        { text: 'Omdat water ook terug kan stromen', why: 'Het gaat niet om natuurkunde: het is een rekentruc om keuzes ongedaan te maken.' },
+        { text: 'Om de stroom kleiner te maken', why: 'De totale stroom wordt er juist groter van: het pad komt toch van $s$ bij $t$ uit.' },
+      ],
+      explain: 'Het netwerk met de resterende ruimte en de terugduw-mogelijkheden heet het **restnetwerk**.',
+    },
+    {
+      kind: 'learn',
+      title: 'Snedes',
+      body: `Verdeel de knopen in twee groepen: één met $s$ en één met $t$. Alle stroom moet ergens van de $s$-kant naar de $t$-kant. De totale stroom is dus nooit groter dan de capaciteit van de verbindingen van de $s$-kant naar de $t$-kant. Zo'n verdeling heet een **snede**.
+
+Elke snede geeft een bovengrens. De kleinste snede is de strengste.`,
+    },
+    {
+      kind: 'input',
+      question: 'De snede met alleen $s$ aan de ene kant: wat is de capaciteit? (Van $s$ gaan pijlen van $9$ en $8$.)',
+      mode: 'number',
+      answer: 17,
+      explain: '$9 + 8 = 17$. Er kan dus nooit meer dan $17$ stromen.',
+    },
+    {
+      kind: 'input',
+      question: 'Nu de snede met $s$ en $b$ aan de ene kant. De pijlen naar de andere kant zijn $s \\to a$ ($9$) en $b \\to d$ ($7$). Wat is de capaciteit?',
+      mode: 'number',
+      answer: 16,
+      explain: '$9 + 7 = 16$. Een strengere grens dan $17$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Maximale stroom = minimale snede',
+      body: `Het mooiste resultaat van dit onderwerp: de **maximale stroom** is precies gelijk aan de capaciteit van de **minimale snede**. Als er geen pad met ruimte meer is, vormen de knopen die je vanuit $s$ nog kunt bereiken de $s$-kant van zo'n kleinste snede.
+
+Duw in de figuur alle paden erdoor en kijk welke snede overblijft. Dit was ooit militair onderzoek: in $1955$ bestudeerden Harris en Ross het Sovjet-spoornet om te zien waar je het met zo weinig mogelijk sabotage kon doorsnijden.`,
+      widget: { type: 'stroom', props: {} },
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de maximale stroom van $s$ naar $t$ in dit netwerk?',
+      mode: 'number',
+      answer: 16,
+      explain: 'Vier paden met $6 + 3 + 6 + 1 = 16$. En de snede $\\{s, b\\}$ laat zien dat meer niet kan.',
+    },
+    {
+      kind: 'learn',
+      title: 'Koppelen',
+      body: `Stroomnetwerken lossen ook problemen op waar geen stroom in zit. Neem studenten en stageplekken, waarbij elke student een paar plekken goed vindt. Hoeveel studenten kunnen er een plek krijgen?
+
+Maak een netwerk: een pijl van $s$ naar elke student, van elke student naar elke plek die hij of zij goed vindt, en van elke plek naar $t$. Geef alle pijlen capaciteit $1$. De maximale stroom is dan het grootste aantal koppels.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom krijgt de pijl van $s$ naar elke student capaciteit $1$?',
+      options: [
+        { text: 'Zo krijgt elke student hoogstens één plek', correct: true, why: 'Er kan maar $1$ eenheid stroom door een student, dus hoogstens één pijl naar een plek wordt gebruikt.' },
+        { text: 'Zo gaat het rekenen sneller', why: 'Het gaat om de betekenis: elke student mag maar één plek.' },
+        { text: 'Zodat elke plek precies één student krijgt', why: 'Dat regelt de pijl van de plek naar $t$, ook met capaciteit $1$.' },
+      ],
+      explain: 'Zo wordt een koppelprobleem een stroomprobleem. Op dezelfde manier worden ook roosters gemaakt en foto\'s in voor- en achtergrond gesplitst.',
+    },
+    {
+      kind: 'code',
+      title: 'Maximale stroom berekenen',
+      body: 'Hieronder zoekt `zoek_pad` met BFS een pad met ruimte in het restnetwerk `rest`. `max_stroom` duwt nu maar één pad door. Maak er een lus van: zolang er een pad is, zoek het knelpunt, verlaag `rest[u][v]` langs het pad met het knelpunt, en verhoog `rest[v][u]` (terugduwen).',
+      lang: 'python',
+      starter: `from collections import deque
+
+def zoek_pad(rest, s, t):
+    vorige = {s: None}
+    wachtrij = deque([s])
+    while wachtrij:
+        u = wachtrij.popleft()
+        for v, ruimte in rest[u].items():
+            if ruimte > 0 and v not in vorige:
+                vorige[v] = u
+                if v == t:
+                    return vorige
+                wachtrij.append(v)
+    return None
+
+def max_stroom(cap, s, t):
+    rest = {u: dict(vs) for u, vs in cap.items()}
+    for u in cap:
+        for v in cap[u]:
+            rest.setdefault(v, {}).setdefault(u, 0)
+    totaal = 0
+    vorige = zoek_pad(rest, s, t)
+    if vorige is not None:
+        knelpunt = float("inf")
+        v = t
+        while v != s:
+            u = vorige[v]
+            knelpunt = min(knelpunt, rest[u][v])
+            v = u
+        totaal += knelpunt
+    return totaal
+`,
+      solution: `from collections import deque
+
+def zoek_pad(rest, s, t):
+    vorige = {s: None}
+    wachtrij = deque([s])
+    while wachtrij:
+        u = wachtrij.popleft()
+        for v, ruimte in rest[u].items():
+            if ruimte > 0 and v not in vorige:
+                vorige[v] = u
+                if v == t:
+                    return vorige
+                wachtrij.append(v)
+    return None
+
+def max_stroom(cap, s, t):
+    rest = {u: dict(vs) for u, vs in cap.items()}
+    for u in cap:
+        for v in cap[u]:
+            rest.setdefault(v, {}).setdefault(u, 0)
+    totaal = 0
+    while True:
+        vorige = zoek_pad(rest, s, t)
+        if vorige is None:
+            break
+        knelpunt = float("inf")
+        v = t
+        while v != s:
+            u = vorige[v]
+            knelpunt = min(knelpunt, rest[u][v])
+            v = u
+        v = t
+        while v != s:
+            u = vorige[v]
+            rest[u][v] -= knelpunt
+            rest[v][u] += knelpunt
+            v = u
+        totaal += knelpunt
+    return totaal
+`,
+      tests: [
+        { name: 'het netwerk uit de les', code: 'cap = {"s": {"a": 9, "b": 8}, "a": {"c": 6, "d": 4}, "b": {"d": 7}, "c": {"t": 8}, "d": {"c": 3, "t": 9}, "t": {}}\nassert_equal(max_stroom(cap, "s", "t"), 16)' },
+        { name: 'een rechte lijn', code: 'assert_equal(max_stroom({"s": {"a": 5}, "a": {"t": 3}, "t": {}}, "s", "t"), 3)' },
+        { name: 'studenten koppelen', code: 'cap = {"s": {"p": 1, "q": 1, "r": 1}, "p": {"x": 1, "y": 1}, "q": {"x": 1}, "r": {"y": 1, "z": 1}, "x": {"t": 1}, "y": {"t": 1}, "z": {"t": 1}, "t": {}}\nassert_equal(max_stroom(cap, "s", "t"), 3)' },
+      ],
+      hint: 'Vervang `if vorige is not None:` door een `while True:`-lus die stopt bij `vorige is None`. Loop na het knelpunt het pad nog een keer af om `rest` aan te passen.',
+      explain: 'Ook als je bij de studenten eerst een onhandige koppeling kiest, herstelt het terugduwen dat later vanzelf.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- In een **stroomnetwerk** heeft elke verbinding een capaciteit, en bij elke tussenknoop is wat erin gaat gelijk aan wat eruit komt.
+- **Ford–Fulkerson**: duw steeds stroom door een pad met ruimte, en sta toe dat eerdere stroom wordt teruggeduwd.
+- Elke **snede** is een bovengrens. De **maximale stroom** is gelijk aan de **minimale snede**.
+- Met capaciteit $1$ wordt een koppelprobleem een stroomprobleem.`,
+    },
+  ],
+};
+
 export const algoritmen: Course = {
   id: 'algoritmen',
   track: 'code',
@@ -942,11 +1680,5 @@ export const algoritmen: Course = {
   level: 'midden',
   art: 'sort',
   prereq: ['python'],
-  lessons: [complexiteit, zoeken, sorteren, recursie, dp, grafen],
-  planned: [
-    { title: 'Kortste paden: Dijkstra en A*', summary: 'Routeplanners en prioriteitswachtrijen.' },
-    { title: 'Hashing', summary: 'Hoe een dictionary in constante tijd zoekt.' },
-    { title: 'Gretige algoritmen en minimale opspannende bomen', summary: 'Wanneer de lokaal beste keuze ook globaal de beste is.' },
-    { title: 'Stroomnetwerken', summary: 'Maximale stroom en minimale snede.' },
-  ],
+  lessons: [complexiteit, zoeken, sorteren, recursie, dp, grafen, dijkstra, hashing, gretig, stroom],
 };
