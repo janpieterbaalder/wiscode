@@ -646,6 +646,611 @@ def ontsleutel(c, d, n):
   ],
 };
 
+const chinees: Lesson = {
+  id: 'gt-chinees',
+  title: 'De Chinese reststelling',
+  summary: 'Stelsels van congruenties, en waarom RSA er vier keer sneller van wordt.',
+  minutes: 13,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Een oud raadsel',
+      body: `In een Chinees rekenboek, het *Sunzi Suanjing* uit de derde tot vijfde eeuw, staat een raadsel. Er is een aantal dingen. Tel je ze per drie, dan blijven er twee over. Tel je ze per vijf, dan blijven er drie over. Tel je ze per zeven, dan blijven er twee over. Hoeveel dingen zijn het?
+
+In de taal van de klok: zoek een getal $x$ met
+
+$$\\begin{gathered} x \\equiv 2 \\pmod 3 \\\\ x \\equiv 3 \\pmod 5 \\\\ x \\equiv 2 \\pmod 7. \\end{gathered}$$
+
+We beginnen met twee voorwaarden.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Twee voorwaarden',
+      body: `Zoek een getal met rest $2$ bij delen door $3$ en rest $3$ bij delen door $4$.
+
+Getallen met rest $3$ bij delen door $4$ zijn $3, 7, 11, 15, \\ldots$ Daarvan heeft $11$ rest $2$ bij delen door $3$. Dus $x = 11$.
+
+In de figuur staat elk getal van $0$ tot $11$ in de rij van zijn rest bij $3$ en de kolom van zijn rest bij $4$. Schuif $k$ omhoog: het getal loopt schuin door de tabel.`,
+      widget: { type: 'crt', props: { m0: 3, n0: 4 } },
+    },
+    {
+      kind: 'input',
+      question: 'Wat is het kleinste positieve getal met rest $2$ bij delen door $3$ en rest $3$ bij delen door $5$?',
+      mode: 'number',
+      answer: 8,
+      hint: 'Loop de getallen met rest $3$ bij delen door $5$ af: $3, 8, 13, \\ldots$',
+      explain: '$8 = 2 \\cdot 3 + 2$ en $8 = 5 + 3$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Elk vakje precies één keer',
+      body: `In de tabel voor $3$ en $4$ landt elk getal van $0$ tot $11$ in een **ander** vakje, en alle $12$ vakjes raken vol. Elke combinatie van resten hoort dus bij precies één getal onder de $12$.
+
+Dat is de **Chinese reststelling**: als $\\text{ggd}(m, n) = 1$, dan is er voor elke rest $a$ bij $m$ en elke rest $b$ bij $n$ precies één $x$ tussen $0$ en $mn - 1$ met
+
+$$x \\equiv a \\pmod m \\quad\\text{en}\\quad x \\equiv b \\pmod n.$$`,
+    },
+    {
+      kind: 'choice',
+      question: 'Zet in de figuur de delers op $4$ en $6$. Wat zie je?',
+      options: [
+        { text: 'Maar $12$ van de $24$ vakjes raken vol', correct: true, why: 'Na $12$ stappen is $k$ weer deelbaar door $4$ en door $6$: het pad begint opnieuw bij het vakje van $0$.' },
+        { text: 'Alle $24$ vakjes raken vol', why: 'Dat gebeurt alleen als de delers geen gemeenschappelijke factor hebben. $4$ en $6$ zijn allebei even.' },
+        { text: 'Er raakt geen enkel vakje vol', why: 'De getallen $0$ tot $11$ krijgen wel een vakje. Daarna komen er alleen geen nieuwe meer bij.' },
+      ],
+      explain: 'Bij $\\text{ggd}(m, n) > 1$ werkt de stelling niet. Een voorwaarde als $x \\equiv 1 \\pmod 4$ en $x \\equiv 2 \\pmod 6$ heeft dan geen oplossing: de eerste zegt dat $x$ oneven is, de tweede dat $x$ even is.',
+    },
+    {
+      kind: 'learn',
+      title: 'Het raadsel opgelost',
+      body: `Met drie voorwaarden combineer je er steeds twee. Uit $x \\equiv 2 \\pmod 3$ en $x \\equiv 3 \\pmod 5$ volgt $x \\equiv 8 \\pmod{15}$: de oplossingen zijn $8, 23, 38, \\ldots$
+
+Zoek daaronder een getal met rest $2$ bij delen door $7$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel dingen zijn het in het raadsel van Sunzi? Geef het kleinste antwoord.',
+      mode: 'number',
+      answer: 23,
+      hint: 'Probeer $8$, $23$, $38$, … en kijk naar de rest bij delen door $7$.',
+      explain: '$23 = 3 \\cdot 7 + 2$. Alle antwoorden zijn $23 + 105k$, want $3 \\cdot 5 \\cdot 7 = 105$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Rekenen in stukjes',
+      body: `Omdat elk getal onder de $15$ precies één paar resten heeft bij $3$ en $5$, kun je ook in stukjes rekenen. Neem $7 \\cdot 13 \\bmod 15$:
+
+- modulo $3$: $7 \\equiv 1$ en $13 \\equiv 1$, dus het product is $1$;
+- modulo $5$: $7 \\equiv 2$ en $13 \\equiv 3$, dus het product is $6 \\equiv 1$.
+
+Het getal onder de $15$ met resten $1$ en $1$ is $1$. Klopt: $91 = 6 \\cdot 15 + 1$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $8 \\cdot 11 \\bmod 15$ op deze manier: eerst modulo $3$ en modulo $5$, dan combineren.',
+      mode: 'number',
+      answer: 13,
+      hint: 'Modulo $3$: $2 \\cdot 2 = 4 \\equiv 1$. Modulo $5$: $3 \\cdot 1 = 3$. Welk getal onder de $15$ heeft die resten?',
+      explain: '$13$ heeft rest $1$ bij $3$ en rest $3$ bij $5$. Controle: $88 = 5 \\cdot 15 + 13$.',
+    },
+    {
+      kind: 'learn',
+      title: 'RSA vier keer sneller',
+      body: `Bij RSA ontsleutel je met $c^d \\bmod n$, waarbij $n = pq$ honderden cijfers heeft. Wie de geheime sleutel heeft, kent ook $p$ en $q$, en rekent dus in stukjes: $c^d \\bmod p$ en $c^d \\bmod q$. De twee uitkomsten combineer je met de Chinese reststelling.
+
+De getallen modulo $p$ zijn half zo lang als die modulo $n$. Eén vermenigvuldiging kost dan ongeveer een kwart, en de exponent mag je modulo $p - 1$ nemen: half zo veel stappen. Twee zulke berekeningen samen kosten ongeveer een kwart van één grote. Vrijwel elke RSA-implementatie doet het zo.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom kan alleen de eigenaar van de geheime sleutel deze truc gebruiken?',
+      options: [
+        { text: 'Alleen de eigenaar kent $p$ en $q$', correct: true, why: 'Iedereen kent $n$, maar om modulo $p$ en $q$ te rekenen moet je $n$ kunnen ontbinden.' },
+        { text: 'De Chinese reststelling werkt alleen met geheime getallen', why: 'De stelling werkt voor alle getallen met $\\text{ggd}(m, n) = 1$. Het gaat erom wie $p$ en $q$ kent.' },
+        { text: 'Omdat $n$ een priemgetal is', why: '$n = pq$ is juist geen priemgetal.' },
+      ],
+      explain: 'Versleutelen gaat met de openbare exponent $e$, die meestal klein is ($65537$). Daar is de truc niet nodig.',
+    },
+    {
+      kind: 'code',
+      title: 'Twee resten combineren',
+      body: 'Schrijf `crt(a, m, b, n)`: het kleinste getal $x \\geq 0$ met $x \\equiv a \\pmod m$ en $x \\equiv b \\pmod n$. Neem aan dat $\\text{ggd}(m, n) = 1$. Loop langs $a, a + m, a + 2m, \\ldots$ tot ook de rest bij $n$ klopt.',
+      lang: 'python',
+      starter: `def crt(a, m, b, n):
+    x = a % m
+    # loop verder zolang de rest bij n nog niet klopt
+    return x
+
+print(crt(2, 3, 3, 4))
+`,
+      solution: `def crt(a, m, b, n):
+    x = a % m
+    while x % n != b % n:
+        x = x + m
+    return x
+
+print(crt(2, 3, 3, 4))
+`,
+      tests: [
+        { name: 'rest 2 bij 3, rest 3 bij 4', code: 'assert_equal(crt(2, 3, 3, 4), 11)' },
+        { name: 'rest 2 bij 3, rest 3 bij 5', code: 'assert_equal(crt(2, 3, 3, 5), 8)' },
+        { name: 'het raadsel van Sunzi', code: 'assert_equal(crt(crt(2, 3, 3, 5), 15, 2, 7), 23)' },
+        { name: 'grotere delers', code: 'x = crt(5, 1009, 7, 1013)\nassert 0 <= x < 1009 * 1013, x\nassert_equal(x % 1009, 5)\nassert_equal(x % 1013, 7)' },
+      ],
+      hint: 'Gebruik `while x % n != b % n:` en tel in de lus `m` bij `x` op.',
+      explain: 'De lus draait hoogstens $n$ keer. Bij getallen van honderden cijfers is dat te veel. Dan reken je met de uitgebreide Euclides direct uit hoeveel stappen van $m$ je nodig hebt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Is $\\text{ggd}(m, n) = 1$, dan hoort bij elk paar resten precies één getal onder $mn$: de **Chinese reststelling**.
+- Je vindt het door langs $a, a + m, a + 2m, \\ldots$ te lopen, of sneller met de uitgebreide Euclides.
+- Rekenen modulo $mn$ kan in stukjes modulo $m$ en modulo $n$. Zo wordt ontsleutelen bij RSA ongeveer vier keer sneller.`,
+    },
+  ],
+};
+
+const millerRabin: Lesson = {
+  id: 'gt-millerrabin',
+  title: 'Priemtesten: Miller–Rabin',
+  summary: 'Waarschijnlijkheidsbewijzen dat een getal van 300 cijfers priem is.',
+  minutes: 14,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Delers proberen is te traag',
+      body: `Voor een RSA-sleutel heb je priemgetallen van honderden cijfers nodig. Delers proberen tot de wortel kost bij een getal van $300$ cijfers zo'n $10^{150}$ pogingen. Dat lukt geen computer ooit.
+
+Gelukkig heb je de kleine stelling van Fermat: is $n$ priem, dan is $a^{n-1} \\equiv 1 \\pmod n$. Komt er iets anders dan $1$ uit, dan is $n$ **zeker** samengesteld, zonder dat je een deler kent.`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $2^{14} \\bmod 15$.',
+      mode: 'number',
+      answer: 4,
+      hint: '$2^4 = 16 \\equiv 1 \\pmod{15}$. Schrijf $2^{14} = (2^4)^3 \\cdot 2^2$.',
+      explain: '$2^{14} \\equiv 1 \\cdot 4 = 4$. Omdat dat geen $1$ is, weet je zeker dat $15$ geen priemgetal is.',
+    },
+    {
+      kind: 'learn',
+      title: 'Leugenaars',
+      body: `Andersom werkt het niet. Neem $341 = 11 \\cdot 31$. Toch is $2^{340} \\equiv 1 \\pmod{341}$: de basis $2$ **liegt** over $341$.
+
+Het kan nog erger. Het getal $561 = 3 \\cdot 11 \\cdot 17$ doorstaat de test van Fermat voor elke basis $a$ zonder gemeenschappelijke factor met $561$. Zulke getallen heten **Carmichaelgetallen**, naar Robert Carmichael, die ze in 1910 beschreef. In 1994 werd bewezen dat er oneindig veel van zijn.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Wat zegt de test van Fermat met basis $2$ over $561$?',
+      options: [
+        { text: '"Waarschijnlijk priem", terwijl $561$ samengesteld is', correct: true, why: '$2^{560} \\equiv 1 \\pmod{561}$, en de test van Fermat kijkt alleen daarnaar.' },
+        { text: '"Zeker samengesteld"', why: 'Daarvoor zou $2^{560} \\not\\equiv 1$ moeten zijn. Maar $561$ is een Carmichaelgetal.' },
+        { text: 'De test werkt niet voor oneven getallen', why: 'De test is juist bedoeld voor oneven getallen. Hier liegt hij alleen.' },
+      ],
+      explain: 'Er is een strengere test nodig. Die vind je door preciezer te kijken hoe je bij $a^{n-1}$ uitkomt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Wortels uit 1',
+      body: `Modulo een priemgetal $p$ heeft $1$ maar twee wortels. Als $x^2 \\equiv 1$, dan deelt $p$ het getal $(x - 1)(x + 1)$. Een priemgetal moet dan een van de twee factoren delen. Dus $x \\equiv 1$ of $x \\equiv -1$.
+
+Modulo een samengesteld getal kunnen er meer zijn.`,
+    },
+    {
+      kind: 'input',
+      question: 'Noem een getal $x$ tussen $2$ en $13$ met $x^2 \\equiv 1 \\pmod{15}$.',
+      mode: 'text',
+      answer: ['4', '11'],
+      placeholder: 'een getal',
+      hint: 'Probeer de kwadraten: $16$, $121$, … Welke hebben rest $1$ bij delen door $15$?',
+      explain: '$4^2 = 16 \\equiv 1$ en $11^2 = 121 = 8 \\cdot 15 + 1$. Een wortel uit $1$ die niet $\\pm 1$ is, verraadt dat $15$ samengesteld is.',
+    },
+    {
+      kind: 'learn',
+      title: 'Het idee van Miller–Rabin',
+      body: `Schrijf $n - 1 = 2^s \\cdot d$ met $d$ oneven. Dan krijg je $a^{n-1}$ door bij $a^d$ te beginnen en $s$ keer te kwadrateren.
+
+Fermat kijkt alleen naar de laatste stap. Miller–Rabin bekijkt de hele reeks. Duikt er ergens een getal op dat niet $\\pm 1$ is, terwijl het kwadraat ervan wel $1$ is? Dan is $n$ zeker samengesteld.
+
+Kies $561$ en verschuif de basis.`,
+      widget: { type: 'millerrabin', props: { n0: 561 } },
+    },
+    {
+      kind: 'choice',
+      question: 'Bij $561$ en basis $2$ is de reeks $263 \\to 166 \\to 67 \\to 1 \\to 1$. Wat volgt daaruit?',
+      options: [
+        { text: '$561$ is zeker samengesteld, want $67^2 \\equiv 1$ terwijl $67 \\not\\equiv \\pm 1$', correct: true, why: 'Modulo een priemgetal kan dat niet. Fermat zag alleen de $1$ aan het eind.' },
+        { text: '$561$ is waarschijnlijk priem, want de reeks eindigt op $1$', why: 'Dat is precies wat Fermat zou zeggen. Miller–Rabin kijkt ook naar de stap ervoor.' },
+        { text: 'Je kunt niets zeggen zonder een andere basis te proberen', why: 'Eén vreemde wortel uit $1$ is al genoeg als bewijs.' },
+      ],
+      explain: 'Een mooie bijkomstigheid: $\\text{ggd}(67 - 1, 561) = 33$. De vreemde wortel geeft je zelfs een deler.',
+    },
+    {
+      kind: 'learn',
+      title: 'Hoe vaak liegt de test?',
+      body: `Michael Rabin bewees in 1980 dat bij een samengesteld getal hoogstens een kwart van de bases door Miller–Rabin heen glipt. In de figuur zie je dat het vaak nog veel minder is. Bij $561$ laat Fermat zich door $318$ van de $558$ bases bedriegen, Miller–Rabin door $8$.
+
+Kies daarom een paar bases willekeurig. Elke ronde vangt een samengesteld getal met een kans van minstens $3/4$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Na $10$ rondes is de kans dat een samengesteld getal overal doorheen komt hoogstens $(1/4)^{10}$. Dat is $1$ op hoeveel?',
+      mode: 'number',
+      answer: '4^10',
+      tolerance: 0.05,
+      explain: '$4^{10} = 1\\,048\\,576$: ongeveer $1$ op een miljoen. Met $40$ rondes is het minder dan $1$ op $10^{24}$, veel kleiner dan de kans dat je computer zich door een storing verrekent.',
+    },
+    {
+      kind: 'choice',
+      question: 'Je computer maakt een RSA-sleutel en heeft een priemgetal van $300$ cijfers nodig. Hoe gaat dat?',
+      options: [
+        { text: 'Kies willekeurige oneven getallen van $300$ cijfers en test ze met Miller–Rabin tot er een slaagt', correct: true, why: 'Ongeveer één op de $350$ oneven getallen van die grootte is priem. Na een paar honderd tests heb je er een.' },
+        { text: 'Zoek er een op in een lijst van alle priemgetallen', why: 'Er zijn meer priemgetallen van $300$ cijfers dan atomen in het heelal. Zo’n lijst past nergens.' },
+        { text: 'Ontbind willekeurige getallen tot je er een vindt zonder delers', why: 'Ontbinden is juist het moeilijke probleem waar RSA op rust.' },
+      ],
+      explain: 'Miller–Rabin is een **kanstest**: "priem" betekent "priem, op een verwaarloosbaar kleine foutkans na". Sinds 2002 bestaat er ook een snelle test zonder foutkans (van Agrawal, Kayal en Saxena), maar die is in de praktijk veel trager.',
+    },
+    {
+      kind: 'code',
+      title: 'Miller–Rabin in code',
+      body: 'Schrijf `miller_rabin(n, bases)` voor oneven $n > 3$. Geef `False` als een van de bases bewijst dat $n$ samengesteld is, anders `True`. De starter doet alleen de test van Fermat.\n\nSchrijf eerst $n - 1 = 2^s \\cdot d$. Bereken voor elke basis `x = pow(a, d, n)`. De basis slaagt als `x` gelijk is aan $1$ of $n - 1$, of als `x` bij nog $s - 1$ keer kwadrateren onderweg gelijk wordt aan $n - 1$.',
+      lang: 'python',
+      starter: `def miller_rabin(n, bases):
+    for a in bases:
+        if pow(a, n - 1, n) != 1:
+            return False
+    return True
+
+print(miller_rabin(561, [2]))
+`,
+      solution: `def miller_rabin(n, bases):
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d = d // 2
+        s = s + 1
+    for a in bases:
+        x = pow(a, d, n)
+        goed = x == 1 or x == n - 1
+        for i in range(s - 1):
+            x = x * x % n
+            if x == n - 1:
+                goed = True
+        if not goed:
+            return False
+    return True
+
+print(miller_rabin(561, [2]))
+`,
+      tests: [
+        { name: '97 is priem', code: 'assert_equal(miller_rabin(97, [2, 3, 5]), True)' },
+        { name: 'de pseudopriem 341', code: 'assert_equal(miller_rabin(341, [2]), False)' },
+        { name: 'Carmichael: 561', code: 'assert_equal(miller_rabin(561, [2]), False)' },
+        { name: 'Carmichael: 1729', code: 'assert_equal(miller_rabin(1729, [2]), False)' },
+        { name: 'een groot priemgetal', code: 'assert_equal(miller_rabin(2**61 - 1, [2, 3, 5, 7, 11]), True)' },
+      ],
+      hint: 'Begin met `d, s = n - 1, 0` en deel `d` door $2$ zolang dat kan, terwijl je `s` ophoogt. Houd per basis een variabele `goed` bij.',
+      explain: 'Python’s `pow(a, d, n)` gebruikt herhaald kwadrateren, dus dit werkt ook voor getallen van honderden cijfers in een oogwenk.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- De test van Fermat kan liegen, en bij **Carmichaelgetallen** zoals $561$ liegt hij voor bijna elke basis.
+- Modulo een priemgetal heeft $1$ alleen de wortels $\\pm 1$. **Miller–Rabin** zoekt in de reeks $a^d, a^{2d}, \\ldots$ naar een andere wortel.
+- Bij een samengesteld getal glipt hoogstens een kwart van de bases erdoorheen. Met $40$ willekeurige bases is de foutkans verwaarloosbaar.`,
+    },
+  ],
+};
+
+const diffieHellman: Lesson = {
+  id: 'gt-diffie',
+  title: 'Diffie–Hellman en discrete logaritmen',
+  summary: 'Een geheim afspreken over een openbare lijn.',
+  minutes: 13,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Een geheim zonder ontmoeting',
+      body: `Je browser en een website hebben elkaar nooit ontmoet, en alles wat ze naar elkaar sturen kan onderweg worden meegelezen. Toch spreken ze in een fractie van een seconde een geheime sleutel af.
+
+Hoe dat kan, lieten Whitfield Diffie en Martin Hellman in 1976 zien. Bij de Britse inlichtingendienst had Malcolm Williamson het al eerder bedacht, maar dat bleef tot 1997 geheim.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Verf mengen',
+      body: `Eerst een vergelijking met verf. Alice en Bob spreken openlijk een kleur af: geel. Elk van beiden kiest daarnaast een **geheime** kleur.
+
+1. Alice mengt geel met de eigen geheime kleur en stuurt het mengsel naar Bob. Bob doet hetzelfde.
+2. Alice mengt het mengsel van Bob met de eigen geheime kleur. Bob doet hetzelfde met het mengsel van Alice.
+
+Een meelezer ziet het geel en de twee mengsels. Maar verf ontmengen kan niemand.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom hebben Alice en Bob aan het eind dezelfde kleur?',
+      options: [
+        { text: 'Beide eindkleuren bestaan uit geel plus de twee geheime kleuren, en de volgorde van mengen maakt niet uit', correct: true, why: 'Geel + Alice + Bob is hetzelfde als geel + Bob + Alice.' },
+        { text: 'Omdat ze toevallig dezelfde geheime kleur kozen', why: 'De geheime kleuren mogen verschillen. Het werkt altijd.' },
+        { text: 'Omdat de meelezer de kleuren doorgeeft', why: 'De meelezer doet niets. Alice en Bob sturen alles zelf.' },
+      ],
+      explain: 'Wiskundig heb je dus iets nodig dat makkelijk te mengen is, waarbij de volgorde niet uitmaakt, en dat moeilijk te ontmengen is.',
+    },
+    {
+      kind: 'learn',
+      title: 'Met getallen',
+      body: `In plaats van verf neem je machten modulo een priemgetal. Openbaar zijn $p = 23$ en $g = 5$.
+
+- Alice kiest geheim $a = 6$ en stuurt $A = 5^6 \\bmod 23$.
+- Bob kiest geheim $b = 15$ en stuurt $B = 5^{15} \\bmod 23 = 19$.
+
+Probeer in de figuur andere geheimen.`,
+      widget: { type: 'dh', props: { p0: 23 } },
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $A = 5^6 \\bmod 23$.',
+      mode: 'number',
+      answer: 8,
+      hint: '$5^2 = 25 \\equiv 2$. Dan is $5^6 = (5^2)^3 \\equiv 2^3$.',
+      explain: '$5^6 \\equiv 2^3 = 8 \\pmod{23}$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Het gedeelde geheim',
+      body: `Alice rekent $B^a = 19^6 \\bmod 23$. Bob rekent $A^b = 8^{15} \\bmod 23$. Allebei krijgen ze
+
+$$(g^b)^a = g^{ab} = (g^a)^b,$$
+
+hier $5^{90} \\bmod 23$. Machtsverheffen is het "mengen": de volgorde van $a$ en $b$ maakt niet uit.`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken het geheim van Alice: $19^6 \\bmod 23$.',
+      mode: 'number',
+      answer: 2,
+      hint: '$19 \\equiv -4 \\pmod{23}$, dus $19^6 \\equiv 4^6 = 4096$.',
+      explain: '$4096 = 178 \\cdot 23 + 2$. Bob vindt met $8^{15} \\bmod 23$ ook $2$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Waarom een meelezer vastloopt',
+      body: `Eve leest mee en ziet $p$, $g$, $A$ en $B$. Voor het geheim heeft ze $a$ of $b$ nodig. Ze moet dus oplossen:
+
+$$5^x \\equiv 8 \\pmod{23}.$$
+
+Dat heet een **discrete logaritme**. Bij gewone machten is terugrekenen makkelijk: $2^x$ groeit gestaag, dus je kunt gericht zoeken. Modulo $p$ springen de machten alle kanten op. In de figuur staat $p = 1019$: er is geen patroon te zien.
+
+Bij een priemgetal van ruim $600$ cijfers kent niemand een methode die snel genoeg is.`,
+      widget: { type: 'dh', props: { p0: 1019 } },
+    },
+    {
+      kind: 'choice',
+      question: 'Wat moet Eve kunnen om het geheim te vinden?',
+      options: [
+        { text: 'De geheime exponent $a$ of $b$ terugvinden: een discrete logaritme', correct: true, why: 'Met $a$ rekent Eve gewoon $B^a$ uit, net als Alice.' },
+        { text: 'Het product $A \\cdot B \\bmod p$ uitrekenen', why: '$A \\cdot B = g^{a + b}$, niet $g^{ab}$. Dat helpt Eve niet.' },
+        { text: 'Niets: $p$ en $g$ zijn openbaar, dus het geheim ook', why: '$p$ en $g$ kent iedereen. Het geheim hangt ook af van $a$ en $b$.' },
+      ],
+      explain: 'De veiligheid rust op een vermoeden: discrete logaritmen zijn moeilijk. Een echt bewijs daarvan heeft niemand.',
+    },
+    {
+      kind: 'choice',
+      question: 'Mallory zit tussen Alice en Bob in en kan berichten onderscheppen en vervangen. Wat kan er dan misgaan?',
+      options: [
+        { text: 'Mallory doet met elk van beiden een eigen uitwisseling en leest alles mee', correct: true, why: 'Alice denkt een geheim met Bob te hebben, maar heeft het met Mallory. Bob ook.' },
+        { text: 'Niets: Mallory kan geen discrete logaritmen uitrekenen', why: 'Dat hoeft ook niet. Mallory hoeft alleen eigen getallen in te sturen.' },
+        { text: 'Mallory kan $p$ veranderen, en dan werkt de wiskunde niet meer', why: 'Het probleem is erger: het werkt prima, maar met de verkeerde partij.' },
+      ],
+      explain: 'Diffie–Hellman zegt niet met **wie** je een geheim deelt. Daarom ondertekent de website het bericht, met een certificaat dat je browser kan controleren.',
+    },
+    {
+      kind: 'code',
+      title: 'Een discrete logaritme zoeken',
+      body: 'Schrijf `log_discreet(g, h, p)`: de kleinste $x \\geq 0$ met $g^x \\bmod p = h$, of `None` als die er niet is. Probeer $x = 0, 1, 2, \\ldots$ en houd de macht bij, zodat je niet steeds opnieuw hoeft te rekenen.',
+      lang: 'python',
+      starter: `def log_discreet(g, h, p):
+    # probeer x = 0, 1, 2, ... tot g^x mod p gelijk is aan h
+    return None
+
+print(log_discreet(5, 8, 23))
+`,
+      solution: `def log_discreet(g, h, p):
+    macht = 1
+    for x in range(p - 1):
+        if macht == h % p:
+            return x
+        macht = macht * g % p
+    return None
+
+print(log_discreet(5, 8, 23))
+`,
+      tests: [
+        { name: 'het geheim van Alice', code: 'assert_equal(log_discreet(5, 8, 23), 6)' },
+        { name: 'het geheim van Bob', code: 'assert_equal(log_discreet(5, 19, 23), 15)' },
+        { name: 'g tot de macht 0', code: 'assert_equal(log_discreet(2, 1, 101), 0)' },
+        { name: 'een miljoen mogelijkheden', code: 'assert_equal(log_discreet(2, 155159, 1000003), 654321)' },
+      ],
+      hint: 'Begin met `macht = 1` (dat is $g^0$). Vergelijk in een lus over `x` en vermenigvuldig daarna `macht` met `g`, modulo `p`.',
+      explain: 'Bij een priemgetal van een miljoen is dit nog te doen. Bij $600$ cijfers zou deze lus meer stappen nodig hebben dan er atomen in het heelal zijn, en ook de slimste bekende methodes schieten daar tekort.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Openbaar: een priemgetal $p$ en een grondtal $g$. Alice stuurt $g^a$, Bob stuurt $g^b$.
+- Allebei rekenen ze $g^{ab}$ uit, zonder dat $a$ of $b$ ooit over de lijn gaat.
+- Een meelezer moet een **discrete logaritme** oplossen. Daar is geen snelle methode voor bekend.
+- Diffie–Hellman zegt niet met wie je praat. Daarvoor zijn handtekeningen en certificaten nodig.`,
+    },
+  ],
+};
+
+const elliptisch: Lesson = {
+  id: 'gt-elliptisch',
+  title: 'Elliptische krommen',
+  summary: 'De meetkunde achter moderne sleutels en handtekeningen.',
+  minutes: 14,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Een nieuwe kromme',
+      body: `Een **elliptische kromme** is de grafiek van een vergelijking
+
+$$y^2 = x^3 + ax + b.$$
+
+Het is geen ellips: de naam komt van berekeningen aan de omtrek van ellipsen, waarin zulke vergelijkingen opdoken. In de figuur staat $y^2 = x^3 - x + 1$. Omdat er $y^2$ staat, is de kromme symmetrisch in de $x$-as.`,
+      widget: { type: 'kromme', props: { mode0: 'reeel' } },
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $x^3 - x + 1$ voor $x = 3$.',
+      mode: 'number',
+      answer: 25,
+      explain: '$27 - 3 + 1 = 25 = 5^2$. Dus $(3, 5)$ en $(3, -5)$ liggen op de kromme.',
+    },
+    {
+      kind: 'learn',
+      title: 'Punten optellen',
+      body: `Op de kromme kun je punten **optellen**. Trek een lijn door $P$ en $Q$. Die snijdt de kromme nog in precies één punt. Spiegel dat punt in de $x$-as: het resultaat heet $P + Q$.
+
+Een vreemde definitie, maar ze gedraagt zich als optellen: $P + Q = Q + P$, en $(P + Q) + R = P + (Q + R)$. Dat laatste is lastig om te bewijzen.
+
+In de figuur staan $P = (0, 1)$ en $Q = (1, 1)$. Verschuif ze.`,
+      widget: { type: 'kromme', props: { mode0: 'reeel' } },
+    },
+    {
+      kind: 'choice',
+      question: 'De lijn door $P = (0, 1)$ en $Q = (1, 1)$ is $y = 1$. Dan wordt $x^3 - x + 1 = 1$, met oplossingen $x = 0$, $1$ en $-1$. Wat is $P + Q$?',
+      options: [
+        { text: '$(-1, -1)$', correct: true, why: 'Het derde snijpunt is $(-1, 1)$. Spiegelen in de $x$-as geeft $(-1, -1)$.' },
+        { text: '$(-1, 1)$', why: 'Dat is het derde snijpunt. Je moet het nog spiegelen.' },
+        { text: '$(1, 2)$', why: 'Coördinaten optellen werkt hier niet: $(1, 2)$ ligt niet eens op de kromme.' },
+      ],
+      explain: 'Controle: $(-1)^3 - (-1) + 1 = 1 = (-1)^2$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Het punt in het oneindige',
+      body: `Wat als $Q$ het spiegelbeeld van $P$ is? Dan is de lijn verticaal en is er geen derde snijpunt. Daarom voeg je een extra punt $O$ toe, "in het oneindige": het punt waar alle verticale lijnen samenkomen.
+
+- $P + (-P) = O$;
+- $P + O = P$: $O$ speelt de rol van nul.
+
+En $P + P$? Dan neem je de raaklijn in $P$. Schuif in de figuur $Q$ naar $P$.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Wat is $P + O$?',
+      options: [
+        { text: '$P$', correct: true, why: '$O$ is het nulpunt van de optelling.' },
+        { text: '$O$', why: 'Dan zou elk punt plus $O$ hetzelfde geven. $O$ gedraagt zich juist als $0$.' },
+        { text: '$-P$', why: 'Dat is het punt dat je bij $P$ optelt om $O$ te krijgen.' },
+      ],
+      explain: 'Met $O$ erbij vormen de punten van de kromme een **groep**: je kunt optellen, er is een nul, en elk punt heeft een tegengestelde.',
+    },
+    {
+      kind: 'learn',
+      title: 'Modulo een priemgetal',
+      body: `Voor geheimschrift gebruik je dezelfde formules, maar je rekent modulo een priemgetal. Dan blijven er maar eindig veel punten over.
+
+In de figuur staat $y^2 = x^3 + 2x + 2$ modulo $17$: $18$ roosterpunten plus $O$. Begin bij $P = (5, 1)$ en tel steeds $P$ op. De veelvouden $2P, 3P, \\ldots$ springen alle kanten op.`,
+      widget: { type: 'kromme', props: { mode0: 'mod' } },
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $5^3 + 2 \\cdot 5 + 2 \\bmod 17$.',
+      mode: 'number',
+      answer: 1,
+      explain: '$125 + 10 + 2 = 137 = 8 \\cdot 17 + 1$. En $1 = 1^2$, dus $(5, 1)$ ligt op de kromme.',
+    },
+    {
+      kind: 'input',
+      question: 'Schuif $k$ op. Voor welke $k$ is $kP$ voor het eerst gelijk aan $O$?',
+      mode: 'number',
+      answer: 19,
+      explain: '$19P = O$. Daarna begint het weer: $20P = P$. Alle $19$ punten van de kromme zijn veelvouden van $P$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Het moeilijke probleem',
+      body: `Uit $P$ en $k$ bereken je $kP$ snel, met verdubbelen en optellen, net als bij snel machtsverheffen. Maar uit $P$ en $kP$ het getal $k$ terugvinden kan niemand snel: de **discrete logaritme op een elliptische kromme**.
+
+Daarmee werkt Diffie–Hellman ook op krommen. Alice stuurt $aP$, Bob stuurt $bP$, en allebei berekenen ze $abP$.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Alice heeft geheim $a$ en krijgt van Bob het punt $B = bP$. Wat rekent Alice uit?',
+      options: [
+        { text: '$aB$, en dat is $abP$', correct: true, why: 'Bob rekent $bA = baP$. Dat is hetzelfde punt.' },
+        { text: '$A + B$', why: '$A + B = (a + b)P$. Dat kan iedereen uitrekenen die $A$ en $B$ ziet.' },
+        { text: '$a + B$', why: 'Je kunt geen getal bij een punt optellen. Wel een punt een aantal keer bij zichzelf.' },
+      ],
+      explain: 'Dit heet ECDH: Diffie–Hellman met elliptische krommen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Kleinere sleutels',
+      body: `Neal Koblitz en Victor Miller stelden rond 1985, onafhankelijk van elkaar, voor om krommen te gebruiken. Het voordeel: de beste aanvallen op krommen zijn veel trager dan die op RSA. Een sleutel van $256$ bits op een kromme is ongeveer even veilig als een RSA-sleutel van $3072$ bits.
+
+Je gebruikt krommen dagelijks: bij beveiligde websites, in berichtenapps als Signal en WhatsApp, en in Bitcoin, dat de kromme $y^2 = x^3 + 7$ gebruikt.`,
+    },
+    {
+      kind: 'code',
+      title: 'Punten optellen modulo p',
+      body: 'Schrijf `optellen(P, Q, a, p)` voor de kromme $y^2 = x^3 + ax + b$ modulo $p$. Een punt is een paar `(x, y)`; `None` is het punt $O$. In de starter ontbreekt het verdubbelen.\n\nDe helling is $\\lambda = (y_2 - y_1)/(x_2 - x_1)$. Bij verdubbelen ($P = Q$) neem je de raaklijn: $\\lambda = (3x_1^2 + a)/(2y_1)$. Delen modulo $p$ is vermenigvuldigen met `pow(noemer, -1, p)`. Daarna is $x_3 = \\lambda^2 - x_1 - x_2$ en $y_3 = \\lambda(x_1 - x_3) - y_1$, allebei modulo $p$.',
+      lang: 'python',
+      starter: `def optellen(P, Q, a, p):
+    if P is None:
+        return Q
+    if Q is None:
+        return P
+    x1, y1 = P
+    x2, y2 = Q
+    if x1 == x2 and (y1 + y2) % p == 0:
+        return None
+    if P == Q:
+        return None   # raaklijn: nog te doen
+    l = (y2 - y1) * pow(x2 - x1, -1, p) % p
+    x3 = (l * l - x1 - x2) % p
+    y3 = (l * (x1 - x3) - y1) % p
+    return (x3, y3)
+
+print(optellen((5, 1), (5, 1), 2, 17))
+`,
+      solution: `def optellen(P, Q, a, p):
+    if P is None:
+        return Q
+    if Q is None:
+        return P
+    x1, y1 = P
+    x2, y2 = Q
+    if x1 == x2 and (y1 + y2) % p == 0:
+        return None
+    if P == Q:
+        l = (3 * x1 * x1 + a) * pow(2 * y1, -1, p) % p
+    else:
+        l = (y2 - y1) * pow(x2 - x1, -1, p) % p
+    x3 = (l * l - x1 - x2) % p
+    y3 = (l * (x1 - x3) - y1) % p
+    return (x3, y3)
+
+print(optellen((5, 1), (5, 1), 2, 17))
+`,
+      tests: [
+        { name: 'P + 2P = 3P', code: 'assert_equal(optellen((5, 1), (6, 3), 2, 17), (10, 6))' },
+        { name: 'verdubbelen: 2P', code: 'assert_equal(optellen((5, 1), (5, 1), 2, 17), (6, 3))' },
+        { name: 'P plus het spiegelbeeld', code: 'assert_equal(optellen((5, 1), (5, 16), 2, 17), None)' },
+        { name: '19P = O', code: 'R = None\nfor k in range(19):\n    R = optellen(R, (5, 1), 2, 17)\nassert_equal(R, None)' },
+      ],
+      hint: 'Vervang `return None` bij `P == Q` door de helling van de raaklijn: `l = (3 * x1 * x1 + a) * pow(2 * y1, -1, p) % p`. Zet de gewone helling in een `else`, zodat de laatste drie regels voor beide gevallen gelden.',
+      explain: 'Met deze ene functie, plus verdubbelen-en-optellen voor $kP$, heb je de kern van ECDH en van de handtekeningen die Bitcoin gebruikt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Een **elliptische kromme** is $y^2 = x^3 + ax + b$. Punten tel je op met een lijn en spiegelen; $O$ is het nulpunt.
+- Modulo een priemgetal heeft de kromme eindig veel punten. $kP$ berekenen is snel, $k$ terugvinden uit $kP$ is moeilijk.
+- Daarop rusten **ECDH** en moderne handtekeningen, met veel kortere sleutels dan RSA.`,
+    },
+  ],
+};
+
 export const getaltheorie: Course = {
   id: 'getaltheorie',
   track: 'wiskunde',
@@ -655,11 +1260,5 @@ export const getaltheorie: Course = {
   level: 'midden',
   art: 'clock',
   prereq: ['fundamenten'],
-  lessons: [ggd, modulair, fermat, rsa],
-  planned: [
-    { title: 'De Chinese reststelling', summary: 'Stelsels van congruenties, en waarom RSA er vier keer sneller van wordt.' },
-    { title: 'Priemtesten: Miller–Rabin', summary: 'Waarschijnlijkheidsbewijzen dat een getal van 300 cijfers priem is.' },
-    { title: 'Diffie–Hellman en discrete logaritmen', summary: 'Een geheim afspreken over een openbare lijn.' },
-    { title: 'Elliptische krommen', summary: 'De meetkunde achter moderne sleutels en handtekeningen.' },
-  ],
+  lessons: [ggd, modulair, fermat, rsa, chinees, millerRabin, diffieHellman, elliptisch],
 };
