@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -50,4 +50,8 @@ export const WIDGETS: Record<string, [Group, string]> = {
   schaduw: ['meetkunde', 'Shadow'],
   verhouding: ['meetkunde', 'Ratios'],
   eratosthenes: ['meetkunde', 'Eratosthenes'],
+  opaf: ['geld', 'UpDown'],
+  rente: ['geld', 'Interest'],
+  annuiteit: ['geld', 'Annuity'],
+  spreiding: ['geld', 'Coins'],
 };

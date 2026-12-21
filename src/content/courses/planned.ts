@@ -135,25 +135,6 @@ export const planned: Course[] = [
   },
   // ---------- nieuw: wiskunde ----------
   {
-    id: 'geld',
-    track: 'wiskunde',
-    title: 'Rekenen met geld en groei',
-    tagline: 'Procenten, rente op rente en inflatie: de wiskunde achter je bankrekening.',
-    description: 'Iedereen rekent met geld, en bijna iedereen wordt weleens verrast door procenten. Je leert waarom 20% erbij en daarna 20% eraf niet op hetzelfde uitkomt, hoe rente op rente uitgroeit tot iets enorms, wat inflatie met spaargeld doet en hoe een lening met vaste maandlasten werkt. Het gaat om begrijpen en narekenen, niet om financieel advies.',
-    level: 'basis',
-    art: 'growth',
-    prereq: ['rekenen'],
-    lessons: [],
-    planned: [
-      { title: 'Procenten op procenten', summary: 'Waarom 20% erbij en dan 20% eraf niet op het begin uitkomt.' },
-      { title: 'Rente op rente', summary: 'Exponentiële groei, en de vuistregel van 72.' },
-      { title: 'Inflatie', summary: 'Wat een euro over twintig jaar nog waard is.' },
-      { title: 'Lenen en aflossen', summary: 'Annuïteiten: waarom je in het begin vooral rente betaalt.' },
-      { title: 'Gemiddeld rendement', summary: 'Waarom +50% en daarna −50% niet gemiddeld 0% is.' },
-      { title: 'Risico en spreiding', summary: 'Verwachting en spreiding toegepast op geld.' },
-    ],
-  },
-  {
     id: 'cijfers',
     track: 'wiskunde',
     title: 'Cijfers kritisch lezen',
