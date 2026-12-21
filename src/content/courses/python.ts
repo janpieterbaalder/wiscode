@@ -1029,18 +1029,697 @@ telling[w] = telling.get(w, 0) + 1
   ],
 };
 
+const klassen: Lesson = {
+  id: 'py-klassen',
+  title: 'Klassen en objecten',
+  summary: 'Eigen types maken: een Breuk-klasse met rekenkunde.',
+  minutes: 16,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Je eigen soort waarde',
+      body: `Python kent getallen, tekst, lijsten en dicts. Met \`class\` maak je er zelf een soort bij. Een punt in het vlak, bijvoorbeeld:
+
+\`\`\`python
+class Punt:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+p = Punt(3, 4)
+p.x      # 3
+\`\`\`
+
+\`Punt(3, 4)\` maakt een nieuw **object**. Python roept daarbij meteen \`__init__\` aan: daar geef je het object zijn eigen waarden, de **attributen** \`x\` en \`y\`.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Wat is `p.y` na `p = Punt(3, 4)`?',
+      options: [
+        { text: '`4`', correct: true, why: 'Het tweede getal komt in `y` terecht: `self.y = y`.' },
+        { text: '`3`', why: 'Dat is `p.x`, het eerste getal.' },
+        { text: '`(3, 4)`', why: '`p.y` is één attribuut, niet het hele punt.' },
+      ],
+      explain: 'De punt in `p.y` betekent: "het attribuut `y` van het object `p`".',
+    },
+    {
+      kind: 'learn',
+      title: 'Wat is self?',
+      body: `Een functie binnen een klasse heet een **methode**. De eerste parameter is altijd het object zelf, en heet daarom \`self\`:
+
+\`\`\`python
+class Punt:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def afstand(self):
+        return (self.x ** 2 + self.y ** 2) ** 0.5
+
+Punt(3, 4).afstand()    # 5.0
+\`\`\`
+
+Bij \`p.afstand()\` vult Python \`self\` zelf in met \`p\`. Daarom staan er geen getallen tussen de haakjes.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is `Punt(6, 8).afstand()`?',
+      mode: 'number',
+      answer: 10,
+      explain: '$\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10$. Pythagoras, verpakt in een methode.',
+    },
+    {
+      kind: 'choice',
+      body: '```python\na = Punt(1, 2)\nb = Punt(1, 2)\na.x = 5\n```',
+      question: 'Wat is `b.x` nu?',
+      options: [
+        { text: '`1`', correct: true, why: '`a` en `b` zijn twee aparte objecten, elk met hun eigen attributen.' },
+        { text: '`5`', why: 'Je verandert alleen `a`. Elke aanroep van `Punt(...)` maakt een nieuw object.' },
+      ],
+      explain: 'Een klasse is een bouwtekening, een object is een huis dat ermee gebouwd is. Verf je de deur van één huis rood, dan blijven de andere huizen zoals ze waren.',
+    },
+    {
+      kind: 'code',
+      title: 'Een spaarrekening',
+      body: 'Maak de klasse `Rekening` af. Een nieuwe rekening begint met `saldo` $0$. `stort(bedrag)` doet geld erbij, en `neem_op(bedrag)` haalt het eraf. Opnemen mag alleen als er genoeg op staat: anders gebeurt er niets.',
+      lang: 'python',
+      starter: `class Rekening:
+    def __init__(self):
+        self.saldo = 0
+
+    def stort(self, bedrag):
+        self.saldo = self.saldo + bedrag
+
+    def neem_op(self, bedrag):
+        pass
+`,
+      solution: `class Rekening:
+    def __init__(self):
+        self.saldo = 0
+
+    def stort(self, bedrag):
+        self.saldo = self.saldo + bedrag
+
+    def neem_op(self, bedrag):
+        if bedrag <= self.saldo:
+            self.saldo = self.saldo - bedrag
+`,
+      tests: [
+        { name: 'storten en opnemen', code: 'r = Rekening()\nr.stort(100)\nr.neem_op(30)\nassert_equal(r.saldo, 70)' },
+        { name: 'niet meer opnemen dan er staat', code: 'r = Rekening()\nr.stort(20)\nr.neem_op(50)\nassert_equal(r.saldo, 20)' },
+        { name: 'twee rekeningen zijn los van elkaar', code: 'a = Rekening()\nb = Rekening()\na.stort(10)\nassert_equal(b.saldo, 0)' },
+      ],
+      hint: 'In `neem_op`: `if bedrag <= self.saldo:` en dan `self.saldo` verlagen.',
+      explain: 'Het object bewaakt zijn eigen regels. Wie de klasse gebruikt, hoeft niet te weten hoe dat precies gebeurt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Een breuk als object',
+      body: `Een computer rekent met kommagetallen, en die zijn niet altijd exact: \`0.1 + 0.2\` geeft \`0.30000000000000004\`. Met een eigen klasse kun je wél exact rekenen, met breuken:
+
+\`\`\`python
+import math
+
+class Breuk:
+    def __init__(self, teller, noemer):
+        g = math.gcd(teller, noemer)
+        if noemer < 0:
+            g = -g
+        self.teller = teller // g
+        self.noemer = noemer // g
+\`\`\`
+
+\`math.gcd\` geeft de grootste gemene deler. Door beide te delen wordt de breuk meteen vereenvoudigd, en het minteken komt altijd bij de teller.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat wordt `noemer` bij `Breuk(6, 8)`?',
+      mode: 'number',
+      answer: 4,
+      explain: 'De grootste gemene deler van $6$ en $8$ is $2$. Dus $\\frac{6}{8}$ wordt $\\frac{3}{4}$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Netjes laten zien',
+      body: `\`print(Breuk(1, 2))\` toont iets als \`<__main__.Breuk object at 0x7f3a...>\`: Python weet niet hoe jouw object eruitziet. De methode \`__str__\` vertelt het:
+
+\`\`\`python
+    def __str__(self):
+        return f"{self.teller}/{self.noemer}"
+\`\`\`
+
+Nu toont \`print(Breuk(6, 8))\` gewoon \`3/4\`. Methodes met twee liggende streepjes aan weerszijden heten **dunder-methodes**: Python roept ze zelf aan op speciale momenten.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Rekenen met +',
+      body: `Ook \`+\` is zo'n speciaal moment. Bij \`a + b\` roept Python \`a.__add__(b)\` aan. Je weet hoe je breuken optelt:
+
+$$\\frac{a}{b} + \\frac{c}{d} = \\frac{ad + bc}{bd}$$
+
+\`\`\`python
+    def __add__(self, ander):
+        a, b = self.teller, self.noemer
+        c, d = ander.teller, ander.noemer
+        return Breuk(a * d + b * c, b * d)
+\`\`\`
+
+Het resultaat is een nieuwe \`Breuk\`, en die wordt door \`__init__\` meteen vereenvoudigd.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel is $\\frac12 + \\frac13$? Geef een breuk.',
+      mode: 'number',
+      answer: '5/6',
+      explain: '$\\frac{1 \\cdot 3 + 1 \\cdot 2}{2 \\cdot 3} = \\frac{5}{6}$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Zonder `__eq__` geeft `Breuk(1, 2) == Breuk(1, 2)` de waarde `False`. Waarom?',
+      options: [
+        { text: 'Python kijkt dan of het hetzelfde object is, en het zijn twee aparte objecten', correct: true, why: 'Zonder eigen regel vergelijkt `==` of beide namen naar precies hetzelfde object wijzen.' },
+        { text: 'Omdat de breuken niet vereenvoudigd zijn', why: 'Ze zijn allebei al $\\frac12$. Het ligt aan hoe `==` vergelijkt.' },
+        { text: 'Omdat je breuken nooit kunt vergelijken', why: 'Dat kan wel, als je `__eq__` schrijft.' },
+      ],
+      explain: 'Met `def __eq__(self, ander): return self.teller == ander.teller and self.noemer == ander.noemer` werkt het wel. Omdat elke breuk vereenvoudigd is, is $\\frac24$ dan gelijk aan $\\frac12$.',
+    },
+    {
+      kind: 'code',
+      title: 'Breuken vermenigvuldigen',
+      body: 'De klasse `Breuk` kan al optellen en vergelijken. Schrijf nu `__mul__`, zodat `a * b` werkt: $\\frac{a}{b} \\cdot \\frac{c}{d} = \\frac{ac}{bd}$.',
+      lang: 'python',
+      starter: `import math
+
+class Breuk:
+    def __init__(self, teller, noemer):
+        g = math.gcd(teller, noemer)
+        if noemer < 0:
+            g = -g
+        self.teller = teller // g
+        self.noemer = noemer // g
+
+    def __str__(self):
+        return f"{self.teller}/{self.noemer}"
+
+    def __eq__(self, ander):
+        return self.teller == ander.teller and self.noemer == ander.noemer
+
+    def __add__(self, ander):
+        a, b = self.teller, self.noemer
+        c, d = ander.teller, ander.noemer
+        return Breuk(a * d + b * c, b * d)
+
+    def __mul__(self, ander):
+        return self
+`,
+      solution: `import math
+
+class Breuk:
+    def __init__(self, teller, noemer):
+        g = math.gcd(teller, noemer)
+        if noemer < 0:
+            g = -g
+        self.teller = teller // g
+        self.noemer = noemer // g
+
+    def __str__(self):
+        return f"{self.teller}/{self.noemer}"
+
+    def __eq__(self, ander):
+        return self.teller == ander.teller and self.noemer == ander.noemer
+
+    def __add__(self, ander):
+        a, b = self.teller, self.noemer
+        c, d = ander.teller, ander.noemer
+        return Breuk(a * d + b * c, b * d)
+
+    def __mul__(self, ander):
+        a, b = self.teller, self.noemer
+        c, d = ander.teller, ander.noemer
+        return Breuk(a * c, b * d)
+`,
+      tests: [
+        { name: '1/2 · 2/3 = 1/3', code: 'assert Breuk(1, 2) * Breuk(2, 3) == Breuk(1, 3), str(Breuk(1, 2) * Breuk(2, 3))' },
+        { name: '3/4 · 4/3 = 1', code: 'assert_equal(str(Breuk(3, 4) * Breuk(4, 3)), "1/1")' },
+        { name: 'min keer min', code: 'assert_equal(str(Breuk(-1, 2) * Breuk(1, -5)), "1/10")' },
+        { name: 'optellen werkt nog: 1 + 1/2 + 1/3 + 1/4', code: 's = Breuk(0, 1)\nfor k in range(1, 5):\n    s = s + Breuk(1, k)\nassert_equal(str(s), "25/12")' },
+      ],
+      hint: 'Net als `__add__`: `return Breuk(..., ...)` met het product van de tellers en het product van de noemers.',
+      explain: 'Python heeft zo\'n klasse al ingebouwd: `from fractions import Fraction`. Nu weet je hoe die vanbinnen werkt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Met \`class\` maak je een eigen soort waarde. Elk **object** heeft zijn eigen **attributen**, zoals \`self.x\`.
+- Een **methode** is een functie in de klasse. De eerste parameter, \`self\`, is het object zelf.
+- **Dunder-methodes** zoals \`__init__\`, \`__str__\`, \`__add__\` en \`__eq__\` roept Python zelf aan: bij het maken, bij \`print\`, bij \`+\` en bij \`==\`.`,
+    },
+  ],
+};
+
+const fouten: Lesson = {
+  id: 'py-fouten',
+  title: 'Fouten en uitzonderingen',
+  summary: 'try/except, en code die zichzelf controleert.',
+  minutes: 14,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Als het misgaat',
+      body: `Soms kan Python iets niet uitvoeren. Dan stopt het programma met een **uitzondering** (*exception*):
+
+\`\`\`python
+int("tien")      # ValueError
+1 / 0            # ZeroDivisionError
+[1, 2][5]        # IndexError
+{"a": 1}["b"]    # KeyError
+\`\`\`
+
+Achter de naam staat nog een korte uitleg, zoals \`division by zero\`. De hele foutmelding heet een **traceback**. Lees hem van onder naar boven: de laatste regel zegt wat er misging, de regels erboven waar.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Welke fout geeft `[1, 2, 3][3]`?',
+      options: [
+        { text: '`IndexError`', correct: true, why: 'De lijst heeft indices $0$, $1$ en $2$. Index $3$ bestaat niet.' },
+        { text: '`KeyError`', why: 'Die hoort bij een dict met een sleutel die ontbreekt.' },
+        { text: 'Geen fout: het geeft `3`', why: 'Het getal `3` staat op index $2$. Python telt vanaf $0$.' },
+      ],
+      explain: 'De naam van de fout zegt meestal al genoeg: *index* buiten de lijst.',
+    },
+    {
+      kind: 'choice',
+      question: 'Wat gebeurt er bij `int("3.5")`?',
+      options: [
+        { text: 'Een `ValueError`', correct: true, why: '`int` begrijpt alleen tekst met een geheel getal. Voor `"3.5"` heb je `float` nodig.' },
+        { text: 'Het geeft `3`', why: '`int(3.5)` met een getal geeft wel `3`. Maar tekst met een punt kan `int` niet lezen.' },
+        { text: 'Het geeft `4`', why: '`int` rondt nooit af, en tekst met een punt leest het niet.' },
+      ],
+      explain: 'De melding is: `invalid literal for int() with base 10: \'3.5\'`.',
+    },
+    {
+      kind: 'learn',
+      title: 'Opvangen met try en except',
+      body: `Weet je dat iets mis kan gaan, dan kun je de fout **opvangen**:
+
+\`\`\`python
+tekst = input("Hoe oud ben je? ")
+try:
+    leeftijd = int(tekst)
+except ValueError:
+    print("Dat is geen getal.")
+\`\`\`
+
+Python probeert het \`try\`-blok. Gaat het goed, dan slaat hij \`except\` over. Komt er een \`ValueError\`, dan springt hij naar \`except\` en draait het programma gewoon door.`,
+    },
+    {
+      kind: 'order',
+      question: 'Zet in volgorde wat Python doet als er in een `try`-blok een fout optreedt.',
+      items: [
+        'De regels in `try` één voor één uitvoeren',
+        'Bij de fout het `try`-blok meteen verlaten',
+        'Een `except` zoeken dat bij die soort fout past',
+        'Dat `except`-blok uitvoeren',
+        'Verdergaan met de code na de hele `try`',
+      ],
+      explain: 'Past geen enkel `except` bij de fout, dan stopt het programma alsnog met een traceback.',
+    },
+    {
+      kind: 'choice',
+      body: '```python\ntry:\n    print("a")\n    x = 1 / 0\n    print("b")\nexcept ZeroDivisionError:\n    print("c")\nprint("d")\n```',
+      question: 'Wat print dit?',
+      options: [
+        { text: '`a`, `c`, `d`', correct: true, why: 'Na `1 / 0` wordt de rest van `try` overgeslagen, dus `b` komt nooit.' },
+        { text: '`a`, `b`, `c`, `d`', why: 'Het `try`-blok stopt direct bij de fout. `print("b")` komt niet meer aan de beurt.' },
+        { text: 'Alleen `a`', why: 'De fout wordt opgevangen, dus het programma gaat door met `c` en daarna `d`.' },
+      ],
+      explain: 'Bij een fout springt Python meteen weg uit `try`, zoals bij een `return`.',
+    },
+    {
+      kind: 'code',
+      title: 'Veilig omzetten',
+      body: 'Schrijf `naar_getal(tekst)`: geef `int(tekst)` terug, of `None` als de tekst geen geheel getal is.',
+      lang: 'python',
+      starter: `def naar_getal(tekst):
+    return int(tekst)
+`,
+      solution: `def naar_getal(tekst):
+    try:
+        return int(tekst)
+    except ValueError:
+        return None
+`,
+      tests: [
+        { name: '"42" wordt 42', code: 'assert_equal(naar_getal("42"), 42)' },
+        { name: '"tien" wordt None', code: 'assert naar_getal("tien") is None' },
+        { name: 'spaties mogen', code: 'assert_equal(naar_getal(" 7 "), 7)' },
+        { name: 'een kommagetal is geen geheel getal', code: 'assert naar_getal("3.5") is None' },
+      ],
+      hint: 'Zet de `return int(tekst)` in een `try`, en geef in `except ValueError:` `None` terug.',
+      explain: '`None` is Pythons waarde voor "niets". Wie `naar_getal` gebruikt, kan daarop controleren met `is None`.',
+    },
+    {
+      kind: 'learn',
+      title: 'Zelf een fout opgooien',
+      body: `Je kunt ook zelf een uitzondering maken, met \`raise\`:
+
+\`\`\`python
+def wortel(x):
+    if x < 0:
+        raise ValueError("geen wortel uit een negatief getal")
+    return x ** 0.5
+\`\`\`
+
+Waarom zou je dat willen? Omdat een duidelijke fout op de juiste plek veel beter is dan een vreemd antwoord dat pas veel later problemen geeft.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Wat geeft `(-4) ** 0.5` in Python, zonder zo\'n controle?',
+      options: [
+        { text: 'Een complex getal, ongeveer `2j`', correct: true, why: 'Python geeft stilletjes $2i$ terug, met een piepklein reëel deel erbij: `(1.2e-16+2j)`.' },
+        { text: 'Een `ValueError`', why: 'Dat zou je verwachten, maar `**` stapt zonder waarschuwing over op complexe getallen. `math.sqrt(-4)` geeft wel een `ValueError`.' },
+        { text: '`-2`', why: '$(-2)^2 = 4$, maar een wortel uit $-4$ is $2i$ of $-2i$, niet $-2$.' },
+      ],
+      explain: 'Zo kan een fout ongemerkt doorrekenen. Met een `raise` op de juiste plek merk je het meteen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Code die zichzelf controleert',
+      body: `Met \`assert\` controleer je iets waarvan je zeker weet dat het moet kloppen:
+
+\`\`\`python
+assert len(lijst) > 0, "de lijst is leeg"
+\`\`\`
+
+Is de voorwaarde onwaar, dan komt er een \`AssertionError\` met jouw melding. De tests in deze cursus werken precies zo: elke test is een \`assert\` op jouw code.`,
+    },
+    {
+      kind: 'code',
+      title: 'Een duidelijke fout',
+      body: 'Bij een lege lijst geeft `gemiddelde` nu een `ZeroDivisionError`, en dat zegt weinig. Laat de functie bij een lege lijst een `ValueError` opgooien met een duidelijke melding.',
+      lang: 'python',
+      starter: `def gemiddelde(lijst):
+    return sum(lijst) / len(lijst)
+`,
+      solution: `def gemiddelde(lijst):
+    if len(lijst) == 0:
+        raise ValueError("gemiddelde van een lege lijst")
+    return sum(lijst) / len(lijst)
+`,
+      tests: [
+        { name: 'gewoon gemiddelde', code: 'assert_equal(gemiddelde([2, 4, 9]), 5)' },
+        { name: 'lege lijst geeft ValueError', code: 'try:\n    gemiddelde([])\n    assert False, "er kwam geen fout"\nexcept ValueError:\n    pass' },
+      ],
+      hint: 'Begin met `if len(lijst) == 0:` en daaronder `raise ValueError("...")`.',
+      explain: 'De test vangt alleen `ValueError` op. Een `ZeroDivisionError` glipt erlangs, en dan faalt de test.',
+    },
+    {
+      kind: 'learn',
+      title: 'Eerst kijken of gewoon proberen?',
+      body: `Je kunt een fout voorkomen met \`if\`, of opvangen met \`try\`. In Python kies je vaak het tweede: het is makkelijker om vergeving te vragen dan toestemming.
+
+Vang wel alleen de fouten op die je verwacht. Een kaal \`except:\` vangt álles, ook een \`NameError\` door een tikfout in je eigen code. Dan verdwijnt je bug uit het zicht. Meerdere soorten mag wel: \`except (ValueError, ZeroDivisionError):\`.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom is een kaal `except:` zonder soort fout riskant?',
+      options: [
+        { text: 'Het vangt ook fouten die je niet verwachtte, zoals een tikfout, en verstopt zo je bugs', correct: true, why: 'Je programma lijkt te werken, maar doet stilletjes iets anders dan je bedoelt.' },
+        { text: 'Het is trager', why: 'Het probleem is niet de snelheid, maar dat echte fouten onzichtbaar worden.' },
+        { text: 'Het mag niet in Python', why: 'Het mag wel, en daarom is het juist een valkuil.' },
+      ],
+      explain: 'Een goede vuistregel: vang zo weinig mogelijk op, zo dicht mogelijk bij de plek waar het misgaat.',
+    },
+    {
+      kind: 'code',
+      title: 'Rommelige gegevens',
+      body: 'Je krijgt een lijst met tekst uit een spreadsheet. Sommige vakjes bevatten geen getal. Schrijf `lees_getallen(vakjes)`: de lijst van alle vakjes die wél een geheel getal zijn, als `int`, in dezelfde volgorde.',
+      lang: 'python',
+      starter: `def lees_getallen(vakjes):
+    return [int(v) for v in vakjes]
+`,
+      solution: `def lees_getallen(vakjes):
+    getallen = []
+    for v in vakjes:
+        try:
+            getallen.append(int(v))
+        except ValueError:
+            pass
+    return getallen
+`,
+      tests: [
+        { name: 'alles goed', code: 'assert_equal(lees_getallen(["1", "2", "3"]), [1, 2, 3])' },
+        { name: 'rommel overslaan', code: 'assert_equal(lees_getallen(["3", "x", "10", "", "-2", "n.v.t."]), [3, 10, -2])' },
+      ],
+      hint: 'Een `for`-lus met daarin `try: getallen.append(int(v))` en `except ValueError: pass`.',
+      explain: '`pass` betekent: doe niets. Echte gegevens zijn bijna altijd rommelig, dus zulke code schrijf je vaak.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Gaat er iets mis, dan komt er een **uitzondering** zoals \`ValueError\` of \`IndexError\`. Lees de traceback van onder naar boven.
+- Met \`try\` en \`except\` vang je een verwachte fout op, en draait je programma door.
+- Met \`raise\` gooi je zelf een fout op, met \`assert\` controleer je wat zeker moet kloppen.
+- Vang alleen de soorten fouten op die je verwacht.`,
+    },
+  ],
+};
+
+const generatoren: Lesson = {
+  id: 'py-generatoren',
+  title: 'Generatoren en iterators',
+  summary: 'Oneindige reeksen, lui uitgerekend.',
+  minutes: 15,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Wat doet for eigenlijk?',
+      body: `Een \`for\`-lus werkt met lijsten, tekst, \`range\` en dicts. Dat kan omdat ze allemaal een **iterator** kunnen geven: iets dat steeds het volgende element levert.
+
+\`\`\`python
+it = iter([10, 20, 30])
+next(it)    # 10
+next(it)    # 20
+next(it)    # 30
+next(it)    # StopIteration
+\`\`\`
+
+Een \`for\`-lus doet precies dit: steeds \`next\`, tot er een \`StopIteration\` komt. Die uitzondering vangt de lus zelf op.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Na `it = iter("abc")` roep je twee keer `next(it)` aan. Wat geeft de tweede keer?',
+      options: [
+        { text: '`"b"`', correct: true, why: 'De eerste keer `"a"`, de tweede keer `"b"`. Een iterator onthoudt waar hij was.' },
+        { text: '`"a"`', why: 'Elke `next` gaat een stap verder. Hij begint niet opnieuw.' },
+        { text: '`"abc"`', why: 'Een iterator over tekst levert de letters één voor één.' },
+      ],
+      explain: 'Een iterator is eenmalig: is hij op, dan moet je met `iter` een nieuwe maken.',
+    },
+    {
+      kind: 'learn',
+      title: 'Lui rekenen',
+      body: `\`range(10**12)\` maakt geen lijst van een biljoen getallen: die zou duizenden gigabytes geheugen kosten. Een \`range\` onthoudt alleen begin, eind en stap, en rekent elk getal pas uit als je erom vraagt.
+
+Dat heet **lui** rekenen. Je kunt het zelf ook, met een **generator**.`,
+    },
+    {
+      kind: 'learn',
+      title: 'yield',
+      body: `Een functie met \`yield\` erin is een generator:
+
+\`\`\`python
+def aftellen(n):
+    while n > 0:
+        yield n
+        n = n - 1
+
+for x in aftellen(3):
+    print(x)        # 3, 2, 1
+\`\`\`
+
+\`yield\` geeft een waarde af en **pauzeert** de functie. Bij de volgende \`next\` gaat ze verder vlak na de \`yield\`, met alle variabelen nog zoals ze waren.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Wat is `list(aftellen(4))`?',
+      options: [
+        { text: '`[4, 3, 2, 1]`', correct: true, why: 'De generator levert $4$, $3$, $2$ en $1$. Bij $n = 0$ stopt de `while`.' },
+        { text: '`[4, 3, 2, 1, 0]`', why: 'Bij $n = 0$ is `n > 0` onwaar, dus $0$ wordt niet meer afgegeven.' },
+        { text: '`4`', why: 'Een generator geeft niet één waarde terug, maar levert ze één voor één. `list` verzamelt ze.' },
+      ],
+      explain: '`list(...)` haalt een generator helemaal leeg en zet alles in een lijst.',
+    },
+    {
+      kind: 'choice',
+      body: '```python\ndef g():\n    print("start")\n    yield 1\n    print("verder")\n    yield 2\n\nit = g()\n```',
+      question: 'Wat staat er op het scherm na alleen de regel `it = g()`?',
+      options: [
+        { text: 'Niets', correct: true, why: 'Een generator begint pas bij de eerste `next`. `g()` maakt hem alleen klaar.' },
+        { text: '`start`', why: 'Dat komt pas bij `next(it)`. Daarna pauzeert hij bij `yield 1`.' },
+        { text: '`start` en `verder`', why: 'Zelfs bij `next` stopt hij al bij de eerste `yield`.' },
+      ],
+      explain: 'Dat is luiheid in het echt: er gebeurt niets tot er om een waarde gevraagd wordt.',
+    },
+    {
+      kind: 'code',
+      title: 'De rij van Collatz',
+      body: 'Weet je nog, de rij van Collatz uit de les over lussen? Is $n$ even, dan wordt het $n/2$, anders $3n + 1$. Schrijf de generator `collatz(n)` die alle getallen van de rij levert, van `n` tot en met `1`.',
+      lang: 'python',
+      starter: `def collatz(n):
+    yield n
+`,
+      solution: `def collatz(n):
+    while n != 1:
+        yield n
+        if n % 2 == 0:
+            n = n // 2
+        else:
+            n = 3 * n + 1
+    yield 1
+`,
+      tests: [
+        { name: 'collatz(6)', code: 'assert_equal(list(collatz(6)), [6, 3, 10, 5, 16, 8, 4, 2, 1])' },
+        { name: 'collatz(1) is alleen 1', code: 'assert_equal(list(collatz(1)), [1])' },
+        { name: 'de top van 27 is 9232', code: 'assert_equal(max(collatz(27)), 9232)' },
+      ],
+      hint: 'Een `while n != 1:` met daarin `yield n` en de stap. Na de lus nog `yield 1`.',
+      explain: 'Vanaf $27$ duurt het $111$ stappen, en de rij komt tussendoor tot $9232$. `max` werkt direct op de generator, zonder lijst.',
+    },
+    {
+      kind: 'learn',
+      title: 'Oneindig, en toch geen probleem',
+      body: `Een generator mag eeuwig doorgaan:
+
+\`\`\`python
+def natuurlijke_getallen():
+    n = 0
+    while True:
+        yield n
+        n = n + 1
+\`\`\`
+
+Dat is geen probleem zolang je er maar een eindig aantal opvraagt. Daar is \`islice\` voor:
+
+\`\`\`python
+from itertools import islice
+list(islice(natuurlijke_getallen(), 5))    # [0, 1, 2, 3, 4]
+\`\`\``,
+    },
+    {
+      kind: 'choice',
+      question: 'Wat gebeurt er bij `list(natuurlijke_getallen())`?',
+      options: [
+        { text: 'Het programma blijft eeuwig bezig, tot het geheugen vol is', correct: true, why: '`list` wil de generator helemaal leeghalen, maar hij raakt nooit leeg.' },
+        { text: 'Python geeft een `StopIteration`', why: 'Die komt alleen als de generator ophoudt, en deze houdt nooit op.' },
+        { text: 'Je krijgt een lijst van alle natuurlijke getallen', why: 'Daar is geen computer groot genoeg voor.' },
+      ],
+      explain: 'Bij een oneindige generator vraag je altijd een stukje op, met `islice` of een lus met `break`.',
+    },
+    {
+      kind: 'code',
+      title: 'Fibonacci, eindeloos',
+      body: 'Schrijf de oneindige generator `fib()`: $0, 1, 1, 2, 3, 5, 8, \\ldots$, waarbij elk getal de som is van de twee vorige.',
+      lang: 'python',
+      starter: `from itertools import islice
+
+def fib():
+    a, b = 0, 1
+    yield a
+`,
+      solution: `from itertools import islice
+
+def fib():
+    a, b = 0, 1
+    while True:
+        yield a
+        a, b = b, a + b
+`,
+      tests: [
+        { name: 'de eerste tien', code: 'assert_equal(list(islice(fib(), 10)), [0, 1, 1, 2, 3, 5, 8, 13, 21, 34])' },
+        { name: 'nummer 100', code: 'assert_equal(next(islice(fib(), 100, None)), 354224848179261915075)' },
+      ],
+      hint: 'Zet `yield a` in een `while True:`-lus, en schuif daarna op met `a, b = b, a + b`.',
+      explain: '`islice(fib(), 100, None)` slaat de eerste honderd over. De generator onthoudt alleen twee getallen, hoe ver je ook gaat.',
+    },
+    {
+      kind: 'learn',
+      title: 'Generatoren in één regel',
+      body: `Met ronde haken in plaats van vierkante krijg je een generator in plaats van een lijst:
+
+\`\`\`python
+sum(x * x for x in range(1000000))
+\`\`\`
+
+Dit telt een miljoen kwadraten op zonder ooit een lijst van een miljoen getallen te maken. Elk kwadraat wordt uitgerekend, opgeteld en weer vergeten.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is `sum(x for x in range(101))`?',
+      mode: 'number',
+      answer: 5050,
+      explain: '$0 + 1 + \\cdots + 100 = \\frac{100 \\cdot 101}{2} = 5050$. Het verhaal gaat dat de jonge Gauss dit op school in een paar tellen uitrekende.',
+    },
+    {
+      kind: 'code',
+      title: 'Alle priemgetallen',
+      body: 'Maak de oneindige generator `priemgetallen()` af. Hij onthoudt de priemgetallen die hij al vond. Een getal `n` is priem als geen enkel eerder gevonden priemgetal `p` het deelt. Je hoeft alleen `p` te proberen met `p * p <= n`.',
+      lang: 'python',
+      starter: `from itertools import islice
+
+def priemgetallen():
+    gevonden = []
+    n = 2
+    while True:
+        priem = True
+        # controleer hier of n deelbaar is door een eerder gevonden priemgetal
+        if priem:
+            gevonden.append(n)
+            yield n
+        n = n + 1
+`,
+      solution: `from itertools import islice
+
+def priemgetallen():
+    gevonden = []
+    n = 2
+    while True:
+        priem = True
+        for p in gevonden:
+            if p * p > n:
+                break
+            if n % p == 0:
+                priem = False
+                break
+        if priem:
+            gevonden.append(n)
+            yield n
+        n = n + 1
+`,
+      tests: [
+        { name: 'de eerste tien', code: 'assert_equal(list(islice(priemgetallen(), 10)), [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])' },
+        { name: 'het duizendste priemgetal', code: 'assert_equal(next(islice(priemgetallen(), 999, None)), 7919)' },
+      ],
+      hint: 'Een `for p in gevonden:` met twee `if`s: bij `p * p > n` mag je stoppen (`break`), bij `n % p == 0` is `n` niet priem.',
+      explain: 'Waarom stoppen bij $p^2 > n$? Als $n = a \\cdot b$, dan is de kleinste van de twee hoogstens $\\sqrt n$. Een deler groter dan $\\sqrt n$ heeft dus altijd een kleinere partner, die je al geprobeerd hebt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Een \`for\`-lus vraagt steeds \`next\` aan een **iterator**, tot er een \`StopIteration\` komt.
+- Een functie met \`yield\` is een **generator**: hij levert waarden één voor één en pauzeert tussendoor.
+- Generatoren zijn **lui**: ze rekenen pas als je erom vraagt. Daarom mogen ze zelfs oneindig zijn, zolang je er met \`islice\` een stukje van neemt.`,
+    },
+  ],
+};
+
 export const python: Course = {
   id: 'python',
   track: 'code',
   title: 'Python: denken in code',
   tagline: 'Je eerste programma\'s, en de denkgewoonten die bij elke taal horen.',
-  description: 'Programmeren is precies opschrijven wat je bedoelt. In deze cursus leer je de bouwstenen van Python: waarden en variabelen, functies, beslissingen, herhalingen en lijsten. Elke oefening draait echt in je browser en wordt automatisch getest.',
+  description: 'Programmeren is precies opschrijven wat je bedoelt. In deze cursus leer je de bouwstenen van Python: waarden en variabelen, functies, beslissingen, herhalingen en lijsten. Daarna maak je eigen klassen, vang je fouten op en reken je lui met generatoren. Elke oefening draait echt in je browser en wordt automatisch getest.',
   level: 'basis',
   art: 'python',
-  lessons: [waarden, functies, beslissingen, lussen, lijsten],
-  planned: [
-    { title: 'Klassen en objecten', summary: 'Eigen types maken: een Breuk-klasse met rekenkunde.' },
-    { title: 'Fouten en uitzonderingen', summary: 'try/except, en code die zichzelf controleert.' },
-    { title: 'Generatoren en iterators', summary: 'Oneindige reeksen, lui uitgerekend.' },
-  ],
+  lessons: [waarden, functies, beslissingen, lussen, lijsten, klassen, fouten, generatoren],
 };
