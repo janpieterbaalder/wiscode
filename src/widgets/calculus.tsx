@@ -1,6 +1,6 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { compile1 } from '../lib/expr';
-import { Axes, fmt, fnPath, scale, Seg, Slider, useDrag, useWidth, Frame } from './kit';
+import { Axes, cssColor, fmt, fnPath, reduceMotion, scale, Seg, Slider, useDrag, useInterval, useWidth, Frame } from './kit';
 
 type Param = { name: string; min: number; max: number; step?: number; value: number; label?: string };
 
@@ -272,6 +272,221 @@ export function Fourier({ wave = 'square', n0 = 3 }: { wave?: 'square' | 'saw' |
       </div>
       <div className="controls"><Slider id="fou-n" label="aantal termen" value={n} min={1} max={60} step={1} onChange={setN} show={String(n)} /></div>
       <Seg options={[{ v: 'square', label: 'Blokgolf' }, { v: 'saw', label: 'Zaagtand' }, { v: 'triangle', label: 'Driehoek' }]} value={kind} onChange={setKind} />
+    </Frame>
+  );
+}
+
+// ---------- convergentietoetsen ----------
+
+const SERIES: Record<string, { label: string; a: (n: number) => number; f?: (x: number) => number; sum?: number; note: string }> = {
+  harm: { label: '1/n', a: (n) => 1 / n, f: (x) => 1 / x, note: 'divergeert: de deelsommen groeien als ln N' },
+  kwad: { label: '1/n²', a: (n) => 1 / (n * n), f: (x) => 1 / (x * x), sum: (Math.PI * Math.PI) / 6, note: 'convergeert naar π²/6' },
+  wortel: { label: '1/√n', a: (n) => 1 / Math.sqrt(n), f: (x) => 1 / Math.sqrt(x), note: 'divergeert: nog groter dan 1/n' },
+  half: { label: 'n/2ⁿ', a: (n) => n / 2 ** n, sum: 2, note: 'convergeert naar 2' },
+  fac: { label: '1/n!', a: (n) => { let r = 1; for (let i = 2; i <= n; i++) r /= i; return r; }, sum: Math.E - 1, note: 'convergeert naar e − 1' },
+};
+
+/** Termen als staafjes van breedte 1, met de kromme f(x) erbij: de integraaltoets in beeld. */
+export function SeriesTest({ s0 = 'kwad' }: { s0?: string }) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const [key, setKey] = useState(s0);
+  const [N, setN] = useState(10);
+  const S = SERIES[key] ?? SERIES.kwad;
+  const h = 220;
+  const shown = Math.min(N, 12);
+  const sx = scale([0.6, shown + 1.4], [30, w - 8]), sy = scale([0, Math.max(1, S.a(1)) * 1.08], [h - 22, 8]);
+  let sum = 0;
+  for (let n = 1; n <= N; n++) sum += S.a(n);
+  const ratio = S.a(N) > 0 ? S.a(N + 1) / S.a(N) : 0;
+  return (
+    <Frame caption={`De staafjes hebben hoogte aₙ en breedte 1, dus hun oppervlakte is de som.${S.f ? ' De kromme f(x) loopt erdoorheen: hun oppervlaktes groeien samen, of blijven samen eindig.' : ''}`}>
+      <div ref={ref}>
+        <svg className="fig" width={w} height={h} role="img" aria-label={`Termen van de reeks ${S.label}`}>
+          <line className="ax" x1={30} x2={w - 8} y1={sy(0)} y2={sy(0)} />
+          <line className="ax" x1={30} x2={30} y1={8} y2={sy(0)} />
+          <text x={26} y={sy(1) + 4} textAnchor="end" style={{ fontSize: 11, fill: 'var(--ink-3)' }}>1</text>
+          {Array.from({ length: shown }, (_, i) => i + 1).map((n) => (
+            <g key={n}>
+              <rect x={sx(n)} y={sy(S.a(n))} width={sx(n + 1) - sx(n) - 1} height={sy(0) - sy(S.a(n))} fill="var(--blue-fill)" stroke="var(--blue)" />
+              <text x={sx(n + 0.5)} y={h - 6} textAnchor="middle" style={{ fontSize: 10, fill: 'var(--ink-3)' }}>{n}</text>
+            </g>
+          ))}
+          {S.f && <path className="f1" d={fnPath(S.f, scale([1, shown + 1.4], [sx(1), sx(shown + 1.4)]), sy, 200)} />}
+        </svg>
+      </div>
+      <div className="readout">
+        <span>deelsom S<sub>{N}</sub> = <b>{fmt(sum, 5)}</b>{S.sum !== undefined && <> (som: {fmt(S.sum, 5)})</>}</span>
+        <span>quotiënt a<sub>{N + 1}</sub>/a<sub>{N}</sub> = <b>{fmt(ratio, 4)}</b></span>
+        <span>{S.note}</span>
+      </div>
+      <div className="controls"><Slider id="st-n" label="aantal termen N" value={N} min={1} max={200} step={1} onChange={setN} show={String(N)} /></div>
+      <Seg options={Object.entries(SERIES).map(([v, s]) => ({ v, label: s.label }))} value={key} onChange={setKey} />
+    </Frame>
+  );
+}
+
+// ---------- machtreeksen in het complexe vlak ----------
+
+type Cx = [number, number];
+const PS: Record<string, { label: string; c: (k: number) => number; f: (z: Cx) => Cx; poles: Cx[]; R: number }> = {
+  geo: { label: '1/(1−z)', c: () => 1, f: ([x, y]) => { const a = 1 - x, d = a * a + y * y; return [a / d, y / d]; }, poles: [[1, 0]], R: 1 },
+  boog: { label: '1/(1+z²)', c: (k) => (k % 2 ? 0 : (k / 2) % 2 ? -1 : 1), f: ([x, y]) => { const a = 1 + x * x - y * y, b = 2 * x * y, d = a * a + b * b; return [a / d, -b / d]; }, poles: [[0, 1], [0, -1]], R: 1 },
+  ln: { label: 'ln(1+z)', c: (k) => (k === 0 ? 0 : (k % 2 ? 1 : -1) / k), f: ([x, y]) => [Math.log(Math.hypot(1 + x, y)), Math.atan2(y, 1 + x)], poles: [[-1, 0]], R: 1 },
+  exp: { label: 'eᶻ', c: (k) => { let r = 1; for (let i = 2; i <= k; i++) r /= i; return r; }, f: ([x, y]) => [Math.exp(x) * Math.cos(y), Math.exp(x) * Math.sin(y)], poles: [], R: Infinity },
+};
+
+/** Waar klopt de afgebroken machtreeks? Blauw: bijna exact, rood: ver ernaast. */
+export function PowerDisc({ f0 = 'boog' }: { f0?: string }) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const cv = useRef<HTMLCanvasElement>(null);
+  const [key, setKey] = useState(f0);
+  const [N, setN] = useState(10);
+  const F = PS[key] ?? PS.boog;
+  const h = Math.round(Math.min(320, w * 0.75));
+  const span = 2.2, k = (2 * span) / w, y0 = (h / 2) * k;
+  useEffect(() => {
+    const el = cv.current!;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const W = Math.round(w * dpr), Hh = Math.round(h * dpr);
+    el.width = W; el.height = Hh;
+    const ctx = el.getContext('2d')!;
+    const img = ctx.createImageData(W, Hh);
+    const parse = (s: string) => (s.match(/\d+(\.\d+)?/g) ?? ['0', '0', '0']).slice(0, 3).map(Number);
+    const blue = parse(cssColor(el, '--blue')), red = parse(cssColor(el, '--red')), paper = parse(cssColor(el, '--paper-2'));
+    const cs = Array.from({ length: N + 1 }, (_, j) => F.c(j));
+    const mix = (a: number[], b: number[], s: number) => a.map((v, j) => v + (b[j] - v) * s);
+    for (let py = 0; py < Hh; py++) {
+      for (let px = 0; px < W; px++) {
+        const x = -span + (px / dpr) * k, y = y0 - (py / dpr) * k;
+        let sr = 0, si = 0, pr = 1, pi = 0;
+        for (let j = 0; j <= N; j++) { sr += cs[j] * pr; si += cs[j] * pi; const t = pr * x - pi * y; pi = pr * y + pi * x; pr = t; }
+        const [fr, fi] = F.f([x, y]);
+        const err = Math.hypot(sr - fr, si - fi) / (1 + Math.hypot(fr, fi));
+        const l = Math.log10(err + 1e-16);
+        const col = l < -3 ? blue : l < 0 ? mix(blue, paper, (l + 3) / 3) : mix(paper, red, Math.min(0.75, l / 2));
+        const i = (py * W + px) * 4;
+        img.data[i] = col[0]; img.data[i + 1] = col[1]; img.data[i + 2] = col[2]; img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }, [w, h, key, N]); // eslint-disable-line react-hooks/exhaustive-deps
+  const X = (x: number) => (x + span) / k, Y = (y: number) => (y0 - y) / k;
+  return (
+    <Frame caption={`Elk punt z in het complexe vlak. Blauw: de reeks met ${N} termen zit vlak bij ${F.label}. Rood: ver ernaast. De zwarte kruisjes zijn punten waar de functie zelf oneindig wordt of niet bestaat.`}>
+      <div ref={ref} style={{ position: 'relative' }}>
+        <canvas ref={cv} className="fig" style={{ height: h }} role="img" aria-label={`Waar de reeks van ${F.label} met ${N} termen klopt`} />
+        <svg width={w} height={h} style={{ position: 'absolute', left: 0, top: 0, pointerEvents: 'none' }} aria-hidden="true">
+          <line x1={0} x2={w} y1={Y(0)} y2={Y(0)} stroke="var(--ink-3)" strokeWidth={1} />
+          <line x1={X(0)} x2={X(0)} y1={0} y2={h} stroke="var(--ink-3)" strokeWidth={1} />
+          {Number.isFinite(F.R) && <circle cx={X(0)} cy={Y(0)} r={F.R / k} fill="none" stroke="var(--ink)" strokeWidth={1.6} strokeDasharray="5 4" />}
+          {F.poles.map(([px, py], i) => <g key={i} stroke="var(--ink)" strokeWidth={2.6}><line x1={X(px) - 6} x2={X(px) + 6} y1={Y(py) - 6} y2={Y(py) + 6} /><line x1={X(px) - 6} x2={X(px) + 6} y1={Y(py) + 6} y2={Y(py) - 6} /></g>)}
+          <text x={X(1) + 3} y={Y(0) + 14} style={{ fontSize: 11, fill: 'var(--ink)' }}>1</text>
+          <text x={X(0) + 5} y={Y(1) - 4} style={{ fontSize: 11, fill: 'var(--ink)' }}>i</text>
+        </svg>
+      </div>
+      <div className="readout"><span>convergentiestraal: <b>{Number.isFinite(F.R) ? F.R : '∞'}</b></span></div>
+      <div className="controls"><Slider id="pd-n" label="aantal termen" value={N} min={1} max={40} step={1} onChange={setN} show={String(N)} /></div>
+      <Seg options={Object.entries(PS).map(([v, s]) => ({ v, label: s.label }))} value={key} onChange={setKey} />
+    </Frame>
+  );
+}
+
+// ---------- FFT ----------
+
+/** Splits steeds in even en oneven plaatsen; daaronder: wat het scheelt in rekenwerk. */
+export function FftSplit() {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const [lvl, setLvl] = useState(1);
+  const [logN, setLogN] = useState(10);
+  const levels: number[][][] = [[[0, 1, 2, 3, 4, 5, 6, 7]]];
+  for (let l = 1; l <= 3; l++) levels.push(levels[l - 1].flatMap((g) => [g.filter((_, i) => i % 2 === 0), g.filter((_, i) => i % 2 === 1)]));
+  const row = 46, h = 14 + (lvl + 1) * row;
+  const cell = Math.min(34, (w - 20) / 9.5);
+  const N = 2 ** logN, direct = N * N, fast = (N / 2) * logN;
+  return (
+    <Frame caption="Bovenaan acht meetwaarden. Elke rij splitst elk groepje in de even en de oneven plaatsen. Na drie keer splitsen blijven losse getallen over: van een enkel getal is de DFT dat getal zelf.">
+      <div ref={ref}>
+        <svg className="fig" width={w} height={h} role="img" aria-label={`Splitsing van acht meetwaarden, ${lvl} niveaus`}>
+          {levels.slice(0, lvl + 1).map((groups, l) => {
+            const gap = groups.length > 1 ? Math.min(14, (w - 8 * cell) / (groups.length - 1 || 1)) : 0;
+            const total = 8 * cell + gap * (groups.length - 1);
+            let x = (w - total) / 2;
+            return groups.map((g, gi) => {
+              const gx = x;
+              x += g.length * cell + gap;
+              return (
+                <g key={l + '-' + gi}>
+                  <rect x={gx} y={10 + l * row} width={g.length * cell - 2} height={30} rx={5} fill={l === lvl ? 'var(--red-fill)' : 'var(--paper-3)'} stroke={l === lvl ? 'var(--red)' : 'var(--line)'} />
+                  {g.map((v, vi) => <text key={v} x={gx + (vi + 0.5) * cell - 1} y={30 + l * row} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: 'var(--ink)' }}>x{v}</text>)}
+                </g>
+              );
+            });
+          })}
+        </svg>
+      </div>
+      <div className="controls"><Slider id="fft-l" label="keer gesplitst" value={lvl} min={0} max={3} step={1} onChange={setLvl} show={String(lvl)} /></div>
+      <div className="readout">
+        <span>N = 2<sup>{logN}</sup> = <b>{N.toLocaleString('nl-NL')}</b></span>
+        <span>direct: N² = <b>{direct.toLocaleString('nl-NL')}</b> vermenigvuldigingen</span>
+        <span>FFT: (N/2)·log₂N = <b className="r">{fast.toLocaleString('nl-NL')}</b>, ruim {Math.floor(direct / fast).toLocaleString('nl-NL')} keer minder</span>
+      </div>
+      <div className="controls"><Slider id="fft-n" label="log₂ N" value={logN} min={3} max={20} step={1} onChange={setLogN} show={String(logN)} /></div>
+    </Frame>
+  );
+}
+
+// ---------- warmte en golven ----------
+
+const PROFILES: Record<string, { label: string; b: (k: number) => number }> = {
+  blok: { label: 'blok', b: (k) => (2 / (k * Math.PI)) * (Math.cos(0.3 * k * Math.PI) - Math.cos(0.7 * k * Math.PI)) },
+  getokkeld: { label: 'getokkeld', b: (k) => (2 * Math.sin(k * Math.PI * 0.3)) / (k * k * Math.PI * Math.PI * 0.3 * 0.7) },
+};
+
+/** Een staaf die afkoelt (warmte) of een snaar die trilt (golf), als som van sinussen. */
+export function Heat({ mode0 = 'warmte', profile0 = 'blok' }: { mode0?: 'warmte' | 'snaar'; profile0?: string }) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const [mode, setMode] = useState(mode0);
+  const [prof, setProf] = useState(profile0);
+  const [t, setT] = useState(0);
+  const [play, setPlay] = useState(false);
+  const tmax = mode === 'warmte' ? 2 : 4;
+  useInterval(() => {
+    const nt = t + tmax / 200;
+    if (nt <= tmax) setT(nt);
+    else if (mode === 'warmte') { setT(tmax); setPlay(false); }
+    else setT(0);
+  }, play ? 40 : null);
+  const P = PROFILES[prof] ?? PROFILES.blok;
+  const M = 60, D = 0.1;
+  const amp = (k: number) => P.b(k) * (mode === 'warmte' ? Math.exp(-k * k * Math.PI * Math.PI * D * t) : Math.cos(k * Math.PI * 0.5 * t));
+  const amps = Array.from({ length: M }, (_, i) => amp(i + 1));
+  const u = (x: number) => amps.reduce((s, a, i) => s + a * Math.sin((i + 1) * Math.PI * x), 0);
+  const h = 190;
+  const sx = scale([0, 1], [12, w - 12]), sy = scale(mode === 'warmte' ? [-0.5, 1.15] : [-1.15, 1.15], [h - 8, 8]);
+  const bw = Math.min(40, (w - 40) / 6 - 6), bh = 60;
+  const reduce = reduceMotion();
+  return (
+    <Frame caption={mode === 'warmte' ? 'Een staaf met de uiteinden in ijs. Rood: de temperatuur. Elke sinus eronder krimpt, en hoe sneller hij golft, hoe sneller hij verdwijnt.' : 'Een gespannen snaar. Elke sinus trilt op zijn eigen frequentie: 1, 2, 3, … keer de grondtoon.'}>
+      <div ref={ref}>
+        <svg className="fig" width={w} height={h} role="img" aria-label={mode === 'warmte' ? 'Temperatuur in een staaf' : 'Trillende snaar'}>
+          <line className="ax" x1={sx(0)} x2={sx(1)} y1={sy(0)} y2={sy(0)} />
+          {[1, 2, 3].map((k) => <path key={k} d={fnPath((x) => amps[k - 1] * Math.sin(k * Math.PI * x), sx, sy, 120)} fill="none" stroke="var(--blue)" strokeWidth={1.2} opacity={0.6} />)}
+          <path className="f1" d={fnPath(u, sx, sy, 300)} />
+          <circle cx={sx(0)} cy={sy(0)} r={4} fill="var(--ink)" /><circle cx={sx(1)} cy={sy(0)} r={4} fill="var(--ink)" />
+        </svg>
+        <svg width={w} height={bh + 20} role="img" aria-label="Grootte van de eerste zes sinussen" className="fig">
+          {amps.slice(0, 6).map((a, i) => {
+            const x = 20 + i * (bw + 6), v = Math.min(1, Math.abs(a) / 0.9);
+            return <g key={i}><rect x={x} y={bh - v * bh + 4} width={bw} height={v * bh} fill="var(--blue)" opacity={0.75} /><text x={x + bw / 2} y={bh + 17} textAnchor="middle" style={{ fontSize: 11, fill: 'var(--ink-3)' }}>k = {i + 1}</text></g>;
+          })}
+        </svg>
+      </div>
+      <div className="controls">
+        <Slider id="heat-t" label="tijd" value={t} min={0} max={tmax} step={tmax / 200} onChange={(v) => { setPlay(false); setT(v); }} show={fmt(t, 2)} />
+        {!reduce && <button onClick={() => { if (!play && t >= tmax) setT(0); setPlay(!play); }}>{play ? 'pauze' : 'afspelen'}</button>}
+      </div>
+      <Seg options={[{ v: 'blok', label: 'Blok' }, { v: 'getokkeld', label: 'Getokkeld' }]} value={prof} onChange={(v) => { setProf(v); setT(0); }} />
+      <Seg options={[{ v: 'warmte', label: 'Warmte' }, { v: 'snaar', label: 'Snaar' }]} value={mode} onChange={(v) => { setMode(v); setT(0); setPlay(false); }} />
     </Frame>
   );
 }
