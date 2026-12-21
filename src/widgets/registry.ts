@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -71,4 +71,10 @@ export const WIDGETS: Record<string, [Group, string]> = {
   toetsen: ['muziek', 'Keyboard'],
   klankkleur: ['muziek', 'Timbre'],
   ritme: ['muziek', 'Rhythm'],
+  csv: ['data', 'CsvView'],
+  opschonen: ['data', 'Clean'],
+  filteren: ['data', 'FilterSort'],
+  groeperen: ['data', 'GroupBy'],
+  koppelen: ['data', 'JoinView'],
+  tekstgrafiek: ['data', 'TextBars'],
 };
