@@ -720,6 +720,181 @@ def herhaal(f, n):
   ],
 };
 
+const verzamelingen: Lesson = {
+  id: 'fu-verzamelingen',
+  title: 'Verzamelingen en afbeeldingen',
+  summary: 'Injectief, surjectief en bijectief: wanneer twee verzamelingen even groot zijn.',
+  minutes: 14,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Een verzameling',
+      body: `Een **verzameling** is een groep dingen, de **elementen**. Je schrijft ze tussen accolades: $\\{1, 2, 3\\}$. De volgorde doet er niet toe, en elk element telt maar één keer: $\\{3, 1, 2\\}$ en $\\{1, 2, 2, 3\\}$ zijn dezelfde verzameling als $\\{1, 2, 3\\}$.
+
+$2 \\in A$ betekent: $2$ is een element van $A$. Het aantal elementen van $A$ schrijf je als $|A|$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel elementen heeft $\\{3, 1, 3, 2, 1\\}$?',
+      mode: 'number',
+      answer: 3,
+      explain: 'De elementen zijn $1$, $2$ en $3$. Dubbele tellen niet mee.',
+    },
+    {
+      kind: 'learn',
+      title: 'Doorsnede en vereniging',
+      body: `Neem $A = \\{1, 2, 3, 4\\}$ en $B = \\{3, 4, 5\\}$.
+
+- De **doorsnede** $A \\cap B$ bevat wat in allebei zit: $\\{3, 4\\}$.
+- De **vereniging** $A \\cup B$ bevat wat in minstens één van de twee zit: $\\{1, 2, 3, 4, 5\\}$.
+
+Bij het tellen van de vereniging tel je $3$ en $4$ maar één keer:
+
+$$|A \\cup B| = |A| + |B| - |A \\cap B|.$$`,
+    },
+    {
+      kind: 'input',
+      question: 'In een klas doen $18$ leerlingen aan voetbal, $12$ aan hockey en $5$ aan allebei. Hoeveel leerlingen doen aan minstens één van de twee?',
+      mode: 'number',
+      answer: 25,
+      explain: '$18 + 12 - 5 = 25$. De $5$ die allebei doen, zou je anders dubbel tellen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Afbeeldingen',
+      body: `Een **afbeelding** of **functie** $f: A \\to B$ geeft elk element van $A$ precies één element van $B$. Teken het als pijlen: uit elk element van $A$ vertrekt precies één pijl.
+
+In $B$ mag van alles gebeuren: een element kan meer pijlen krijgen, of geen enkele.`,
+      widget: { type: 'afbeelding', props: { preset0: 'injectief' } },
+    },
+    {
+      kind: 'learn',
+      title: 'Injectief',
+      body: `Een afbeelding is **injectief** als verschillende elementen van $A$ ook bij verschillende elementen van $B$ uitkomen: geen enkel element van $B$ krijgt twee pijlen.
+
+Kies in de figuur "voorbeeld 4".`,
+      widget: { type: 'afbeelding', props: { preset0: 'geen' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom is voorbeeld 4 niet injectief?',
+      options: [
+        { text: 'Element $a$ krijgt twee pijlen: van $1$ en van $2$', correct: true, why: '$1$ en $2$ zijn verschillend, maar komen bij hetzelfde element uit.' },
+        { text: 'Element $c$ krijgt geen pijl', why: 'Dat zegt iets over surjectief, niet over injectief.' },
+        { text: 'Er zijn evenveel elementen in $A$ als in $B$', why: 'Dat staat los van injectief. Het gaat erom of twee pijlen op hetzelfde element uitkomen.' },
+      ],
+      explain: 'Verleg in de figuur de pijl van $2$ naar $c$: dan is de afbeelding wel injectief.',
+    },
+    {
+      kind: 'learn',
+      title: 'Surjectief',
+      body: `Een afbeelding is **surjectief** als elk element van $B$ minstens één pijl krijgt: niets in $B$ wordt overgeslagen.
+
+Voorbeeld 2 is surjectief: $a$, $b$ en $c$ worden alle drie geraakt, $b$ zelfs twee keer.`,
+      widget: { type: 'afbeelding', props: { preset0: 'surjectief' } },
+    },
+    {
+      kind: 'choice',
+      question: '$A$ heeft $3$ elementen en $B$ heeft $4$. Kan een afbeelding $f: A \\to B$ surjectief zijn?',
+      options: [
+        { text: 'Nee', correct: true, why: 'Er zijn maar $3$ pijlen. Die kunnen hoogstens $3$ van de $4$ elementen van $B$ raken.' },
+        { text: 'Ja', why: 'Probeer het: met $3$ pijlen blijft er altijd een element van $B$ over.' },
+      ],
+      explain: 'Surjectief kan alleen als $|A| \\geq |B|$.',
+    },
+    {
+      kind: 'choice',
+      question: '$A$ heeft $5$ elementen en $B$ heeft $3$. Kan $f: A \\to B$ injectief zijn?',
+      options: [
+        { text: 'Nee', correct: true, why: '$5$ pijlen naar $3$ elementen: minstens één element krijgt er twee. Het duivenhokprincipe.' },
+        { text: 'Ja', why: 'Met $5$ pijlen en maar $3$ doelen moeten er twee op hetzelfde uitkomen.' },
+      ],
+      explain: 'Injectief kan alleen als $|A| \\leq |B|$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Bijectief',
+      body: `Een afbeelding die injectief **en** surjectief is, heet **bijectief**. Dan krijgt elk element van $B$ precies één pijl: de elementen vormen keurige paren. Zie voorbeeld 3.
+
+Een bijectie tussen $A$ en $B$ bestaat precies als $A$ en $B$ evenveel elementen hebben. Bij oneindige verzamelingen is dat zelfs de definitie van "even groot": zo kun je oneindigheden vergelijken.`,
+      widget: { type: 'afbeelding', props: { preset0: 'bijectief' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Bekijk $f(n) = 2n$ van de gehele getallen naar de gehele getallen. Wat geldt?',
+      options: [
+        { text: 'Injectief, niet surjectief', correct: true, why: 'Verschillende $n$ geven verschillende $2n$. Maar oneven getallen zoals $3$ worden nooit geraakt.' },
+        { text: 'Bijectief', why: 'Welke $n$ geeft $2n = 3$? Geen enkel geheel getal.' },
+        { text: 'Surjectief, niet injectief', why: 'Uit $2n = 2m$ volgt $n = m$: dus wel injectief. En $3$ wordt niet geraakt.' },
+      ],
+      explain: 'Alleen de even getallen worden geraakt.',
+    },
+    {
+      kind: 'choice',
+      question: 'En $f(x) = x^2$ van de reële getallen naar de reële getallen?',
+      options: [
+        { text: 'Injectief noch surjectief', correct: true, why: '$f(-2) = f(2) = 4$, dus niet injectief. Negatieve getallen worden nooit geraakt, dus niet surjectief.' },
+        { text: 'Injectief, niet surjectief', why: '$-2$ en $2$ komen allebei bij $4$ uit.' },
+        { text: 'Bijectief', why: '$x^2 = -1$ heeft geen reële oplossing, en $-2$ en $2$ geven hetzelfde.' },
+      ],
+      explain: 'Beperk je tot $x \\geq 0$ en uitkomsten $\\geq 0$, dan wordt $x^2$ wel bijectief. De omgekeerde functie is dan $\\sqrt{x}$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Terugrekenen',
+      body: `Een functie heeft een **inverse** $f^{-1}$ als je alle pijlen kunt omdraaien en weer een functie krijgt. Dat lukt precies als $f$ bijectief is:
+
+- niet injectief: een element van $B$ krijgt twee pijlen terug, dus weet je niet waarheen;
+- niet surjectief: een element van $B$ heeft geen pijl terug.`,
+    },
+    {
+      kind: 'code',
+      title: 'Wat voor afbeelding?',
+      body: 'Een afbeelding op een eindige verzameling kun je als dictionary schrijven: `{1: \'a\', 2: \'c\'}`. Schrijf `soort(f, B)`. Geef `\'bijectief\'`, `\'injectief\'`, `\'surjectief\'` of `\'geen van beide\'` terug.',
+      lang: 'python',
+      starter: `def soort(f, B):
+    beelden = list(f.values())
+    injectief = len(set(beelden)) == len(beelden)
+    if injectief:
+        return 'bijectief'   # kijkt nog niet of alles in B geraakt wordt
+    return 'geen van beide'
+
+print(soort({1: 'a', 2: 'c', 3: 'd'}, ['a', 'b', 'c', 'd']))
+`,
+      solution: `def soort(f, B):
+    beelden = list(f.values())
+    injectief = len(set(beelden)) == len(beelden)
+    surjectief = set(beelden) == set(B)
+    if injectief and surjectief:
+        return 'bijectief'
+    if injectief:
+        return 'injectief'
+    if surjectief:
+        return 'surjectief'
+    return 'geen van beide'
+
+print(soort({1: 'a', 2: 'c', 3: 'd'}, ['a', 'b', 'c', 'd']))
+`,
+      tests: [
+        { name: 'voorbeeld 1', code: "assert_equal(soort({1: 'a', 2: 'c', 3: 'd'}, ['a', 'b', 'c', 'd']), 'injectief')" },
+        { name: 'voorbeeld 2', code: "assert_equal(soort({1: 'a', 2: 'b', 3: 'b', 4: 'c'}, ['a', 'b', 'c']), 'surjectief')" },
+        { name: 'voorbeeld 3', code: "assert_equal(soort({1: 'b', 2: 'a', 3: 'd', 4: 'c'}, ['a', 'b', 'c', 'd']), 'bijectief')" },
+        { name: 'voorbeeld 4', code: "assert_equal(soort({1: 'a', 2: 'a', 3: 'b'}, ['a', 'b', 'c']), 'geen van beide')" },
+      ],
+      hint: 'Surjectief: de verzameling van alle beelden is gelijk aan `set(B)`.',
+      explain: '`set` gooit dubbele weg. Zijn er na `set` evenveel beelden als ervoor, dan kwam niets dubbel voor: injectief.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Een **verzameling** telt elk element één keer. $|A \\cup B| = |A| + |B| - |A \\cap B|$.
+- Een **afbeelding** $f: A \\to B$: uit elk element van $A$ precies één pijl.
+- **Injectief**: geen twee pijlen op hetzelfde element. **Surjectief**: alles in $B$ wordt geraakt.
+- **Bijectief**: allebei. Dan zijn $A$ en $B$ even groot, en bestaat de inverse $f^{-1}$.`,
+    },
+  ],
+};
+
 export const fundamenten: Course = {
   id: 'fundamenten',
   track: 'wiskunde',
@@ -729,8 +904,5 @@ export const fundamenten: Course = {
   level: 'basis',
   art: 'numbers',
   prereq: ['algebra'],
-  lessons: [priem, breuken, machten, functies],
-  planned: [
-    { title: 'Verzamelingen en afbeeldingen', summary: 'Injectief, surjectief en bijectief: wanneer twee verzamelingen even groot zijn.' },
-  ],
+  lessons: [priem, breuken, machten, functies, verzamelingen],
 };

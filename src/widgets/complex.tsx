@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { cssColor, fmt, scale, Seg, Slider, useDrag, useWidth, Frame } from './kit';
+import { cssColor, fmt, reduceMotion, scale, Seg, Slider, useDrag, useInterval, useWidth, Frame } from './kit';
 
 type C = [number, number];
 const mul = (a: C, b: C): C => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]];
@@ -212,6 +212,174 @@ export function Mandelbrot({ maxIter0 = 80 }: { maxIter0?: number }) {
         <button aria-pressed={mode === 'orbit'} onClick={() => setMode('orbit')}>Baan tonen</button>
         <button onClick={() => { setView({ cx: -0.6, cy: 0, r: 1.6 }); setOrbit(null); }}>Terug</button>
       </div>
+    </Frame>
+  );
+}
+
+// ---------- conforme afbeeldingen ----------
+
+type FnKey = 'i' | 'kwadraat' | 'omgekeerd' | 'exp';
+const FNS: Record<FnKey, { label: string; f: (z: C) => C; src: [number, number, number, number]; view: [number, number, number, number]; text: string }> = {
+  i: { label: 'i·z', f: ([x, y]) => [-y, x], src: [-1, 1, -1, 1], view: [-1.7, 1.7, -1.7, 1.7], text: 'vermenigvuldigen met i: alles draait een kwartslag' },
+  kwadraat: { label: 'z²', f: ([x, y]) => [x * x - y * y, 2 * x * y], src: [0, 1.2, 0, 1.2], view: [-1.7, 1.7, -0.4, 3.0], text: 'kwadrateren: hoeken vanuit 0 verdubbelen, afstanden worden gekwadrateerd' },
+  omgekeerd: { label: '1/z', f: ([x, y]) => { const d = x * x + y * y; return [x / d, -y / d]; }, src: [0.4, 1.6, -0.6, 0.6], view: [-0.3, 2.7, -1.6, 1.6], text: '1/z: dichtbij 0 wordt ver weg, rechte lijnen worden cirkels' },
+  exp: { label: 'eᶻ', f: ([x, y]) => [Math.exp(x) * Math.cos(y), Math.exp(x) * Math.sin(y)], src: [-1, 1, 0, Math.PI], view: [-3, 3, -0.6, 3], text: 'eᶻ: horizontale lijnen worden stralen, verticale lijnen halve cirkels' },
+};
+
+/** Een rooster in het complexe vlak, vervormd door een functie. De schuif loopt van z naar f(z). */
+export function Conformal({ fn0 = 'kwadraat' }: { fn0?: FnKey }) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const [fk, setFk] = useState<FnKey>(fn0);
+  const [t, setT] = useState(1);
+  const F = FNS[fk];
+  const [x0, x1, y0, y1] = F.view;
+  const h = Math.round(Math.min(360, (w * (y1 - y0)) / (x1 - x0)));
+  const k = Math.min((w - 8) / (x1 - x0), (h - 8) / (y1 - y0));
+  const ox = (w - k * (x1 - x0)) / 2, oy = (h - k * (y1 - y0)) / 2;
+  const P = ([x, y]: C) => `${(ox + (x - x0) * k).toFixed(1)} ${(oy + (y1 - y) * k).toFixed(1)}`;
+  const map = (z: C): C => { const fz = F.f(z); return [(1 - t) * z[0] + t * fz[0], (1 - t) * z[1] + t * fz[1]]; };
+  const [a0, a1, b0, b1] = F.src;
+  const N = 6, S = 48;
+  const line = (pt: (s: number) => C) => Array.from({ length: S + 1 }, (_, i) => (i ? 'L' : 'M') + P(map(pt(i / S)))).join('');
+  const hor = Array.from({ length: N + 1 }, (_, j) => line((s) => [a0 + s * (a1 - a0), b0 + (j / N) * (b1 - b0)]));
+  const ver = Array.from({ length: N + 1 }, (_, j) => line((s) => [a0 + (j / N) * (a1 - a0), b0 + s * (b1 - b0)]));
+  // één vakje inkleuren om te zien dat de hoeken recht blijven
+  const ca = a0 + (2 / N) * (a1 - a0), cb = b0 + (3 / N) * (b1 - b0), da = (a1 - a0) / N, db = (b1 - b0) / N;
+  const cell = [line((s) => [ca + s * da, cb]), line((s) => [ca + da, cb + s * db]), line((s) => [ca + da - s * da, cb + db]), line((s) => [ca, cb + db - s * db])].map((d, i) => (i ? d.replace('M', 'L') : d)).join('') + 'Z';
+  return (
+    <Frame caption="Blauw: horizontale lijnen, rood: verticale lijnen. Schuif van 0 (het oorspronkelijke rooster) naar 1 (het beeld onder de functie).">
+      <div ref={ref}>
+        <svg className="fig" width={w} height={h} role="img" aria-label={`Rooster onder ${F.label}`}>
+          <line className="ax" x1={0} x2={w} y1={oy + y1 * k} y2={oy + y1 * k} />
+          <line className="ax" y1={0} y2={h} x1={ox - x0 * k} x2={ox - x0 * k} />
+          <path d={cell} fill="var(--red-fill)" stroke="none" />
+          {hor.map((d, i) => <path key={'h' + i} d={d} fill="none" stroke="var(--blue)" strokeWidth={1.6} />)}
+          {ver.map((d, i) => <path key={'v' + i} d={d} fill="none" stroke="var(--red)" strokeWidth={1.6} />)}
+        </svg>
+      </div>
+      <div className="controls">
+        <Seg options={(Object.keys(FNS) as FnKey[]).map((v) => ({ v, label: FNS[v].label }))} value={fk} onChange={(v) => { setFk(v); setT(1); }} />
+        <Slider id="conf-t" label="van z naar f(z)" value={t} min={0} max={1} step={0.01} onChange={setT} show={fmt(t, 2)} />
+      </div>
+      <div className="readout"><span>{F.text}</span></div>
+    </Frame>
+  );
+}
+
+// ---------- Juliaverzameling ----------
+
+const JULIA: Record<string, { label: string; c: C }> = {
+  nul: { label: 'c = 0', c: [0, 0] },
+  min1: { label: 'c = −1', c: [-1, 0] },
+  konijn: { label: 'konijn', c: [-0.123, 0.745] },
+  dendriet: { label: 'c = i', c: [0, 1] },
+  stof: { label: 'stof', c: [-0.75, 0.2] },
+};
+
+/** Gevulde Juliaverzameling van z ↦ z² + c: zwart blijft begrensd. */
+export function Julia({ c0 = 'konijn' }: { c0?: string }) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const cv = useRef<HTMLCanvasElement>(null);
+  const [c, setC] = useState<C>((JULIA[c0] ?? JULIA.konijn).c);
+  const h = Math.round(Math.min(360, Math.max(220, w * 0.8)));
+  const iter = 120;
+  useEffect(() => {
+    const el = cv.current!;
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    const W = Math.round(w * dpr), Hh = Math.round(h * dpr);
+    el.width = W; el.height = Hh;
+    const ctx = el.getContext('2d')!;
+    const img = ctx.createImageData(W, Hh);
+    const parse = (s: string) => (s.match(/\d+(\.\d+)?/g) ?? ['0', '0', '0']).slice(0, 3).map(Number);
+    const ink = parse(cssColor(el, '--ink')), red = parse(cssColor(el, '--red')), paper = parse(cssColor(el, '--paper-2')), blue = parse(cssColor(el, '--blue'));
+    const k = 3.2 / Hh;
+    for (let py = 0; py < Hh; py++) {
+      for (let px = 0; px < W; px++) {
+        let x = (px - W / 2) * k, y = (Hh / 2 - py) * k, n = 0;
+        while (n < iter && x * x + y * y <= 4) { const xt = x * x - y * y + c[0]; y = 2 * x * y + c[1]; x = xt; n++; }
+        const i = (py * W + px) * 4;
+        let col: number[];
+        if (n >= iter) col = ink;
+        else {
+          const u = Math.sqrt(n / iter);
+          const mix = (a: number[], b: number[], s: number) => a.map((v, j) => v + (b[j] - v) * s);
+          col = u < 0.5 ? mix(paper, blue, u * 2) : mix(blue, red, (u - 0.5) * 2);
+        }
+        img.data[i] = col[0]; img.data[i + 1] = col[1]; img.data[i + 2] = col[2]; img.data[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }, [w, h, c]);
+  let zx = 0, zy = 0, esc = -1;
+  for (let n = 0; n < 500; n++) { const xt = zx * zx - zy * zy + c[0]; zy = 2 * zx * zy + c[1]; zx = xt; if (zx * zx + zy * zy > 4) { esc = n + 1; break; } }
+  const preset = Object.keys(JULIA).find((key) => JULIA[key].c[0] === c[0] && JULIA[key].c[1] === c[1]) ?? '';
+  return (
+    <Frame caption="Elk punt is een startwaarde z₀. Zwart: de reeks z₀, z₀² + c, … blijft begrensd. Kleur: hoe snel de reeks wegvliegt.">
+      <div ref={ref}><canvas ref={cv} className="fig" style={{ height: h }} role="img" aria-label={`Juliaverzameling voor c = ${fmt(c[0], 3)} + ${fmt(c[1], 3)}i`} /></div>
+      <div className="controls">
+        <Seg options={Object.keys(JULIA).map((v) => ({ v, label: JULIA[v].label }))} value={preset} onChange={(v) => setC(JULIA[v].c)} />
+        <Slider id="jul-re" label="reëel deel van c" value={c[0]} min={-1.5} max={0.5} step={0.005} onChange={(v) => setC([v, c[1]])} show={fmt(c[0], 3)} />
+        <Slider id="jul-im" label="imaginair deel van c" value={c[1]} min={-1} max={1} step={0.005} onChange={(v) => setC([c[0], v])} show={fmt(c[1], 3)} />
+      </div>
+      <div className="readout">
+        <span>c = <b>{fmt(c[0], 3)} {c[1] < 0 ? '−' : '+'} {fmt(Math.abs(c[1]), 3)}i</b></span>
+        <span>{esc < 0 ? <>0 blijft begrensd: <b className="bl">c ligt in Mandelbrot</b>, de verzameling hangt aan elkaar</> : <>0 vliegt weg na {esc} stappen: <b className="r">c ligt buiten Mandelbrot</b>, de verzameling valt uiteen in stof</>}</span>
+      </div>
+    </Frame>
+  );
+}
+
+// ---------- fasoren ----------
+
+/** Draaiende pijlen: de schaduw op de reële as is een golf. Twee golven optellen = pijlen optellen. */
+export function Phasor({ two0 = false }: { two0?: boolean }) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const [two, setTwo] = useState(two0);
+  const [phi, setPhi] = useState(90);
+  const [t, setT] = useState(0.1);
+  const [play, setPlay] = useState(false);
+  useInterval(() => setT((v) => (v + 0.01) % 1), play ? 40 : null);
+  const h = 210;
+  const R = 46, cx = 70, cy = h / 2;
+  const gx0 = 150, gx1 = w - 10;
+  const amp = two ? 2 : 1;
+  const sy = (v: number) => cy - (v / amp) * R;
+  const th = 2 * Math.PI * t, p = (phi * Math.PI) / 180;
+  const A: C = [Math.cos(th), Math.sin(th)];
+  const B: C = [Math.cos(th + p), Math.sin(th + p)];
+  const S: C = two ? [A[0] + B[0], A[1] + B[1]] : A;
+  const rs = R / amp;
+  // de pijlen staan op hun kant: reëel deel omhoog, zodat de schaduw op de golfas valt
+  const pt = (z: C): [number, number] => [cx - z[1] * rs, cy - z[0] * rs];
+  const wave = (f: (s: number) => number) => Array.from({ length: 121 }, (_, i) => { const s = i / 120; return `${i ? 'L' : 'M'}${(gx0 + s * (gx1 - gx0)).toFixed(1)} ${sy(f(s)).toFixed(1)}`; }).join('');
+  const arrow = (from: [number, number], to: [number, number], color: string, wdt: number) => <line x1={from[0]} y1={from[1]} x2={to[0]} y2={to[1]} stroke={color} strokeWidth={wdt} strokeLinecap="round" />;
+  const sumAmp = 2 * Math.abs(Math.cos(p / 2));
+  const reduce = reduceMotion();
+  return (
+    <Frame caption={two ? 'De blauwe en rode pijl draaien even snel rond; hun som (zwart) ook. De hoogte van elke pijlpunt is de spanning op dat moment.' : 'Een pijl draait rond. De hoogte van de pijlpunt, uitgezet tegen de tijd, is een golf.'}>
+      <div ref={ref}>
+        <svg className="fig" width={w} height={h} role="img" aria-label={two ? `Som van twee golven met faseverschil ${phi} graden: amplitude ${fmt(sumAmp, 2)}` : 'Draaiende pijl en golf'}>
+          <circle cx={cx} cy={cy} r={R} fill="none" stroke="var(--line)" />
+          <line className="ax" x1={cx - R - 8} x2={cx + R + 8} y1={cy} y2={cy} />
+          <line className="ax" x1={cx} x2={cx} y1={cy - R - 8} y2={cy + R + 8} />
+          <line className="ax" x1={gx0} x2={gx1} y1={cy} y2={cy} />
+          {arrow([cx, cy], pt(A), 'var(--blue)', 3)}
+          {two && arrow(pt(A), pt(S), 'var(--red)', 3)}
+          {two && arrow([cx, cy], pt(S), 'var(--ink)', 2.4)}
+          <line x1={pt(S)[0]} x2={gx0 + t * (gx1 - gx0)} y1={pt(S)[1]} y2={sy(S[0])} stroke="var(--ink-3)" strokeDasharray="3 4" />
+          <path d={wave((s) => Math.cos(2 * Math.PI * s))} className="f2" />
+          {two && <path d={wave((s) => Math.cos(2 * Math.PI * s + p))} className="f1" style={{ strokeWidth: 2 }} />}
+          {two && <path d={wave((s) => Math.cos(2 * Math.PI * s) + Math.cos(2 * Math.PI * s + p))} fill="none" stroke="var(--ink)" strokeWidth={2.4} />}
+          <circle cx={gx0 + t * (gx1 - gx0)} cy={sy(S[0])} r={5} fill="var(--ink)" />
+        </svg>
+      </div>
+      <div className="controls">
+        <Seg options={[{ v: 'een', label: 'één golf' }, { v: 'twee', label: 'twee golven' }]} value={two ? 'twee' : 'een'} onChange={(v) => setTwo(v === 'twee')} />
+        <Slider id="fas-t" label="tijd (deel van een rondje)" value={t} min={0} max={0.99} step={0.01} onChange={(v) => { setPlay(false); setT(v); }} show={fmt(t, 2)} />
+        {two && <Slider id="fas-phi" label="faseverschil" value={phi} min={0} max={360} step={5} onChange={setPhi} show={`${phi}°`} />}
+        {!reduce && <button className="btn ghost" onClick={() => setPlay(!play)}>{play ? 'pauze' : 'laat draaien'}</button>}
+      </div>
+      {two && <div className="readout"><span>amplitude van de som: <b>{fmt(sumAmp, 2)}</b></span></div>}
     </Frame>
   );
 }
