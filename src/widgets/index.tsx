@@ -20,6 +20,7 @@ const groups: Record<Group, Loader> = {
   cijfers: () => import('./cijfers'),
   muziek: () => import('./muziek'),
   data: () => import('./data'),
+  oneindig: () => import('./oneindig'),
 };
 
 

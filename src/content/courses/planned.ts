@@ -135,25 +135,6 @@ export const planned: Course[] = [
   },
   // ---------- nieuw: wiskunde ----------
   {
-    id: 'oneindig',
-    track: 'wiskunde',
-    title: 'Oneindigheid',
-    tagline: 'Sommige oneindigheden zijn groter dan andere — en dat kun je bewijzen.',
-    description: 'Oneindig lijkt één ding, maar Georg Cantor ontdekte in de jaren 1870 dat er verschillende maten van bestaan. Je checkt in bij een hotel met oneindig veel kamers, telt alle breuken af, bewijst met een diagonaal dat de reële getallen niet af te tellen zijn, en ziet hoe precies die truc laat zien dat sommige vragen voor geen enkele computer oplosbaar zijn.',
-    level: 'midden',
-    art: 'diagonal',
-    prereq: ['discreet'],
-    lessons: [],
-    planned: [
-      { title: 'Het hotel van Hilbert', summary: 'Een vol hotel waar toch nog een gast bij kan.' },
-      { title: 'Aftelbaar', summary: 'Even getallen en breuken: precies evenveel als 1, 2, 3, …' },
-      { title: 'Het diagonaalbewijs', summary: 'Waarom je de reële getallen nooit allemaal kunt opsommen.' },
-      { title: 'Machtsverzamelingen', summary: 'Een eindeloze toren van steeds grotere oneindigheden.' },
-      { title: 'Paradoxen', summary: 'De barbier van Russell, en waarom de verzamelingenleer regels kreeg.' },
-      { title: 'De grenzen van bewijzen', summary: 'Gödel in vogelvlucht: ware uitspraken zonder bewijs.' },
-    ],
-  },
-  {
     id: 'speltheorie',
     track: 'wiskunde',
     title: 'Speltheorie en strategie',
