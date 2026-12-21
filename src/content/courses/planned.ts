@@ -135,25 +135,6 @@ export const planned: Course[] = [
   },
   // ---------- nieuw: wiskunde ----------
   {
-    id: 'topologie',
-    track: 'wiskunde',
-    title: 'Topologie: de wiskunde van vorm',
-    tagline: 'Een koffiekop is een donut: meetkunde waarin alleen gaten tellen.',
-    description: 'In de topologie mag je een vorm uitrekken en buigen, maar niet scheuren of plakken. Wat dan overblijft zijn de diepste eigenschappen van een vorm: hoeveel gaten, hoeveel kanten, links- of rechtsom. Je telt hoeken, ribben en vlakken met de formule van Euler, knipt een Möbiusband door, bewijst dat een knoop echt geknoopt is en ontdekt waarom er bij het roeren in je koffie altijd een punt stil blijft staan.',
-    level: 'midden',
-    art: 'mobius',
-    prereq: ['discreet'],
-    lessons: [],
-    planned: [
-      { title: 'Rekken zonder scheuren', summary: 'Wanneer zijn twee vormen hetzelfde? Letters, kopjes en donuts.' },
-      { title: 'De formule van Euler', summary: 'Hoekpunten − ribben + vlakken = 2, bij elk veelvlak zonder gaten.' },
-      { title: 'De Möbiusband', summary: 'Een strook met maar één kant, en wat er gebeurt als je hem doorknipt.' },
-      { title: 'Oppervlakken', summary: 'Bol, torus en de fles van Klein: alle gesloten oppervlakken op een rij.' },
-      { title: 'Knopen', summary: 'Hoe bewijs je dat een knoop echt geknoopt is? Kleuren als kenmerk.' },
-      { title: 'Vaste punten', summary: 'Roer in je koffie en één punt staat stil: de stelling van Brouwer.' },
-    ],
-  },
-  {
     id: 'informatie',
     track: 'wiskunde',
     title: 'Informatie, compressie en foutcorrectie',
