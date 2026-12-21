@@ -55,7 +55,7 @@ De gewone getallen liggen op de horizontale as. Loodrecht daarop staat de **imag
       title: 'Optellen',
       body: `Optellen gaat per coördinaat, net als bij vectoren:
 
-$$(a + bi) + (c + di) = (a + c) + (b + d)i.$$
+$$\\begin{gathered} (a + bi) + (c + di) \\\\ = (a + c) + (b + d)i. \\end{gathered}$$
 
 In de figuur kun je $z$ (rood) en $w$ (blauw) slepen. De zwarte pijl is hun **product**; daar komen we zo op terug.`,
       widget: { type: 'complexmul', props: { z0: [2, 1], w0: [0.5, 1.2] } },
