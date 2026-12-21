@@ -1,7 +1,14 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml';
+export type Group = 'basis' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml';
 
 export const WIDGETS: Record<string, [Group, string]> = {
+  numberline: ['basis', 'NumberLine'],
+  place: ['basis', 'Place'],
+  area: ['basis', 'Area'],
+  share: ['basis', 'Share'],
+  fraction: ['basis', 'Fraction'],
+  balance: ['basis', 'Balance'],
+  coords: ['basis', 'Coords'],
   plot: ['calculus', 'Plot'],
   secant: ['calculus', 'Secant'],
   riemann: ['calculus', 'Riemann'],

@@ -19,6 +19,8 @@
   --red-soft: light-dark(#fde6ea, #3a1119);
   --blue: light-dark(#0b4f8a, #6fb0ff);
   --blue-soft: light-dark(#e3eef8, #0f2236);
+  --red-fill: light-dark(#f6a3b2, #8f2238);
+  --blue-fill: light-dark(#a9c8e6, #23507e);
   --ok: light-dark(#0f7a43, #45d38a);
   --ok-soft: light-dark(#e2f4ea, #0f2a1c);
   --warn: light-dark(#b45f00, #ffb547);

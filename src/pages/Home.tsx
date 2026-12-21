@@ -92,10 +92,10 @@ export function Home() {
           <section className="hero">
             <div>
               <h1>Wiskunde en code, van eerste principe tot diep inzicht.</h1>
-              <p className="lead">Interactieve lessen waarin je zelf schuift, sleept, rekent en programmeert. Van priemgetallen en afgeleiden tot RSA en neurale netwerken — met directe feedback bij elke stap.</p>
+              <p className="lead">Interactieve lessen waarin je zelf schuift, sleept, rekent en programmeert. Van tellen en breuken tot afgeleiden, RSA en neurale netwerken — in kleine stappen, met directe feedback bij elke stap.</p>
               <div className="actions">
-                <a className="btn red" href="#les-an-helling">Begin met analyse <IconArrow /></a>
-                <a className="btn ghost" href="#les-py-waarden">Of met Python</a>
+                <a className="btn red" href="#les-re-getallen">Begin bij nul <IconArrow /></a>
+                <a className="btn ghost" href="#les-py-waarden">Of meteen met Python</a>
               </div>
               <p className="muted small" style={{ marginTop: 18 }}>{lessonCount} lessen · {exerciseCount} oefeningen · {courses.length} cursussen</p>
             </div>

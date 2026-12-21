@@ -258,6 +258,39 @@ const arts: Record<string, () => ReactNode> = {
     <circle cx="232" cy="70" r="16" fill="var(--red-soft)" stroke={red} strokeWidth="2" />
     <g fontFamily="var(--display)" fontWeight="800" fontSize="16"><text x="98" y="109" fill={ink}>P</text><text x="170" y="82" fill={blue}>NP</text><text x="222" y="75" fill={red} fontSize="12">NPC</text></g>
   </>),
+  counting: () => {
+    const u = 8, x0 = 28, y0 = 46;
+    const pie = (k: number, n: number, cx: number, cy: number, r: number) => Array.from({ length: n }, (_, i) => {
+      const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2;
+      return <path key={i} d={`M${cx} ${cy}L${cx + r * Math.cos(a0)} ${cy + r * Math.sin(a0)}A${r} ${r} 0 0 1 ${cx + r * Math.cos(a1)} ${cy + r * Math.sin(a1)}Z`} fill={i < k ? 'var(--red-soft)' : 'var(--paper)'} stroke={red} strokeWidth="2" />;
+    });
+    return (<>
+      <rect x={x0} y={y0} width={10 * u} height={10 * u} fill="var(--red-soft)" stroke={red} strokeWidth="2" />
+      <g stroke={red} strokeWidth="0.6" opacity="0.7">{Array.from({ length: 9 }, (_, k) => <g key={k}><line x1={x0 + (k + 1) * u} y1={y0} x2={x0 + (k + 1) * u} y2={y0 + 10 * u} /><line x1={x0} y1={y0 + (k + 1) * u} x2={x0 + 10 * u} y2={y0 + (k + 1) * u} /></g>)}</g>
+      {[0, 1, 2, 3].map((r) => <rect key={r} x={x0 + 10 * u + 12 + r * (u + 4)} y={y0} width={u} height={10 * u} fill="var(--blue-soft)" stroke={blue} strokeWidth="1.6" />)}
+      {Array.from({ length: 7 }, (_, i) => <rect key={i} x={x0 + 10 * u + 12 + 4 * (u + 4) + 6} y={y0 + 10 * u - (i + 1) * (u + 2) + 2} width={u} height={u} fill="var(--paper)" stroke={ink} strokeWidth="1.4" />)}
+      <text x={x0 + 5 * u + 50} y={y0 + 10 * u + 30} textAnchor="middle" fontFamily="var(--mono)" fontSize="15" fill={mid}>1 · 100 + 4 · 10 + 7</text>
+      {pie(3, 4, 262, 84, 38)}
+      <text x="262" y="148" textAnchor="middle" fontFamily="var(--mono)" fontSize="15" fill={red}>3/4</text>
+    </>);
+  },
+  algebra: () => {
+    const cx = 160, top = 58, tilt = 0;
+    const pan = (x: number, y: number) => <path d={`M${x - 52} ${y}L${x + 52} ${y}L${x + 40} ${y + 12}L${x - 40} ${y + 12}Z`} fill="var(--paper)" stroke={ink} strokeWidth="2" />;
+    const yl = top + tilt, yr = top - tilt;
+    return (<>
+      <path d={`M${cx} ${top}L${cx - 18} 160L${cx + 18} 160Z`} fill="var(--paper)" stroke={ink} strokeWidth="2" />
+      <line x1={cx - 100} y1={yl} x2={cx + 100} y2={yr} stroke={ink} strokeWidth="3" />
+      <circle cx={cx} cy={top} r="5" fill={ink} />
+      <line x1={cx - 100} y1={yl} x2={cx - 100} y2={yl + 44} stroke={mid} strokeWidth="1.2" />
+      <line x1={cx + 100} y1={yr} x2={cx + 100} y2={yr + 44} stroke={mid} strokeWidth="1.2" />
+      {pan(cx - 100, yl + 44)}{pan(cx + 100, yr + 44)}
+      {[0, 1].map((i) => <g key={i}><rect x={cx - 146 + i * 30} y={yl + 16} width="26" height="26" rx="4" fill="var(--blue-soft)" stroke={blue} strokeWidth="2" /><text x={cx - 133 + i * 30} y={yl + 34} textAnchor="middle" fontFamily="var(--display)" fontStyle="italic" fontWeight="800" fontSize="15" fill={blue}>x</text></g>)}
+      {[0, 1, 2].map((i) => <rect key={i} x={cx - 84 + (i % 2) * 14} y={yl + 30 - Math.floor(i / 2) * 14} width="11" height="11" fill="var(--red-soft)" stroke={red} strokeWidth="1.6" />)}
+      {Array.from({ length: 11 }, (_, i) => <rect key={i} x={cx + 60 + (i % 6) * 14} y={yr + 30 - Math.floor(i / 6) * 14} width="11" height="11" fill="var(--red-soft)" stroke={red} strokeWidth="1.6" />)}
+      <text x={cx} y="30" textAnchor="middle" fontFamily="var(--mono)" fontSize="16" fill={ink}>2x + 3 = 11</text>
+    </>);
+  },
   numbers: () => {
     const sx = (x: number) => 20 + x * 28;
     return (<>
