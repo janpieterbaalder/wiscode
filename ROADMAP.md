@@ -4,12 +4,11 @@
 
 Gepland binnen bestaande cursussen (ook zichtbaar in de app als "In ontwikkeling"):
 
-- **Python**: klassen, uitzonderingen, generatoren
 - **Computers**: flipflops, een processor van binnen, Unicode
 - **Algoritmen**: Dijkstra en A*, hashing, gretige algoritmen, stroomnetwerken
 - **Machine learning**: overfitting, CNN's, clustering en PCA
 
-Klaar in december 2026: Rekenen vanaf nul, Algebra vanaf nul, Meetkunde en goniometrie (zeven lessen), Rekenen met geld en groei (zes lessen), Cijfers kritisch lezen (zeven lessen), Wiskunde van muziek (zes lessen), Werken met data in Python (zes lessen), Logica, bewijs en grafen (zes lessen, met bomen en kleuringen), Oneindigheid (zes lessen), Speltheorie en strategie (zes lessen), de geplande lessen van reeksen (convergentietoetsen, machtreeksen, FFT, warmtevergelijking), kansrekening (Markovketens, betrouwbaarheidsintervallen, hypothesetoetsen), getaltheorie (Chinese reststelling, Miller–Rabin, Diffie–Hellman, elliptische krommen), fundamenten (verzamelingen en afbeeldingen) en complexe getallen (conforme afbeeldingen, Juliaverzamelingen, fasoren), en de geplande lessen van lineaire algebra (veegmethode, basis, kleinste kwadraten, SVD) en analyse (integratietechnieken, toepassingen). Ook de elf oudere cursussen (Fundamenten t/m Machine learning) zijn herschreven in kleine stappen: één idee per stap, eerst een voorbeeld, dan de regel, en na elke uitleg een vraag.
+Klaar in december 2026: Rekenen vanaf nul, Algebra vanaf nul, Meetkunde en goniometrie (zeven lessen), Rekenen met geld en groei (zes lessen), Cijfers kritisch lezen (zeven lessen), Wiskunde van muziek (zes lessen), Werken met data in Python (zes lessen), Logica, bewijs en grafen (zes lessen, met bomen en kleuringen), Oneindigheid (zes lessen), Speltheorie en strategie (zes lessen), de geplande lessen van Python (klassen, uitzonderingen, generatoren), reeksen (convergentietoetsen, machtreeksen, FFT, warmtevergelijking), kansrekening (Markovketens, betrouwbaarheidsintervallen, hypothesetoetsen), getaltheorie (Chinese reststelling, Miller–Rabin, Diffie–Hellman, elliptische krommen), fundamenten (verzamelingen en afbeeldingen) en complexe getallen (conforme afbeeldingen, Juliaverzamelingen, fasoren), en de geplande lessen van lineaire algebra (veegmethode, basis, kleinste kwadraten, SVD) en analyse (integratietechnieken, toepassingen). Ook de elf oudere cursussen (Fundamenten t/m Machine learning) zijn herschreven in kleine stappen: één idee per stap, eerst een voorbeeld, dan de regel, en na elke uitleg een vraag.
 
 ### Nieuwe cursussen
 
