@@ -135,25 +135,6 @@ export const planned: Course[] = [
   },
   // ---------- nieuw: wiskunde ----------
   {
-    id: 'speltheorie',
-    track: 'wiskunde',
-    title: 'Speltheorie en strategie',
-    tagline: 'De wiskunde van beslissingen als de uitkomst ook van anderen afhangt.',
-    description: 'Als jouw beste keuze afhangt van wat een ander doet, en andersom, heb je speltheorie nodig. Je ontdekt waarom twee verstandige spelers samen slecht kunnen uitkomen, wat een Nash-evenwicht is, waarom onvoorspelbaar zijn soms de beste strategie is, hoe samenwerking ontstaat als je elkaar vaker treft en waarom geen stemsysteem volmaakt is.',
-    level: 'midden',
-    art: 'payoff',
-    prereq: ['kansrekening'],
-    lessons: [],
-    planned: [
-      { title: 'Het gevangenendilemma', summary: 'Twee slimme keuzes die samen slecht uitpakken.' },
-      { title: 'Nash-evenwicht', summary: 'Een situatie waarin niemand er in zijn eentje op vooruit kan.' },
-      { title: 'Gemengde strategieën', summary: 'Steen-papier-schaar, en waarom voorspelbaar zijn verliest.' },
-      { title: 'Herhaalde spellen', summary: 'Leer om leer: hoe vertrouwen ontstaat als je elkaar terugziet.' },
-      { title: 'Veilingen', summary: 'Waarom je in een tweedeprijsveiling gewoon je echte waarde biedt.' },
-      { title: 'Eerlijk stemmen', summary: 'De stelling van Arrow: geen rangschikkend stemsysteem voldoet aan alle redelijke eisen.' },
-    ],
-  },
-  {
     id: 'topologie',
     track: 'wiskunde',
     title: 'Topologie: de wiskunde van vorm',

@@ -4,7 +4,7 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 
 ## Wat er in zit
 
-**20 cursussen met 115 lessen en 812 oefeningen** (en 18 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
+**21 cursussen met 121 lessen en 852 oefeningen** (en 17 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
 
 | Wiskunde | Code |
 |---|---|
@@ -21,10 +21,11 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 | Lineaire algebra als meetkunde — van vectoren tot SVD | |
 | Getaltheorie en cryptografie — tot RSA | |
 | Kansrekening en statistiek — Bayes, CLT | |
+| Speltheorie en strategie — dilemma, Nash, veilingen, stemmen | |
 | Complexe getallen — Euler, Mandelbrot | |
 | Oneindige reeksen en Fourier — Taylor, Parseval, DFT | |
 
-Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (82 widgets, sommige met geluid), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (84) die in de browser draaien en automatisch getest worden.
+Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (88 widgets, sommige met geluid), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (88) die in de browser draaien en automatisch getest worden.
 
 Verder: herhaling met gespreide herhaling (Leitner), een Lab met code-speeltuin en functieplotter, zoeken, voortgang, reeksen en XP, licht/donker thema. Alles werkt zonder account; voortgang staat in `localStorage`.
 
