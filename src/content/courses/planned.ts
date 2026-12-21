@@ -135,26 +135,6 @@ export const planned: Course[] = [
   },
   // ---------- nieuw: wiskunde ----------
   {
-    id: 'meetkunde',
-    track: 'wiskunde',
-    title: 'Meetkunde en goniometrie',
-    tagline: 'Hoeken, driehoeken en cirkels — en waarom sinus en cosinus gewoon een draaiend wiel zijn.',
-    description: 'Meetkunde is de oudste tak van de wiskunde en zit nog steeds overal in: kaarten, games, bouwtekeningen en gps. Je begint bij hoeken en oppervlakte, bewijst de stelling van Pythagoras met een plaatje, ontdekt gelijkvormigheid en leert sinus en cosinus kennen als de schaduw van een draaiend wiel. Daarna meet je de wereld: hoogtes, afstanden en de omtrek van de aarde.',
-    level: 'basis',
-    art: 'triangle',
-    prereq: ['algebra'],
-    lessons: [],
-    planned: [
-      { title: 'Hoeken en vormen', summary: 'Graden, rechte hoeken en waarom de hoeken van een driehoek samen 180° zijn.' },
-      { title: 'Oppervlakte en omtrek', summary: 'Knippen en plakken: van rechthoek naar driehoek, cirkel en π.' },
-      { title: 'De stelling van Pythagoras', summary: 'Een bewijs met vier driehoeken, en afstanden in het assenstelsel.' },
-      { title: 'Gelijkvormigheid', summary: 'Schaal, schaduwen en hoe Thales de hoogte van een piramide mat.' },
-      { title: 'Sinus en cosinus', summary: 'De eenheidscirkel: een draaiend punt en zijn schaduw.' },
-      { title: 'Radialen en golven', summary: 'Hoeken meten in stukjes straal, en de grafiek van een sinus.' },
-      { title: 'De aarde meten', summary: 'Eratosthenes, driehoeksmeting en hoe gps je plek uitrekent.' },
-    ],
-  },
-  {
     id: 'geld',
     track: 'wiskunde',
     title: 'Rekenen met geld en groei',
