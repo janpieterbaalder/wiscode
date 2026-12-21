@@ -22,6 +22,7 @@ const groups: Record<Group, Loader> = {
   data: () => import('./data'),
   oneindig: () => import('./oneindig'),
   spel: () => import('./spel'),
+  topo: () => import('./topo'),
 };
 
 
