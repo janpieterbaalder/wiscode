@@ -615,19 +615,575 @@ def train_xor(rondes=5000, eta=1.0, verborgen=4, seed=1):
   ],
 };
 
+const overfitting: Lesson = {
+  id: 'ml-overfitting',
+  title: 'Overfitting en regularisatie',
+  summary: 'Waarom een model dat alles onthoudt niets leert.',
+  minutes: 16,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Uit je hoofd leren',
+      body: `Een leerling die alle antwoorden van de oefentoets uit het hoofd leert, haalt op die oefentoets een tien. Maar op de echte toets, met nieuwe vragen, valt die leerling door de mand.
+
+Een model kan precies hetzelfde doen. Het onthoudt de voorbeelden in plaats van het patroon erachter. Dat heet **overfitting**: het model past te goed op de data waarop het getraind is.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Een veelterm door tien punten',
+      body: `Hieronder staan tien meetpunten met wat ruis. Er gaat een veelterm doorheen, gevonden met kleinste kwadraten, net als de lijn uit de eerste les. Een veelterm van graad $d$ heeft $d + 1$ getallen die het model kan kiezen.
+
+Schuif de graad van $0$ naar $9$. Kijk wat er met de **trainfout** gebeurt: de gemiddelde gekwadrateerde fout op deze tien punten.`,
+      widget: { type: 'overfit', props: {} },
+    },
+    {
+      kind: 'choice',
+      question: 'Wat gebeurt er bij graad $9$?',
+      options: [
+        { text: 'De kromme gaat precies door alle tien punten, met wilde uitschieters ertussen', correct: true, why: 'Tien getallen kiezen voor tien punten: dan past het altijd precies. De trainfout is $0$.' },
+        { text: 'De kromme wordt een rechte lijn', why: 'Dat is graad $1$. Bij graad $9$ heeft de kromme veel ruimte om te kronkelen.' },
+        { text: 'De kromme volgt het patroon het best', why: 'Hij volgt de punten het best, inclusief de ruis. Het patroon zelf is veel rustiger.' },
+      ],
+      explain: 'Een trainfout van $0$ klinkt perfect, maar het model heeft ook de toevallige ruis geleerd.',
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel getallen heeft een veelterm van graad $9$?',
+      mode: 'number',
+      answer: 10,
+      explain: '$a_0 + a_1x + a_2x^2 + \\dots + a_9x^9$: de getallen $a_0$ tot en met $a_9$, dat zijn er $10$. Precies genoeg om door tien punten te gaan.',
+    },
+    {
+      kind: 'learn',
+      title: 'Toets met nieuwe punten',
+      body: `De enige eerlijke toets is: hoe goed doet het model het op punten die het **nooit gezien** heeft? Daarom houd je een deel van je data apart, de **testset**. Daar train je niet op.
+
+Hieronder staan ook twintig nieuwe punten, als rode ringen. Onder de figuur zie je per graad de trainfout (blauw) en de testfout (rood).`,
+      widget: { type: 'overfit', props: { test0: true } },
+    },
+    {
+      kind: 'choice',
+      question: 'Hoe verlopen de trainfout en de testfout als de graad stijgt?',
+      options: [
+        { text: 'De trainfout daalt steeds, de testfout daalt eerst en stijgt daarna', correct: true, why: 'Een complexer model past altijd beter op de training, maar vanaf een punt gaat het de ruis volgen en wordt het slechter op nieuwe punten.' },
+        { text: 'Allebei dalen ze steeds', why: 'Kijk naar graad $9$: daar schiet de testfout omhoog.' },
+        { text: 'Allebei stijgen ze steeds', why: 'Bij lage graad dalen ze allebei: een lijn is beter dan een constante.' },
+      ],
+      explain: 'Het beste model zit in het dal van de rode lijn. Hier is dat rond graad $3$ tot $5$, een golfje zoals de sinus waar de punten van komen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Te simpel en te complex',
+      body: `Er zijn twee manieren om het fout te doen:
+
+- **Underfitting**: het model is te simpel. Een rechte lijn kan geen golf volgen. De trainfout en de testfout zijn allebei hoog.
+- **Overfitting**: het model is te complex. Het volgt de ruis. De trainfout is laag, maar de testfout is hoog.
+
+Over een model met veel vrijheid zei John von Neumann al: met vier parameters kan ik een olifant tekenen, en met vijf laat ik hem met zijn slurf zwaaien.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Een model heeft een trainfout van $0{,}01$ en een testfout van $2{,}5$. Wat is er aan de hand?',
+      options: [
+        { text: 'Overfitting', correct: true, why: 'Bijna perfect op de training, slecht op nieuwe data: het model heeft de voorbeelden onthouden.' },
+        { text: 'Underfitting', why: 'Dan zou ook de trainfout hoog zijn. Die is hier bijna $0$.' },
+        { text: 'Niets: een lage trainfout is goed', why: 'Wat telt is hoe het model het doet op nieuwe data. De testfout is $250$ keer zo groot.' },
+      ],
+      explain: 'Een groot gat tussen trainfout en testfout is het kenmerk van overfitting.',
+    },
+    {
+      kind: 'code',
+      title: 'Het model dat alles onthoudt',
+      body: 'Schrijf `onthoud(train, x)`: het meest extreme model. Het zoekt in `train` (een lijst van paren `(x, y)`) het punt waarvan de x het dichtst bij `x` ligt, en geeft de y daarvan. `mse` staat er al. De tests vergelijken het met een gewone lijn.',
+      lang: 'python',
+      starter: `def onthoud(train, x):
+    # zoek het trainingspunt met de dichtstbijzijnde x
+    return 0
+
+def mse(voorspel, punten):
+    return sum((voorspel(x) - y) ** 2 for x, y in punten) / len(punten)
+`,
+      solution: `def onthoud(train, x):
+    dichtst = min(train, key=lambda p: abs(p[0] - x))
+    return dichtst[1]
+
+def mse(voorspel, punten):
+    return sum((voorspel(x) - y) ** 2 for x, y in punten) / len(punten)
+`,
+      tests: [
+        { name: 'het dichtstbijzijnde punt', code: 'assert_equal(onthoud([(0, 5), (10, 7)], 3), 5)\nassert_equal(onthoud([(0, 5), (10, 7)], 8), 7)' },
+        { name: 'perfect op de training', code: 'train = [(0, 0.3), (1, 0.7), (2, 2.4), (3, 2.6), (4, 4.5), (5, 4.6), (6, 6.3), (7, 6.8)]\nassert_equal(mse(lambda x: onthoud(train, x), train), 0)' },
+        { name: 'slechter dan een lijn op nieuwe punten', code: 'train = [(0, 0.3), (1, 0.7), (2, 2.4), (3, 2.6), (4, 4.5), (5, 4.6), (6, 6.3), (7, 6.8)]\ntest = [(0.4, 0.3), (1.6, 1.9), (2.4, 2.4), (3.6, 3.9), (4.4, 4.3), (5.6, 5.9), (6.4, 6.4)]\nfout_onthoud = mse(lambda x: onthoud(train, x), test)\nfout_lijn = mse(lambda x: x + 0.1, test)\nassert fout_onthoud > 3 * fout_lijn' },
+      ],
+      hint: '`min(train, key=lambda p: abs(p[0] - x))` geeft het paar met de kleinste afstand. Geef daarvan `[1]` terug.',
+      explain: 'Op de training is dit model perfect, en toch voorspelt de simpele lijn nieuwe punten bijna vier keer zo goed. Een trainfout van $0$ zegt dus niets.',
+    },
+    {
+      kind: 'learn',
+      title: 'Grote gewichten straffen',
+      body: `Een veelterm die overfit, heeft vaak enorme getallen die elkaar net opheffen. Daar kun je iets aan doen: tel bij de fout een **straf** op voor grote gewichten,
+
+$$\\text{verlies} = \\text{fout} + \\lambda \\sum_i w_i^2.$$
+
+Met $\\lambda$ (lambda) kies je hoe zwaar de straf telt. Dit heet **regularisatie**, of in deze vorm **ridge**. Het model mag nog steeds kronkelen, maar alleen als dat de fout echt veel kleiner maakt.
+
+Hieronder staat de graad op $9$. Probeer verschillende waarden van $\\lambda$.`,
+      widget: { type: 'overfit', props: { test0: true, ridge: true } },
+    },
+    {
+      kind: 'input',
+      question: 'Een model heeft fout $0{,}5$ en gewichten $3$ en $-4$. Wat is het verlies met $\\lambda = 0{,}1$?',
+      mode: 'number',
+      answer: 3,
+      explain: '$0{,}5 + 0{,}1 \\cdot (3^2 + (-4)^2) = 0{,}5 + 0{,}1 \\cdot 25 = 3$. De straf weegt hier zwaarder dan de fout zelf.',
+    },
+    {
+      kind: 'learn',
+      title: 'Ridge voor één helling',
+      body: `Neem een lijn door de oorsprong, $\\hat y = wx$. Zonder straf is de beste helling
+
+$$w = \\frac{\\sum x_i y_i}{\\sum x_i^2}.$$
+
+Met straf $\\lambda w^2$ komt er in de noemer $\\lambda$ bij:
+
+$$w = \\frac{\\sum x_i y_i}{\\sum x_i^2 + \\lambda}.$$
+
+Hoe groter $\\lambda$, hoe dichter $w$ bij $0$ komt. Je trekt het gewicht als het ware naar nul toe.`,
+    },
+    {
+      kind: 'input',
+      question: 'De punten zijn $(1, 2)$, $(2, 4)$ en $(3, 6)$. Wat wordt de helling met $\\lambda = 14$?',
+      mode: 'number',
+      answer: 1,
+      explain: '$\\sum x_i y_i = 2 + 8 + 18 = 28$ en $\\sum x_i^2 = 1 + 4 + 9 = 14$. Zonder straf is $w = \\frac{28}{14} = 2$, met straf $w = \\frac{28}{14 + 14} = 1$.',
+    },
+    {
+      kind: 'code',
+      title: 'Ridge schrijven',
+      body: 'Maak `ridge_helling(xs, ys, lam)` af: de helling van de lijn door de oorsprong met straf `lam`. Nu negeert de functie de straf nog.',
+      lang: 'python',
+      starter: `def ridge_helling(xs, ys, lam):
+    teller = sum(x * y for x, y in zip(xs, ys))
+    noemer = sum(x * x for x in xs)
+    return teller / noemer
+`,
+      solution: `def ridge_helling(xs, ys, lam):
+    teller = sum(x * y for x, y in zip(xs, ys))
+    noemer = sum(x * x for x in xs) + lam
+    return teller / noemer
+`,
+      tests: [
+        { name: 'zonder straf', code: 'assert_equal(ridge_helling([1, 2, 3], [2, 4, 6], 0), 2.0)' },
+        { name: 'met straf 14', code: 'assert_equal(ridge_helling([1, 2, 3], [2, 4, 6], 14), 1.0)' },
+        { name: 'een enorme straf', code: 'assert abs(ridge_helling([1, 2, 3], [2, 4, 6], 10000)) < 0.01' },
+      ],
+      hint: 'Tel `lam` op bij de noemer.',
+      explain: 'Bij een netwerk met miljoenen gewichten werkt het net zo: elke stap van gradiëntafdaling trekt de gewichten ook een klein beetje naar nul. Dat heet daar **weight decay**.',
+    },
+    {
+      kind: 'choice',
+      question: 'Je probeert tien waarden van $\\lambda$ en kiest de waarde met de laagste fout op de testset. Wat is daar mis mee?',
+      options: [
+        { text: 'Dan heb je de testset gebruikt om te kiezen, en is hij geen eerlijke toets meer', correct: true, why: 'Je hebt het model dan een beetje op de testset afgesteld. Zijn testfout is te optimistisch.' },
+        { text: 'Niets: daar is de testset voor', why: 'De testset is voor de laatste meting. Kiezen doe je op een aparte validatieset.' },
+        { text: 'Je moet altijd $\\lambda = 0$ nemen', why: 'Dan heb je geen regularisatie, en overfit het model juist.' },
+      ],
+      explain: 'Daarom splits je de data in drie stukken: **training** om te leren, **validatie** om te kiezen, en **test** voor de eindmeting. Of je wisselt de stukken af: **kruisvalidatie**.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- **Overfitting**: het model onthoudt de training, met ruis en al. De trainfout is laag, de testfout hoog.
+- **Underfitting**: het model is te simpel. Beide fouten zijn hoog.
+- Meet altijd op data die het model niet gezien heeft. Kies instellingen op een **validatieset**, en meet aan het eind op de **testset**.
+- **Regularisatie** straft grote gewichten met $\\lambda \\sum w_i^2$, zodat het model alleen ingewikkeld wordt als het echt helpt.
+- Ook **meer data** helpt: hoe meer punten, hoe moeilijker het is om ze allemaal uit het hoofd te leren.`,
+    },
+  ],
+};
+
+const cnn: Lesson = {
+  id: 'ml-cnn',
+  title: 'Convolutionele netwerken',
+  summary: 'Hoe een netwerk randen, vormen en gezichten leert zien.',
+  minutes: 16,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Een plaatje is een tabel getallen',
+      body: `Voor een computer is een zwart-witfoto een tabel van getallen: per pixel hoe licht hij is, bijvoorbeeld van $0$ (zwart) tot $1$ (wit). Een kleurenfoto heeft drie zulke tabellen, voor rood, groen en blauw.
+
+Een bekende verzameling handgeschreven cijfers, MNIST, bestaat uit plaatjes van $28$ bij $28$ pixels.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel getallen heeft een plaatje van $28$ bij $28$ pixels?',
+      mode: 'number',
+      answer: 784,
+      explain: '$28 \\cdot 28 = 784$. Een gewoon netwerk krijgt dus $784$ invoerwaarden.',
+    },
+    {
+      kind: 'learn',
+      title: 'Het probleem met een gewoon netwerk',
+      body: `In een gewoon netwerk is elk neuron verbonden met **alle** invoer. Een laag van $100$ neuronen op $784$ pixels heeft dan $78\\,400$ gewichten. Voor een foto van een miljoen pixels worden dat er honderd miljoen.
+
+Erger: zo'n netwerk weet niet dat pixels die naast elkaar liggen bij elkaar horen. Schuif een kat één pixel op, en voor het netwerk zijn bijna alle invoerwaarden anders. Het moet een kat links en een kat rechts apart leren herkennen.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Een klein filter dat schuift',
+      body: `De oplossing is een **convolutie**. Neem een klein **filter** van $3$ bij $3$ getallen. Leg het op een stukje van het plaatje, vermenigvuldig de negen pixels met de negen getallen van het filter, en tel alles op. Dat is één uitvoercel. Schuif het filter één pixel op en herhaal.
+
+In de figuur is elk gekleurd vakje een $1$ en elk leeg vakje een $0$. Het filter heeft links $-1$ en rechts $+1$. Het geeft dus een groot getal waar rechts meer enen staan dan links: de linkerkant van een staande streep. Zo'n filter vindt **verticale randen**.`,
+      widget: { type: 'convolutie', props: { kernel0: 'vert' } },
+    },
+    {
+      kind: 'input',
+      question: 'Een stukje plaatje heeft de rijen $2, 3, 1$ en $4, 6, 2$ en $1, 5, 3$. Het filter is $\\begin{smallmatrix} 0 & -1 & 0 \\\\ -1 & 5 & -1 \\\\ 0 & -1 & 0 \\end{smallmatrix}$. Wat komt eruit?',
+      mode: 'number',
+      answer: 16,
+      explain: 'Alleen het midden en de vier buren tellen mee: $5 \\cdot 6 - 3 - 4 - 2 - 5 = 30 - 14 = 16$. Dit filter verscherpt: het middelste pixel telt zwaar, de buren worden ervan afgetrokken.',
+    },
+    {
+      kind: 'choice',
+      question: 'In de figuur staat nu het filter voor horizontale randen. Waar wordt de uitvoer groot?',
+      body: 'Het filter heeft bovenaan $-1$ en onderaan $+1$.',
+      options: [
+        { text: 'Waar onder enen staan en boven nullen: de bovenkant van een liggende streep', correct: true, why: 'Daar vallen de $+1$-en op de streep en de $-1$-en ernaast.' },
+        { text: 'Overal waar een $1$ staat', why: 'Midden in een egaal stuk heffen de $-1$-en en $+1$-en elkaar op: de uitvoer is daar $0$.' },
+        { text: 'Langs de staande strepen', why: 'Daar staan boven en onder evenveel enen, dus geeft dit filter $0$.' },
+      ],
+      explain: 'Elk filter is een **detector** voor één patroon. Waar het patroon zit, wordt de uitvoer groot.',
+      widget: { type: 'convolutie', props: { kernel0: 'hor' } },
+    },
+    {
+      kind: 'input',
+      question: 'Het plaatje is $28$ bij $28$, het filter $3$ bij $3$. Het filter moet helemaal op het plaatje passen. Hoe breed is de uitvoer?',
+      mode: 'number',
+      answer: 26,
+      explain: 'Het filter kan op $28 - 3 + 1 = 26$ plaatsen beginnen. In de figuur wordt een plaatje van $10$ bij $10$ dus een kaart van $8$ bij $8$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Het netwerk kiest zelf de filters',
+      body: `Tot nu toe kozen wij de filters. In een **convolutioneel netwerk** zijn de negen getallen van elk filter juist de **gewichten** die het netwerk leert, met backpropagation, net als in de vorige les.
+
+En hetzelfde filter wordt overal op het plaatje gebruikt. Dat scheelt enorm: een filter van $3$ bij $3$ heeft $9$ gewichten (plus een bias), hoe groot het plaatje ook is. Een kat linksboven en een kat rechtsonder activeren dezelfde filters.`,
+    },
+    {
+      kind: 'input',
+      question: 'Een laag heeft $32$ filters van $3$ bij $3$ op een zwart-witplaatje, en elk filter heeft ook een bias. Hoeveel gewichten zijn dat samen?',
+      mode: 'number',
+      answer: 320,
+      explain: 'Elk filter: $9 + 1 = 10$ getallen. Dat is $32 \\cdot 10 = 320$ in totaal, tegen $78\\,400$ voor een gewone laag van $100$ neuronen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Pooling',
+      body: `Na een convolutie maakt een netwerk de kaart vaak kleiner met **max-pooling**. Neem blokken van $2$ bij $2$ en houd van elk blok alleen de grootste waarde. De kaart wordt dan vier keer zo klein. Of een rand nu één pixel naar links of rechts zit, maakt daarna weinig meer uit.
+
+Druk in de figuur op "Max-pooling".`,
+      widget: { type: 'convolutie', props: { kernel0: 'vert' } },
+    },
+    {
+      kind: 'input',
+      question: 'Een blok van $2$ bij $2$ heeft de waarden $1$, $5$, $3$ en $2$. Wat blijft er over na max-pooling?',
+      mode: 'number',
+      answer: 5,
+      explain: 'Alleen de grootste waarde blijft over: $5$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Laag op laag',
+      body: `Een convolutioneel netwerk stapelt zulke lagen. De eerste laag vindt randen. De tweede laag kijkt naar de kaarten van de eerste, en vindt combinaties van randen: hoeken, rondjes. Diepere lagen vinden ogen, wielen, gezichten. Niemand programmeert dat: het ontstaat tijdens het trainen.
+
+Yann LeCun liet in $1989$ zo'n netwerk handgeschreven postcodes lezen. In $2012$ won AlexNet de grote ImageNet-wedstrijd: het maakte $15\\%$ fouten bij de beste vijf gokken, tegen $26\\%$ voor de nummer twee. Sindsdien draait vrijwel alle beeldherkenning op dit idee.`,
+    },
+    {
+      kind: 'code',
+      title: 'Een convolutie schrijven',
+      body: 'Maak `convolutie(beeld, kern)` af. `beeld` en `kern` zijn lijsten van rijen. De uitvoer heeft een rij voor elke plek waar de kern helemaal past. De lussen staan er al: tel in het midden de producten `kern[a][c] * beeld[i + a][j + c]` op.',
+      lang: 'python',
+      starter: `def convolutie(beeld, kern):
+    k = len(kern)
+    uit = []
+    for i in range(len(beeld) - k + 1):
+        rij = []
+        for j in range(len(beeld[0]) - k + 1):
+            som = 0
+            # tel hier de k * k producten op
+            rij.append(som)
+        uit.append(rij)
+    return uit
+`,
+      solution: `def convolutie(beeld, kern):
+    k = len(kern)
+    uit = []
+    for i in range(len(beeld) - k + 1):
+        rij = []
+        for j in range(len(beeld[0]) - k + 1):
+            som = 0
+            for a in range(k):
+                for c in range(k):
+                    som += kern[a][c] * beeld[i + a][j + c]
+            rij.append(som)
+        uit.append(rij)
+    return uit
+`,
+      tests: [
+        { name: 'het voorbeeld uit de les', code: 'kern = [[0, -1, 0], [-1, 5, -1], [0, -1, 0]]\nassert_equal(convolutie([[2, 3, 1], [4, 6, 2], [1, 5, 3]], kern), [[16]])' },
+        { name: 'een verticale rand', code: 'beeld = [[0, 0, 1, 1, 1]] * 4\nkern = [[-1, 0, 1]] * 3\nassert_equal(convolutie(beeld, kern), [[3, 3, 0], [3, 3, 0]])' },
+        { name: 'de goede grootte', code: 'uit = convolutie([[1] * 6 for _ in range(5)], [[1, 1], [1, 1]])\nassert_equal(len(uit), 4)\nassert_equal(len(uit[0]), 5)\nassert_equal(uit[0][0], 4)' },
+      ],
+      hint: 'Twee lussen in het midden: `for a in range(k):` en daarbinnen `for c in range(k):`, met `som += kern[a][c] * beeld[i + a][j + c]`.',
+      explain: 'Vier lussen in elkaar, en elke uitvoercel kost $k^2$ vermenigvuldigingen. Een netwerk doet dat miljarden keren. Daarom draaien zulke netwerken op grafische kaarten, die heel veel van deze sommen tegelijk kunnen doen.',
+    },
+    {
+      kind: 'code',
+      title: 'Max-pooling schrijven',
+      body: 'Schrijf `max_pool(kaart)`: neem blokken van $2$ bij $2$ (beginnend bij rij en kolom $0$, $2$, $4$, …) en houd van elk blok de grootste waarde. Een oneven laatste rij of kolom valt weg.',
+      lang: 'python',
+      starter: `def max_pool(kaart):
+    return kaart
+`,
+      solution: `def max_pool(kaart):
+    uit = []
+    for i in range(0, len(kaart) - 1, 2):
+        rij = []
+        for j in range(0, len(kaart[0]) - 1, 2):
+            rij.append(max(kaart[i][j], kaart[i][j + 1], kaart[i + 1][j], kaart[i + 1][j + 1]))
+        uit.append(rij)
+    return uit
+`,
+      tests: [
+        { name: 'vier blokken', code: 'assert_equal(max_pool([[1, 5, 0, 2], [3, 2, 1, 1], [0, 0, 7, 4], [6, 1, 3, 8]]), [[5, 2], [6, 8]])' },
+        { name: 'oneven grootte', code: 'assert_equal(max_pool([[1, 2, 3], [4, 5, 6], [7, 8, 9]]), [[5]])' },
+      ],
+      hint: '`range(0, len(kaart) - 1, 2)` geeft $0, 2, 4, \\dots$ en stopt op tijd, zodat `i + 1` nog bestaat.',
+      explain: 'Een plaatje van $28$ bij $28$ wordt na twee keer pooling $7$ bij $7$. Elke cel van die kleine kaart "ziet" dan een flink stuk van het oorspronkelijke plaatje.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Een plaatje is een tabel getallen. Een gewoon netwerk heeft daar te veel gewichten voor, en weet niet welke pixels naast elkaar liggen.
+- Een **convolutie** schuift een klein **filter** over het plaatje. Elk filter herkent één patroon, zoals een rand.
+- Het netwerk **leert** de filters zelf, en gebruikt elk filter op elke plek. Dat scheelt gewichten en werkt overal op het plaatje.
+- **Max-pooling** maakt de kaarten kleiner. Laag op laag ontstaan zo detectoren voor randen, vormen en ten slotte gezichten.`,
+    },
+  ],
+};
+
+const clustering: Lesson = {
+  id: 'ml-clustering',
+  title: 'Clustering en dimensiereductie',
+  summary: 'k-means en PCA: structuur vinden zonder labels.',
+  minutes: 17,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Leren zonder antwoorden',
+      body: `Tot nu toe had elk voorbeeld een juist antwoord: een $y$-waarde, of een label als "kat". Dat heet **gesuperviseerd** leren. Vaak heb je die antwoorden niet. Een webwinkel heeft duizenden klanten, maar niemand heeft ze in groepen ingedeeld.
+
+Bij **ongesuperviseerd** leren zoek je zelf structuur in de data. Bijvoorbeeld groepjes punten die dicht bij elkaar liggen: **clusters**.`,
+    },
+    {
+      kind: 'learn',
+      title: 'k-means',
+      body: `Het bekendste algoritme is **k-means**. Je kiest zelf het aantal groepen $k$.
+
+1. Zet $k$ centra op willekeurige plekken.
+2. **Toewijzen**: elk punt hoort bij het centrum dat het dichtst bij ligt.
+3. **Verplaatsen**: zet elk centrum in het gemiddelde van zijn punten.
+4. Herhaal stap 2 en 3 tot er niets meer verandert.
+
+Druk afwisselend op de knop en kijk hoe de centra hun plek vinden.`,
+      widget: { type: 'kmeans', props: { k0: 3 } },
+    },
+    {
+      kind: 'input',
+      question: 'Een centrum krijgt de punten $(1, 2)$, $(3, 4)$ en $(5, 0)$. Wat wordt de $x$-coördinaat van het nieuwe centrum?',
+      mode: 'number',
+      answer: 3,
+      explain: '$\\frac{1 + 3 + 5}{3} = 3$. De $y$-coördinaat is $\\frac{2 + 4 + 0}{3} = 2$. Het nieuwe centrum is $(3, 2)$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom stopt k-means altijd?',
+      options: [
+        { text: 'Elke stap maakt de som van de gekwadrateerde afstanden kleiner of gelijk, en er zijn maar eindig veel indelingen', correct: true, why: 'Toewijzen aan het dichtstbijzijnde centrum en verplaatsen naar het gemiddelde verkleinen allebei die som. Een indeling kan dus nooit terugkomen.' },
+        { text: 'Omdat je het aantal rondes vooraf vastlegt', why: 'Dat mag, maar het hoeft niet: het algoritme stopt vanzelf.' },
+        { text: 'Omdat de centra steeds dichter bij elkaar komen', why: 'De centra gaan juist elk naar hun eigen groep.' },
+      ],
+      explain: 'Het gemiddelde is precies het punt met de kleinste som van gekwadrateerde afstanden. Dat is waarom stap 3 het gemiddelde neemt.',
+    },
+    {
+      kind: 'choice',
+      question: 'Druk een paar keer op "Nieuwe start" en daarna op "Tot het stopt". Vindt k-means altijd de drie groepjes?',
+      options: [
+        { text: 'Nee: soms komen twee centra in hetzelfde groepje terecht, en blijft het daar steken', correct: true, why: 'k-means vindt een indeling die niet meer beter wordt met kleine stappen, maar niet altijd de beste.' },
+        { text: 'Ja, altijd', why: 'Probeer meer starts: bij sommige ligt de som van de afstanden veel hoger.' },
+        { text: 'Nee, want het algoritme stopt soms niet', why: 'Het stopt wel altijd, alleen niet altijd op de beste plek.' },
+      ],
+      explain: 'Daarom draai je k-means meestal een paar keer met verschillende starts, en houd je de indeling met de kleinste som. Of je kiest de startpunten slim verspreid: **k-means++**.',
+      widget: { type: 'kmeans', props: { k0: 3 } },
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom kun je $k$ niet kiezen door de kleinste som van afstanden te nemen?',
+      options: [
+        { text: 'Met meer centra wordt de som altijd kleiner; met $k$ gelijk aan het aantal punten is hij $0$', correct: true, why: 'Dan is elk punt zijn eigen groepje. Dat is perfect, maar zinloos: weer een soort overfitting.' },
+        { text: 'Omdat de som dan negatief wordt', why: 'Een som van kwadraten is nooit negatief.' },
+        { text: 'Dat kan wel: de kleinste som is altijd de beste $k$', why: 'Probeer $k = 5$ in de figuur: de som wordt kleiner, maar er zijn maar drie echte groepjes.' },
+      ],
+      explain: 'Een vuistregel is de **elleboogmethode**: kijk waar de som ineens veel minder snel daalt. Vaak beslist ook gewoon wat bruikbaar is, zoals drie soorten klanten.',
+    },
+    {
+      kind: 'code',
+      title: 'Eén ronde k-means',
+      body: 'Maak `dichtstbij(punt, centra)` af: de index van het centrum dat het dichtst bij `punt` ligt. Maak ook `nieuwe_centra` af: geef voor elke groep het gemiddelde van zijn punten. Een groep zonder punten houdt zijn oude centrum.',
+      lang: 'python',
+      starter: `def dichtstbij(punt, centra):
+    return 0
+
+def nieuwe_centra(punten, centra):
+    groepen = [[] for _ in centra]
+    for p in punten:
+        groepen[dichtstbij(p, centra)].append(p)
+    uit = []
+    for groep, oud in zip(groepen, centra):
+        # het gemiddelde van de groep, of het oude centrum als de groep leeg is
+        uit.append(oud)
+    return uit
+`,
+      solution: `def dichtstbij(punt, centra):
+    afstanden = [(punt[0] - c[0]) ** 2 + (punt[1] - c[1]) ** 2 for c in centra]
+    return afstanden.index(min(afstanden))
+
+def nieuwe_centra(punten, centra):
+    groepen = [[] for _ in centra]
+    for p in punten:
+        groepen[dichtstbij(p, centra)].append(p)
+    uit = []
+    for groep, oud in zip(groepen, centra):
+        if groep:
+            n = len(groep)
+            uit.append((sum(p[0] for p in groep) / n, sum(p[1] for p in groep) / n))
+        else:
+            uit.append(oud)
+    return uit
+`,
+      tests: [
+        { name: 'dichtstbijzijnde centrum', code: 'assert_equal(dichtstbij((1, 1), [(0, 0), (5, 5)]), 0)\nassert_equal(dichtstbij((4, 4), [(0, 0), (5, 5)]), 1)' },
+        { name: 'twee groepjes', code: 'assert_equal(nieuwe_centra([(0, 0), (0, 2), (10, 0), (10, 2)], [(1, 1), (9, 1)]), [(0, 1), (10, 1)])' },
+        { name: 'een lege groep', code: 'assert_equal(nieuwe_centra([(0, 0), (2, 0)], [(1, 0), (50, 50)]), [(1, 0), (50, 50)])' },
+      ],
+      hint: 'Voor `dichtstbij`: maak een lijst met de gekwadrateerde afstand tot elk centrum, en zoek met `.index(min(...))` de plek van de kleinste. De wortel is niet nodig: die verandert niets aan welke de kleinste is.',
+      explain: 'Herhaal `nieuwe_centra` tot de uitkomst niet meer verandert, en je hebt het hele algoritme.',
+    },
+    {
+      kind: 'learn',
+      title: 'Te veel kenmerken',
+      body: `Soms heeft elk voorbeeld honderden kenmerken: de prijs, oppervlakte, bouwjaar en tientallen andere eigenschappen van een huis, of de activiteit van duizend genen in een cel. Zulke data kun je niet tekenen.
+
+**Dimensiereductie** zoekt een paar nieuwe kenmerken die het meeste van de verschillen bewaren. Hieronder het eenvoudigste geval: van twee kenmerken naar één. Je projecteert elk punt op een lijn, en houdt alleen zijn plek op die lijn over.`,
+      widget: { type: 'pca', props: {} },
+    },
+    {
+      kind: 'choice',
+      question: 'Welke richting van de lijn bewaart het meeste?',
+      options: [
+        { text: 'De richting waarin de punten het meest uit elkaar liggen', correct: true, why: 'Dan liggen de geprojecteerde stipjes ook het verst uit elkaar, en blijven de verschillen tussen de punten het best zichtbaar.' },
+        { text: 'Een horizontale lijn', why: 'Dat kan toevallig goed zijn, maar hier liggen de punten schuin.' },
+        { text: 'De richting waarin de punten het dichtst bij elkaar liggen', why: 'Dan vallen de stipjes bijna op elkaar, en ben je de meeste verschillen kwijt.' },
+      ],
+      explain: 'Deze richting heet de **eerste hoofdcomponent**. Het hele idee heet **hoofdcomponentenanalyse**, in het Engels **PCA**. Karl Pearson beschreef het al in $1901$.',
+    },
+    {
+      kind: 'input',
+      question: 'Drie punten komen op de lijn terecht op $-2$, $0$ en $2$. Wat is hun spreiding, het gemiddelde van de kwadraten?',
+      mode: 'number',
+      answer: '8/3',
+      tolerance: 0.01,
+      explain: 'Het gemiddelde is $0$, dus de spreiding is $\\frac{4 + 0 + 4}{3} = \\frac{8}{3} \\approx 2{,}67$. Dit is de **variantie** langs de lijn.',
+    },
+    {
+      kind: 'learn',
+      title: 'De wiskunde erachter',
+      body: `Hoe vind je de beste richting zonder te draaien? Zet de spreidingen in een tabel van $2$ bij $2$, de **covariantiematrix**:
+
+$$C = \\begin{pmatrix} \\operatorname{var}(x) & \\operatorname{cov}(x, y) \\\\ \\operatorname{cov}(x, y) & \\operatorname{var}(y) \\end{pmatrix}.$$
+
+De beste richting is de **eigenvector** van $C$ met de grootste **eigenwaarde**, en die eigenwaarde is precies de spreiding langs die richting. De andere eigenwaarde is wat er verloren gaat.
+
+Een eenvoudige manier om die eigenvector te vinden: begin met een willekeurige richting $v$ en vervang hem steeds door $Cv$, op lengte $1$ gebracht. Na een tijdje wijst $v$ vanzelf de goede kant op.`,
+    },
+    {
+      kind: 'input',
+      question: 'De eigenwaarden van de covariantiematrix zijn $9$ en $1$. Welk deel van de spreiding bewaart de eerste hoofdcomponent? (Geef een getal tussen $0$ en $1$.)',
+      mode: 'number',
+      answer: 0.9,
+      explain: '$\\frac{9}{9 + 1} = 0{,}9$. Met één getal in plaats van twee bewaar je dus $90\\%$ van de spreiding.',
+    },
+    {
+      kind: 'code',
+      title: 'De hoofdrichting vinden',
+      body: 'De covariantiematrix van de punten staat er al: `a`, `b` en `c` in $\\begin{smallmatrix} a & b \\\\ b & c \\end{smallmatrix}$. Maak `hoofdrichting` af: begin met `v = (1.0, 0.3)` en vervang $100$ keer `v` door $Cv$, gedeeld door zijn lengte.',
+      lang: 'python',
+      starter: `import math
+
+def hoofdrichting(punten):
+    n = len(punten)
+    mx = sum(p[0] for p in punten) / n
+    my = sum(p[1] for p in punten) / n
+    a = sum((x - mx) ** 2 for x, y in punten) / n
+    b = sum((x - mx) * (y - my) for x, y in punten) / n
+    c = sum((y - my) ** 2 for x, y in punten) / n
+    v = (1.0, 0.3)
+    # herhaal: v wordt C * v, op lengte 1
+    return (1.0, 0.0)
+`,
+      solution: `import math
+
+def hoofdrichting(punten):
+    n = len(punten)
+    mx = sum(p[0] for p in punten) / n
+    my = sum(p[1] for p in punten) / n
+    a = sum((x - mx) ** 2 for x, y in punten) / n
+    b = sum((x - mx) * (y - my) for x, y in punten) / n
+    c = sum((y - my) ** 2 for x, y in punten) / n
+    v = (1.0, 0.3)
+    for _ in range(100):
+        w = (a * v[0] + b * v[1], b * v[0] + c * v[1])
+        lengte = math.hypot(w[0], w[1])
+        v = (w[0] / lengte, w[1] / lengte)
+    return v
+`,
+      tests: [
+        { name: 'schuin omhoog', code: 'v = hoofdrichting([(0, 0.2), (1, 0.8), (2, 2.2), (3, 2.8), (4, 4.1), (5, 4.9)])\nassert abs(math.hypot(v[0], v[1]) - 1) < 1e-9\nassert abs(v[0] + v[1]) / math.sqrt(2) > 0.99' },
+        { name: 'rechtop', code: 'v = hoofdrichting([(0, 1), (0, -1), (0, 3), (0, -3), (0.5, 0), (-0.5, 0)])\nassert abs(v[1]) > 0.99' },
+        { name: 'schuin omlaag', code: 'v = hoofdrichting([(0, 5), (1, 4.2), (2, 2.9), (3, 2.1), (4, 1), (5, 0.1)])\nassert abs(v[0] - v[1]) / math.sqrt(2) > 0.99' },
+      ],
+      hint: 'In de lus: `w = (a * v[0] + b * v[1], b * v[0] + c * v[1])`, dan `lengte = math.hypot(w[0], w[1])` en `v = (w[0] / lengte, w[1] / lengte)`.',
+      explain: 'Dit heet de **machtsmethode**. Elke vermenigvuldiging met $C$ rekt de grootste richting het meest uit, dus die gaat steeds meer overheersen. Google gebruikte hetzelfde idee voor PageRank, met een matrix van miljarden webpagina\'s.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- **Ongesuperviseerd leren** zoekt structuur in data zonder antwoorden.
+- **k-means** wisselt af tussen toewijzen aan het dichtstbijzijnde centrum en centra naar het gemiddelde verplaatsen. Het stopt altijd, maar niet altijd in de beste indeling.
+- **PCA** zoekt de richtingen met de meeste spreiding: de eigenvectoren van de covariantiematrix. Zo maak je van veel kenmerken een paar, met zo min mogelijk verlies.`,
+    },
+  ],
+};
+
 export const ml: Course = {
   id: 'ml',
   track: 'code',
   title: 'Machine learning vanaf nul',
-  tagline: 'Van een rechte lijn door punten tot een neuraal netwerk dat je zelf traint.',
-  description: 'Achter de hype zit verrassend weinig wiskunde: een foutmaat, afgeleiden en heel veel herhaling. In deze cursus bouw je machine learning op vanaf de grond, zonder bibliotheken. Je fit een lijn met kleinste kwadraten, laat een computer bergaf lopen met gradiëntafdaling, traint één neuron en schrijft tot slot backpropagation voor een netwerk dat XOR leert: het probleem dat een enkel neuron niet kan oplossen.',
+  tagline: 'Van een rechte lijn door punten tot netwerken die plaatjes leren zien.',
+  description: 'Achter de hype zit verrassend weinig wiskunde: een foutmaat, afgeleiden en heel veel herhaling. In deze cursus bouw je machine learning op vanaf de grond, zonder bibliotheken. Je fit een lijn met kleinste kwadraten, laat een computer bergaf lopen met gradiëntafdaling, traint één neuron en schrijft tot slot backpropagation voor een netwerk dat XOR leert: het probleem dat een enkel neuron niet kan oplossen. Daarna zie je waarom een model dat alles onthoudt niets leert, hoe een convolutioneel netwerk plaatjes leert zien, en hoe k-means en PCA structuur vinden in data zonder labels.',
   level: 'gevorderd',
   art: 'neuron',
   prereq: ['analyse', 'python'],
-  lessons: [regressie, gradient, neuron, netwerk],
-  planned: [
-    { title: 'Overfitting en regularisatie', summary: 'Waarom een model dat alles onthoudt niets leert.' },
-    { title: 'Convolutionele netwerken', summary: 'Hoe een netwerk randen, vormen en gezichten leert zien.' },
-    { title: 'Clustering en dimensiereductie', summary: 'k-means en PCA: structuur vinden zonder labels.' },
-  ],
+  lessons: [regressie, gradient, neuron, netwerk, overfitting, cnn, clustering],
 };
