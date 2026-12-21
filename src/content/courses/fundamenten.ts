@@ -1,99 +1,163 @@
-import type { Course } from '../../types';
+import type { Course, Lesson } from '../../types';
 
-export const fundamenten: Course = {
-  id: 'fundamenten',
-  track: 'wiskunde',
-  title: 'Fundamenten',
-  tagline: 'Priemgetallen, breuken, machten en functies — het gereedschap voor al het andere.',
-  description: 'Elke cursus op Wiscode bouwt op een handvol ideeën: priemgetallen als bouwstenen van de gehele getallen, het verschil tussen rationale en irrationale getallen, machten en logaritmen, en functies als machines die getallen omzetten. Ook als je dit al kent: hier leer je het waarom, met bewijzen die je in één minuut kunt navertellen.',
-  level: 'basis',
-  art: 'numbers',
-  prereq: ['algebra'],
-  lessons: [
+// Fundamenten: één idee per stap, eerst een klein voorbeeld, dan de regel.
+
+const priem: Lesson = {
+  id: 'fu-priem',
+  title: 'Priemgetallen',
+  summary: 'De atomen van de rekenkunde, en waarom er oneindig veel zijn.',
+  minutes: 14,
+  steps: [
     {
-      id: 'fu-priem',
-      title: 'Priemgetallen',
-      summary: 'De atomen van de rekenkunde — en waarom er oneindig veel zijn.',
-      minutes: 12,
-      steps: [
-        {
-          kind: 'learn',
-          title: 'Bouwstenen',
-          body: `Een **priemgetal** is een geheel getal groter dan $1$ dat alleen deelbaar is door $1$ en zichzelf: $2, 3, 5, 7, 11, 13, \\ldots$ Alle andere getallen groter dan $1$ heten **samengesteld**: ze zijn een product van kleinere getallen.
+      kind: 'learn',
+      title: 'Getallen opsplitsen',
+      body: `Veel getallen kun je schrijven als product van kleinere getallen: $12 = 3 \\cdot 4$, en $4$ zelf is weer $2 \\cdot 2$.
 
-Waarom is $1$ geen priemgetal? Omdat we dan de mooiste stelling van de rekenkunde zouden verliezen.
+Maar $7$ lukt niet: de enige manier is $1 \\cdot 7$. Zo'n getal heet een **priemgetal**: een geheel getal groter dan $1$ dat alleen deelbaar is door $1$ en zichzelf. De eerste zijn
 
-**Hoofdstelling van de rekenkunde.** Elk geheel getal groter dan $1$ is op precies één manier (op de volgorde na) te schrijven als product van priemgetallen:
+$$2, 3, 5, 7, 11, 13, 17, 19, \\ldots$$
 
-$$360 = 2^3 \\cdot 3^2 \\cdot 5.$$
+Getallen groter dan $1$ die geen priemgetal zijn, heten **samengesteld**.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Welke van deze getallen zijn priemgetallen? Kies alle goede.',
+      multi: true,
+      options: [
+        { text: '$2$', correct: true, why: 'Alleen deelbaar door $1$ en $2$. Het is het enige even priemgetal.' },
+        { text: '$9$', why: '$9 = 3 \\cdot 3$.' },
+        { text: '$11$', correct: true, why: 'Geen enkel getal van $2$ tot en met $10$ deelt $11$.' },
+        { text: '$15$', why: '$15 = 3 \\cdot 5$.' },
+        { text: '$17$', correct: true, why: 'Niet deelbaar door $2$, $3$ of iets anders tussen $1$ en $17$.' },
+      ],
+      explain: 'Elk even getal groter dan $2$ is deelbaar door $2$, en dus samengesteld.',
+    },
+    {
+      kind: 'learn',
+      title: 'Ontbinden in priemfactoren',
+      body: `Blijf splitsen tot er alleen priemgetallen over zijn:
 
-Telde $1$ mee, dan was ook $360 = 1 \\cdot 1 \\cdot 2^3 \\cdot 3^2 \\cdot 5$ een ontbinding, en was hij niet meer uniek.`,
-        },
-        {
-          kind: 'choice',
-          question: 'Welk van deze getallen is priem?',
-          options: [
-            { text: '$59$', correct: true, why: 'Niet deelbaar door $2, 3, 5$ of $7$, en $\\sqrt{59} < 8$.' },
-            { text: '$51$', why: '$51 = 3 \\cdot 17$. Cijfersom $6$: deelbaar door $3$.' },
-            { text: '$57$', why: '$57 = 3 \\cdot 19$ — het beroemde "Grothendieck-priemgetal", naar een wiskundige die zich vergiste.' },
-            { text: '$91$', why: '$91 = 7 \\cdot 13$.' },
-          ],
-        },
-        {
-          kind: 'input',
-          question: 'Hoeveel delers heeft $360 = 2^3 \\cdot 3^2 \\cdot 5$ (inclusief $1$ en $360$)?',
-          mode: 'number',
-          answer: 24,
-          hint: 'Een deler is $2^a 3^b 5^c$ met $0 \\leq a \\leq 3$, $0 \\leq b \\leq 2$ en $0 \\leq c \\leq 1$.',
-          explain: '$(3 + 1)(2 + 1)(1 + 1) = 24$. Een van de verklaringen waarom de cirkel in $360$ graden is verdeeld: het getal is door bijna alles deelbaar.',
-        },
-        {
-          kind: 'learn',
-          title: 'De zeef van Eratosthenes',
-          body: `Hoe vind je alle priemgetallen tot $N$? Rond 240 v.Chr. bedacht Eratosthenes: schrijf alle getallen op, en streep van elk priemgetal $p$ de veelvouden $2p, 3p, \\ldots$ door. Wat overblijft is priem.
+$$\\begin{aligned} 360 &= 2 \\cdot 180 = 2 \\cdot 2 \\cdot 90 \\\\ &= 2 \\cdot 2 \\cdot 2 \\cdot 45 = 2 \\cdot 2 \\cdot 2 \\cdot 3 \\cdot 3 \\cdot 5 \\end{aligned}$$
 
-Je hoeft alleen te zeven met priemgetallen tot $\\sqrt N$: een samengesteld getal $n = ab$ heeft altijd een factor $\\leq \\sqrt n$.`,
-          widget: { type: 'sieve', props: { max: 120 } },
-        },
-        {
-          kind: 'input',
-          question: 'Met welk grootste priemgetal moet je zeven om alle priemgetallen tot $120$ te vinden?',
-          mode: 'number',
-          answer: 7,
-          explain: '$\\sqrt{120} \\approx 10{,}95$, en het grootste priemgetal daaronder is $7$. Na het zeven met $2, 3, 5$ en $7$ is alles wat overblijft priem.',
-        },
-        {
-          kind: 'learn',
-          title: 'Oneindig veel',
-          body: `**Stelling (Euclides, ca. 300 v.Chr.).** Er zijn oneindig veel priemgetallen.
+Korter: $360 = 2^3 \\cdot 3^2 \\cdot 5$. Dat heet de **priemontbinding** van $360$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Er geldt $84 = 2^2 \\cdot 3 \\cdot p$, met $p$ een priemgetal. Wat is $p$?',
+      mode: 'number',
+      answer: 7,
+      explain: '$84 = 4 \\cdot 21 = 4 \\cdot 3 \\cdot 7$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Op precies één manier',
+      body: `Hoe je ook begint met splitsen, je komt altijd bij dezelfde priemfactoren uit. Dat is de **hoofdstelling van de rekenkunde**: elk geheel getal groter dan $1$ is op precies één manier (op de volgorde na) een product van priemgetallen.
+
+Daarom telt $1$ niet als priemgetal. Anders was ook $360 = 1 \\cdot 1 \\cdot 2^3 \\cdot 3^2 \\cdot 5$ een ontbinding, en was hij niet meer uniek.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Is het priem?',
+      body: `Is $59$ een priemgetal? Je hoeft alleen te proberen of $59$ deelbaar is door getallen tot en met $\\sqrt{59} \\approx 7{,}7$.
+
+Waarom? Als $59 = a \\cdot b$, dan kunnen $a$ en $b$ niet allebei groter dan $\\sqrt{59}$ zijn: dan zou hun product groter dan $59$ zijn. Probeer $2$, $3$, $5$ en $7$: geen van alle deelt $59$. Dus $59$ is priem.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Welk van deze getallen is priem?',
+      options: [
+        { text: '$53$', correct: true, why: 'Niet deelbaar door $2$, $3$, $5$ of $7$, en $\\sqrt{53} < 8$.' },
+        { text: '$51$', why: '$51 = 3 \\cdot 17$. De cijfersom is $6$: deelbaar door $3$.' },
+        { text: '$57$', why: '$57 = 3 \\cdot 19$. Grappig genoeg heet het het "priemgetal van Grothendieck", naar een groot wiskundige die zich hier vergiste.' },
+        { text: '$91$', why: '$91 = 7 \\cdot 13$.' },
+      ],
+      explain: 'Tip: een getal is deelbaar door $3$ als de som van zijn cijfers deelbaar is door $3$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Delers tellen',
+      body: `Uit de priemontbinding kun je alle delers aflezen. Neem $12 = 2^2 \\cdot 3$. Elke deler is $2^a \\cdot 3^b$, met $a \\in \\{0, 1, 2\\}$ en $b \\in \\{0, 1\\}$:
+
+$$1,\\; 2,\\; 4,\\; 3,\\; 6,\\; 12.$$
+
+Dat zijn $3 \\cdot 2 = 6$ delers: drie keuzes voor $a$, keer twee keuzes voor $b$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel delers heeft $360 = 2^3 \\cdot 3^2 \\cdot 5$, inclusief $1$ en $360$?',
+      mode: 'number',
+      answer: 24,
+      hint: 'Een deler is $2^a 3^b 5^c$. Hoeveel keuzes heb je voor $a$, voor $b$ en voor $c$?',
+      explain: '$(3 + 1)(2 + 1)(1 + 1) = 24$. Een van de verklaringen waarom de cirkel in $360$ graden is verdeeld: het getal is door bijna alles deelbaar.',
+    },
+    {
+      kind: 'learn',
+      title: 'De zeef van Eratosthenes',
+      body: `Hoe vind je alle priemgetallen tot $120$? Eratosthenes (derde eeuw v.Chr.) bedacht een slimme manier:
+
+1. Schrijf alle getallen op.
+2. Neem het kleinste getal dat nog niet is doorgestreept. Het is priem.
+3. Streep al zijn veelvouden door, en ga terug naar stap 2.
+
+Je hoeft alleen te zeven met priemgetallen tot $\\sqrt{120}$. Daarna is alles wat overblijft priem.`,
+      widget: { type: 'sieve', props: { max: 120 } },
+    },
+    {
+      kind: 'input',
+      question: 'Met welk grootste priemgetal moet je zeven om alle priemgetallen tot $120$ te vinden?',
+      mode: 'number',
+      answer: 7,
+      explain: '$\\sqrt{120} \\approx 10{,}95$, en het grootste priemgetal daaronder is $7$. Na het zeven met $2$, $3$, $5$ en $7$ is alles wat overblijft priem.',
+    },
+    {
+      kind: 'learn',
+      title: 'Houden de priemgetallen op?',
+      body: `Hoe verder je telt, hoe zeldzamer de priemgetallen worden. Houden ze ergens op? Kijk eens naar
+
+$$2 \\cdot 3 \\cdot 5 + 1 = 31.$$
+
+Deel $31$ door $2$, $3$ of $5$: er blijft steeds rest $1$ over. Want $30$ is deelbaar door elk van die drie, en daarna komt er nog $1$ bij.`,
+    },
+    {
+      kind: 'input',
+      question: 'Welke rest krijg je als je $2 \\cdot 3 \\cdot 5 \\cdot 7 + 1 = 211$ deelt door $7$?',
+      mode: 'number',
+      answer: 1,
+      explain: '$210$ is een veelvoud van $7$, dus $211$ geeft rest $1$. Hetzelfde geldt voor deling door $2$, $3$ en $5$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Oneindig veel',
+      body: `**Stelling (Euclides, ca. 300 v.Chr.).** Er zijn oneindig veel priemgetallen.
 
 **Bewijs.** Stel dat er maar eindig veel zijn: $p_1, p_2, \\ldots, p_n$. Bekijk
 
 $$N = p_1 \\cdot p_2 \\cdots p_n + 1.$$
 
-Deling van $N$ door elk van de $p_i$ laat rest $1$. Maar $N > 1$ heeft wel een priemfactor — en die staat dus niet in de lijst. Tegenspraak. $\\blacksquare$`,
-        },
-        {
-          kind: 'choice',
-          question: 'Is $N = 2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13 + 1 = 30031$ priem?',
-          options: [
-            { text: 'Nee: $30031 = 59 \\cdot 509$', correct: true, why: 'Het bewijs zegt niet dat $N$ priem is, alleen dat zijn priemfactoren nieuw zijn. Hier zijn dat $59$ en $509$.' },
-            { text: 'Ja, dat volgt uit het bewijs van Euclides', why: 'Een veelgemaakte misvatting. Het bewijs gebruikt alleen dat $N$ een priemfactor heeft die niet in de lijst staat.' },
-          ],
-        },
-        {
-          kind: 'code',
-          title: 'Bouw de zeef',
-          body: 'Schrijf `zeef(n)` die een gesorteerde lijst van alle priemgetallen $\\leq n$ teruggeeft. Begin met een lijst `is_priem` van booleans en streep voor elk priemgetal $p$ de veelvouden vanaf $p^2$ weg (kleinere veelvouden zijn al weggestreept).',
-          lang: 'python',
-          starter: `def zeef(n):
+Delen door elk van de $p_i$ geeft rest $1$. Maar $N$ heeft wel een priemfactor, en die staat dus niet in de lijst. Dat is een tegenspraak. $\\blacksquare$`,
+    },
+    {
+      kind: 'choice',
+      question: 'Is $N = 2 \\cdot 3 \\cdot 5 \\cdot 7 \\cdot 11 \\cdot 13 + 1 = 30031$ een priemgetal?',
+      options: [
+        { text: 'Nee: $30031 = 59 \\cdot 509$', correct: true, why: 'Het bewijs zegt niet dat $N$ priem is. Het zegt alleen dat zijn priemfactoren nieuw zijn: hier $59$ en $509$.' },
+        { text: 'Ja, dat volgt uit het bewijs van Euclides', why: 'Een veelgemaakte misvatting. Het bewijs gebruikt alleen dat $N$ een priemfactor heeft die niet in de lijst staat.' },
+      ],
+      explain: 'Bij $2 \\cdot 3 \\cdot 5 + 1 = 31$ was $N$ toevallig wel priem. Dat hoeft niet.',
+    },
+    {
+      kind: 'code',
+      title: 'Bouw de zeef',
+      body: 'Schrijf `zeef(n)` die een gesorteerde lijst van alle priemgetallen $\\leq n$ teruggeeft. Houd een lijst `is_priem` bij met `True` of `False` per getal. Streep voor elk priemgetal $p$ de veelvouden vanaf $p^2$ weg: kleinere veelvouden zijn al weggestreept.',
+      lang: 'python',
+      starter: `def zeef(n):
     if n < 2:
         return []
     is_priem = [True] * (n + 1)
     is_priem[0] = is_priem[1] = False
     return []
 `,
-          solution: `def zeef(n):
+      solution: `def zeef(n):
     if n < 2:
         return []
     is_priem = [True] * (n + 1)
@@ -106,87 +170,156 @@ Deling van $N$ door elk van de $p_i$ laat rest $1$. Maar $N > 1$ heeft wel een p
         p += 1
     return [k for k in range(n + 1) if is_priem[k]]
 `,
-          tests: [
-            { name: 'tot 30', code: 'assert_equal(zeef(30), [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])' },
-            { name: 'randgevallen', code: 'assert zeef(1) == [] and zeef(2) == [2]' },
-            { name: '9592 priemgetallen onder de 100 000', code: 'assert_equal(len(zeef(100000)), 9592)' },
-          ],
-          hint: '`range(p * p, n + 1, p)` loopt over $p^2, p^2 + p, p^2 + 2p, \\ldots$',
-          explain: 'De zeef kost $O(n \\log \\log n)$ stappen: bijna lineair. Volgens de priemgetalstelling zijn er ongeveer $n / \\ln n$ priemgetallen onder $n$; voor $n = 100\\,000$ geeft dat $8686$, tegen $9592$ in werkelijkheid.',
-        },
+      tests: [
+        { name: 'tot 30', code: 'assert_equal(zeef(30), [2, 3, 5, 7, 11, 13, 17, 19, 23, 29])' },
+        { name: 'randgevallen', code: 'assert zeef(1) == [] and zeef(2) == [2]' },
+        { name: '9592 priemgetallen onder de 100 000', code: 'assert_equal(len(zeef(100000)), 9592)' },
       ],
+      hint: '`range(p * p, n + 1, p)` loopt over $p^2, p^2 + p, p^2 + 2p, \\ldots$',
+      explain: 'De zeef is bijna lineair snel: $O(n \\log \\log n)$ stappen. Volgens de priemgetalstelling zijn er ongeveer $n / \\ln n$ priemgetallen onder $n$. Voor $n = 100\\,000$ geeft dat $8686$, tegen $9592$ in werkelijkheid.',
+    },
+  ],
+};
+
+const breuken: Lesson = {
+  id: 'fu-breuken',
+  title: 'Breuken en irrationale getallen',
+  summary: 'Waarom $\\sqrt2$ geen breuk is: het oudste bewijs uit het ongerijmde.',
+  minutes: 14,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Breuken als kommagetal',
+      body: `Een **rationaal** getal is een breuk $\\tfrac pq$ van gehele getallen, met $q \\neq 0$. Als kommagetal stopt zo'n breuk, of hij herhaalt zich eindeloos:
+
+$$\\frac38 = 0{,}375 \\qquad \\frac13 = 0{,}333\\ldots$$
+
+Het streepje in $0{,}\\overline{3}$ betekent: deze cijfers herhalen zich. Zo'n getal heet **repeterend**.`,
     },
     {
-      id: 'fu-breuken',
-      title: 'Breuken en irrationale getallen',
-      summary: 'Waarom $\\sqrt2$ geen breuk is — het oudste bewijs uit het ongerijmde.',
-      minutes: 12,
-      steps: [
-        {
-          kind: 'learn',
-          title: 'Rationale getallen',
-          body: `Een **rationaal** getal is een breuk $\\tfrac pq$ van gehele getallen met $q \\neq 0$. Hun decimale schrijfwijze is altijd **eindig** of **repeterend**:
+      kind: 'input',
+      question: 'Schrijf $0{,}375$ als breuk. Typ bijvoorbeeld `3/8` als dat je antwoord is.',
+      mode: 'number',
+      answer: '3/8',
+      explain: '$0{,}375 = \\tfrac{375}{1000}$. Deel teller en noemer door $125$: $\\tfrac38$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Waarom het zich herhaalt',
+      body: `Reken $\\tfrac17$ uit met een staartdeling. De resten zijn achtereenvolgens
 
-$$\\frac38 = 0{,}375, \\qquad \\frac17 = 0{,}\\overline{142857}.$$
+$$1,\\; 3,\\; 2,\\; 6,\\; 4,\\; 5,\\; 1,\\; \\ldots$$
 
-Waarom repeterend? Bij een staartdeling door $q$ zijn er maar $q$ mogelijke resten. Na hooguit $q$ stappen komt er een rest terug, en vanaf dan herhaalt alles zich.`,
-        },
-        {
-          kind: 'input',
-          question: 'Schrijf $0{,}375$ als breuk. (Typ bijvoorbeeld `3/8` als dat je antwoord is.)',
-          mode: 'number',
-          answer: '3/8',
-          explain: '$0{,}375 = \\tfrac{375}{1000} = \\tfrac38$.',
-        },
-        {
-          kind: 'learn',
-          title: 'Een crisis bij de Pythagoreeërs',
-          body: `De Pythagoreeërs geloofden dat alles in de natuur te beschrijven was met verhoudingen van gehele getallen. Toen bleek dat de diagonaal van een vierkant met zijde $1$ — lengte $\\sqrt2$ — geen breuk is.
+Bij delen door $7$ kan de rest alleen $0$ tot en met $6$ zijn. Dus na hooguit zeven stappen komt er een rest terug, en vanaf dan herhaalt alles zich: $\\tfrac17 = 0{,}\\overline{142857}$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel cijfers telt het herhalende blok van $\\tfrac17 = 0{,}\\overline{142857}$?',
+      mode: 'number',
+      answer: 6,
+      explain: 'Zes cijfers: $142857$. De rest $0$ komt nooit voor, anders zou de deling stoppen. Er zijn dus hooguit $6$ verschillende resten.',
+    },
+    {
+      kind: 'learn',
+      title: 'Van repeterend terug naar breuk',
+      body: `Het werkt ook andersom. Neem $x = 0{,}121212\\ldots$ Het blok is $2$ cijfers lang, dus vermenigvuldig met $100$:
 
-**Stelling.** $\\sqrt 2$ is irrationaal.
+$$\\begin{aligned} 100x &= 12{,}1212\\ldots \\\\ x &= \\phantom{1}0{,}1212\\ldots \\end{aligned}$$
 
-**Bewijs.** Stel $\\sqrt2 = \\tfrac pq$, met de breuk volledig vereenvoudigd. Dan $p^2 = 2q^2$, dus $p^2$ is even, dus $p$ is even: $p = 2k$. Invullen: $4k^2 = 2q^2$, dus $q^2 = 2k^2$, dus ook $q$ is even. Maar dan was de breuk niet vereenvoudigd. Tegenspraak. $\\blacksquare$`,
-        },
-        {
-          kind: 'order',
-          question: 'Zet de stappen van het bewijs in de goede volgorde.',
-          items: [
-            'Stel $\\sqrt2 = \\tfrac pq$ met $p$ en $q$ zonder gemeenschappelijke factor',
-            'Dan is $p^2 = 2q^2$, dus $p$ is even',
-            'Schrijf $p = 2k$; dan is $q^2 = 2k^2$, dus $q$ is even',
-            '$p$ en $q$ hebben dus factor $2$ gemeen: tegenspraak',
-          ],
-        },
-        {
-          kind: 'choice',
-          question: 'Welk getal is irrationaal?',
-          options: [
-            { text: '$\\sqrt2 + 1$', correct: true, why: 'Was $\\sqrt2 + 1 = r$ rationaal, dan ook $\\sqrt2 = r - 1$.' },
-            { text: '$\\sqrt2 \\cdot \\sqrt8$', why: '$\\sqrt{16} = 4$.' },
-            { text: '$0{,}121212\\ldots$', why: 'Repeterend, dus rationaal: $\\tfrac{12}{99} = \\tfrac{4}{33}$.' },
-            { text: '$\\sqrt{9}$', why: '$= 3$.' },
-          ],
-        },
-        {
-          kind: 'learn',
-          title: 'Meer gaten dan getallen',
-          body: `Tussen elke twee rationale getallen ligt er nog een (bijvoorbeeld hun gemiddelde), dus de rationale getallen liggen overal **dicht**. Toch zijn ze in een precieze zin een verwaarloosbare minderheid.
+Trek ze af: $99x = 12$, dus $x = \\tfrac{12}{99} = \\tfrac{4}{33}$. Elk repeterend getal is dus een breuk.`,
+    },
+    {
+      kind: 'input',
+      question: 'Schrijf $0{,}777\\ldots$ als breuk.',
+      mode: 'number',
+      answer: '7/9',
+      hint: 'Het blok is één cijfer lang: vermenigvuldig met $10$.',
+      explain: '$10x - x = 7{,}777\\ldots - 0{,}777\\ldots = 7$, dus $9x = 7$ en $x = \\tfrac79$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Een crisis bij de Pythagoreeërs',
+      body: `De Pythagoreeërs geloofden dat alles in de natuur te beschrijven was met verhoudingen van gehele getallen. Maar neem een vierkant met zijde $1$. De diagonaal is $\\sqrt2$. Is dat een breuk?
 
-Georg Cantor bewees in 1874 dat je de rationale getallen kunt nummeren — $1, 2, 3, \\ldots$ — maar de reële getallen niet. Er zijn "meer" irrationale getallen dan rationale: kies je een willekeurig punt op de getallenlijn, dan is het met kans $1$ irrationaal.`,
-        },
-        {
-          kind: 'input',
-          question: 'Wat is het gemiddelde van $\\tfrac13$ en $\\tfrac12$?',
-          mode: 'number',
-          answer: '5/12',
-          explain: '$\\tfrac12\\left(\\tfrac4{12} + \\tfrac6{12}\\right) = \\tfrac{5}{12}$. Zo vind je tussen elke twee breuken altijd een nieuwe.',
-        },
-        {
-          kind: 'code',
-          title: 'Rekenen met breuken',
-          body: 'Schrijf zonder de module `fractions`: `vereenvoudig(p, q)` die een breuk als tuple in eenvoudigste vorm teruggeeft (met positieve noemer), en `optellen(a, b)` voor twee breuken als tuples. Gebruik `math.gcd`.',
-          lang: 'python',
-          starter: `import math
+Je kunt dichtbij komen: $\\left(\\tfrac75\\right)^2 = 1{,}96$ en $\\left(\\tfrac{17}{12}\\right)^2 \\approx 2{,}007$. Maar precies $2$ lukt nooit. Dat gaan we bewijzen.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Even en oneven',
+      body: `Eerst een hulpfeit. Het kwadraat van een **oneven** getal is oneven:
+
+$$(2k + 1)^2 = 4k^2 + 4k + 1.$$
+
+Dat is een even getal plus $1$. Andersom: is $p^2$ even, dan moet $p$ zelf even zijn. Anders was $p^2$ oneven geweest.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Je weet dat $p^2 = 2 \\cdot 50 = 100$. Wat kun je zonder rekenen zeggen over $p$?',
+      options: [
+        { text: '$p$ is even', correct: true, why: '$p^2$ is even, en het kwadraat van een oneven getal is oneven. Dus $p$ is even (hier $10$).' },
+        { text: '$p$ is oneven', why: 'Dan zou $p^2$ oneven zijn. Maar $100$ is even.' },
+        { text: 'Dat kun je niet weten', why: 'Het hulpfeit zegt het precies: is $p^2$ even, dan is $p$ even.' },
+      ],
+      explain: 'Dit feit is de motor van het bewijs in de volgende stap.',
+    },
+    {
+      kind: 'learn',
+      title: 'Het bewijs',
+      body: `**Stelling.** $\\sqrt 2$ is geen breuk.
+
+**Bewijs.** Stel dat $\\sqrt2 = \\tfrac pq$, met de breuk zo ver mogelijk vereenvoudigd. Kwadrateer: $p^2 = 2q^2$. Dus $p^2$ is even, en daarmee $p$ ook: $p = 2k$.
+
+Vul dat in: $4k^2 = 2q^2$, dus $q^2 = 2k^2$. Nu is ook $q$ even. Maar dan kon de breuk nog door $2$ worden vereenvoudigd. Dat is een tegenspraak. $\\blacksquare$
+
+Een getal dat geen breuk is, heet **irrationaal**.`,
+    },
+    {
+      kind: 'order',
+      question: 'Zet de stappen van het bewijs in de goede volgorde.',
+      items: [
+        'Stel $\\sqrt2 = \\tfrac pq$ met $p$ en $q$ zonder gemeenschappelijke factor',
+        'Dan is $p^2 = 2q^2$, dus $p$ is even',
+        'Schrijf $p = 2k$; dan is $q^2 = 2k^2$, dus $q$ is even',
+        '$p$ en $q$ hebben dus factor $2$ gemeen: tegenspraak',
+      ],
+      explain: 'Zo werkt een bewijs uit het ongerijmde: neem het tegendeel aan, en laat zien dat er onzin uit volgt.',
+    },
+    {
+      kind: 'choice',
+      question: 'Welk getal is irrationaal?',
+      options: [
+        { text: '$\\sqrt2 + 1$', correct: true, why: 'Was $\\sqrt2 + 1 = r$ een breuk, dan ook $\\sqrt2 = r - 1$.' },
+        { text: '$\\sqrt2 \\cdot \\sqrt8$', why: '$\\sqrt2 \\cdot \\sqrt8 = \\sqrt{16} = 4$.' },
+        { text: '$0{,}121212\\ldots$', why: 'Repeterend, dus een breuk: $\\tfrac{4}{33}$.' },
+        { text: '$\\sqrt{9}$', why: '$\\sqrt9 = 3$.' },
+      ],
+      explain: 'Een breuk plus een breuk is een breuk. Dus een breuk plus een irrationaal getal is altijd irrationaal.',
+    },
+    {
+      kind: 'learn',
+      title: 'Altijd een breuk ertussen',
+      body: `Tussen elke twee breuken ligt er nog een: bijvoorbeeld hun gemiddelde. En daartussen weer een. De breuken liggen dus overal op de getallenlijn, zo dicht als je maar wilt.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is het gemiddelde van $\\tfrac13$ en $\\tfrac12$?',
+      mode: 'number',
+      answer: '5/12',
+      explain: '$\\tfrac12\\left(\\tfrac4{12} + \\tfrac6{12}\\right) = \\tfrac{5}{12}$. Zo vind je tussen elke twee breuken altijd een nieuwe.',
+    },
+    {
+      kind: 'learn',
+      title: 'Toch een minderheid',
+      body: `Toch zijn de breuken in een precieze zin een kleine minderheid. Georg Cantor bewees in $1874$ dat je de reële getallen niet kunt nummeren als $1, 2, 3, \\ldots$ De breuken kun je wel nummeren.
+
+Er zijn dus "meer" irrationale getallen dan breuken. Kies je een willekeurig punt op de getallenlijn, dan is het met kans $1$ irrationaal.`,
+    },
+    {
+      kind: 'code',
+      title: 'Rekenen met breuken',
+      body: 'Schrijf zonder de module `fractions` twee functies. `vereenvoudig(p, q)` geeft een breuk als tuple in eenvoudigste vorm terug, met een positieve noemer. `optellen(a, b)` telt twee breuken (tuples) op. Gebruik `math.gcd`, de grootste gemeenschappelijke deler.',
+      lang: 'python',
+      starter: `import math
 
 def vereenvoudig(p, q):
     return (p, q)
@@ -194,7 +327,7 @@ def vereenvoudig(p, q):
 def optellen(a, b):
     return (0, 1)
 `,
-          solution: `import math
+      solution: `import math
 
 def vereenvoudig(p, q):
     g = math.gcd(p, q)
@@ -206,95 +339,160 @@ def vereenvoudig(p, q):
 def optellen(a, b):
     return vereenvoudig(a[0] * b[1] + b[0] * a[1], a[1] * b[1])
 `,
-          tests: [
-            { name: '375/1000 = 3/8', code: 'assert_equal(vereenvoudig(375, 1000), (3, 8))' },
-            { name: 'teken in de teller', code: 'assert_equal(vereenvoudig(4, -6), (-2, 3))' },
-            { name: '1/3 + 1/6 = 1/2', code: 'assert_equal(optellen((1, 3), (1, 6)), (1, 2))' },
-            { name: '1/2 + 1/3 + … + 1/10', code: 'som = (0, 1)\nfor q in range(2, 11):\n    som = optellen(som, (1, q))\nassert_equal(som, (4861, 2520))' },
-          ],
-          explain: 'Met exacte breuken stapelen er geen afrondingsfouten op, maar tellers en noemers kunnen enorm groeien. Python’s `fractions.Fraction` doet precies dit.',
-        },
+      tests: [
+        { name: '375/1000 = 3/8', code: 'assert_equal(vereenvoudig(375, 1000), (3, 8))' },
+        { name: 'teken in de teller', code: 'assert_equal(vereenvoudig(4, -6), (-2, 3))' },
+        { name: '1/3 + 1/6 = 1/2', code: 'assert_equal(optellen((1, 3), (1, 6)), (1, 2))' },
+        { name: '1/2 + 1/3 + … + 1/10', code: 'som = (0, 1)\nfor q in range(2, 11):\n    som = optellen(som, (1, q))\nassert_equal(som, (4861, 2520))' },
       ],
+      hint: '$\\tfrac ab + \\tfrac cd = \\tfrac{ad + cb}{bd}$. Vereenvoudig daarna.',
+      explain: 'Met exacte breuken stapelen er geen afrondingsfouten op, maar tellers en noemers kunnen enorm groeien. Python’s `fractions.Fraction` doet precies dit.',
+    },
+  ],
+};
+
+const machten: Lesson = {
+  id: 'fu-machten',
+  title: 'Machten en logaritmen',
+  summary: 'Exponentiële groei, en het gereedschap om hem te temmen.',
+  minutes: 15,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Herhaald vermenigvuldigen',
+      body: `Een **macht** is herhaald vermenigvuldigen:
+
+$$2^5 = 2 \\cdot 2 \\cdot 2 \\cdot 2 \\cdot 2 = 32.$$
+
+Het getal onderaan heet het **grondtal**, het getal bovenaan de **exponent**: hoeveel factoren er zijn.`,
     },
     {
-      id: 'fu-machten',
-      title: 'Machten en logaritmen',
-      summary: 'Exponentiële groei, en het gereedschap om hem te temmen.',
-      minutes: 13,
-      steps: [
-        {
-          kind: 'learn',
-          title: 'Rekenregels voor machten',
-          body: `$a^n$ is $a$ keer zichzelf, $n$ keer. Daaruit volgen de rekenregels
+      kind: 'input',
+      question: 'Bereken $3^4$.',
+      mode: 'number',
+      answer: 81,
+      explain: '$3 \\cdot 3 \\cdot 3 \\cdot 3 = 81$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Factoren tellen',
+      body: `Wat is $2^3 \\cdot 2^2$? Schrijf het uit:
 
-$$a^m \\cdot a^n = a^{m+n}, \\qquad (a^m)^n = a^{mn}, \\qquad (ab)^n = a^n b^n.$$
+$$(2 \\cdot 2 \\cdot 2) \\cdot (2 \\cdot 2) = 2^5.$$
 
-Wil je dat die regels blijven gelden voor $0$, negatieve en gebroken exponenten, dan ligt alles vast:
+Je telt gewoon de factoren op. In het algemeen: $a^m \\cdot a^n = a^{m+n}$. En $(a^m)^n$ is $n$ keer een blok van $m$ factoren: $a^{mn}$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Er geldt $2^3 \\cdot 2^4 = 2^k$. Wat is $k$?',
+      mode: 'number',
+      answer: 7,
+      explain: 'Drie factoren plus vier factoren is zeven factoren: $2^7 = 128$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Nul en negatieve exponenten',
+      body: `Wat zou $2^0$ moeten zijn? Kijk naar het patroon: bij elke stap omlaag deel je door $2$.
 
-$$a^0 = 1, \\qquad a^{-n} = \\frac{1}{a^n}, \\qquad a^{1/n} = \\sqrt[n]{a}.$$
+$$\\begin{gathered} 2^3 = 8,\\quad 2^2 = 4,\\quad 2^1 = 2, \\\\ 2^0 = 1,\\quad 2^{-1} = \\tfrac12,\\quad 2^{-2} = \\tfrac14 \\end{gathered}$$
 
-Bijvoorbeeld: $a^{1/2} \\cdot a^{1/2} = a^1$, dus $a^{1/2}$ moet $\\sqrt a$ zijn.`,
-        },
-        {
-          kind: 'input',
-          question: 'Bereken $8^{2/3}$.',
-          mode: 'number',
-          answer: 4,
-          explain: '$8^{2/3} = \\left(8^{1/3}\\right)^2 = 2^2 = 4$.',
-        },
-        {
-          kind: 'learn',
-          title: 'Exponentiële groei',
-          body: `Groeit iets elke periode met een vast **percentage**, dan groeit het exponentieel: $N(t) = N_0 \\cdot g^t$. Exponentiële groei begint onschuldig en wordt dan explosief.
+Ga je zo door, dan krijg je $a^0 = 1$ en $a^{-n} = \\dfrac{1}{a^n}$. Met die afspraak blijft de regel $a^m \\cdot a^n = a^{m+n}$ altijd gelden.`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $2^{-3}$. Een breuk als `1/2` mag.',
+      mode: 'number',
+      answer: '1/8',
+      explain: '$2^{-3} = \\dfrac{1}{2^3} = \\dfrac18$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Gebroken exponenten',
+      body: `Wat is $9^{1/2}$? Als de rekenregel blijft gelden, dan is
 
-Schuif aan het grondtal $a$ en vergelijk $a^x$ met de parabool $x^2$. Voor elk $a > 1$ wint de exponentiële functie uiteindelijk — ook van $x^{100}$.`,
-          widget: { type: 'plot', props: { fns: ['a^x', 'x^2'], params: [{ name: 'a', min: 0.3, max: 3, value: 2, step: 0.05 }], x: [-3, 6], y: [-1, 30], legend: ['aˣ', 'x²'] } },
-        },
-        {
-          kind: 'input',
-          question: 'Je zet €1000 op een rekening met $5\\%$ rente per jaar. Hoeveel staat er na $10$ jaar (afgerond op hele euro’s)?',
-          mode: 'number',
-          answer: '1000*1.05^10',
-          tolerance: 0.6,
-          unit: '€',
-          explain: '$1000 \\cdot 1{,}05^{10} \\approx 1628{,}89$. Niet $1500$: je krijgt ook rente over de rente.',
-        },
-        {
-          kind: 'learn',
-          title: 'De logaritme',
-          body: `De **logaritme** beantwoordt de omgekeerde vraag: tot welke macht moet je $a$ verheffen om $x$ te krijgen?
+$$9^{1/2} \\cdot 9^{1/2} = 9^1 = 9.$$
 
-$$\\log_a x = y \\iff a^y = x.$$
+Dus $9^{1/2}$ is het getal dat met zichzelf $9$ geeft: $\\sqrt9 = 3$. Zo is $a^{1/n}$ de $n$-de machtswortel van $a$. Bijvoorbeeld $8^{1/3} = 2$, want $2^3 = 8$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $8^{2/3}$.',
+      mode: 'number',
+      answer: 4,
+      hint: 'Schrijf $8^{2/3} = \\left(8^{1/3}\\right)^2$.',
+      explain: '$8^{2/3} = \\left(8^{1/3}\\right)^2 = 2^2 = 4$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Rente op rente',
+      body: `Je zet $€1000$ op een rekening met $5\\%$ rente per jaar. Na een jaar heb je $1000 \\cdot 1{,}05 = 1050$. Het jaar daarna krijg je ook rente over die $50$ euro rente: $1050 \\cdot 1{,}05 = 1102{,}50$.
 
-Dus $\\log_{10} 1000 = 3$ en $\\log_2 1024 = 10$. De rekenregels volgen uit die voor machten:
+Na $t$ jaar heb je $1000 \\cdot 1{,}05^t$. Groeit iets elke periode met een vast **percentage**, dan groeit het **exponentieel**: $N(t) = N_0 \\cdot g^t$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel staat er na $10$ jaar op de rekening? Rond af op hele euro’s.',
+      mode: 'number',
+      answer: '1000*1.05^10',
+      tolerance: 0.6,
+      unit: '€',
+      explain: '$1000 \\cdot 1{,}05^{10} \\approx 1628{,}89$. Niet $1500$: je krijgt ook rente over de rente.',
+    },
+    {
+      kind: 'learn',
+      title: 'Exponentieel wint altijd',
+      body: `Exponentiële groei begint onschuldig en wordt dan explosief. Schuif aan het grondtal $a$ en vergelijk $a^x$ met de parabool $x^2$. Voor elk $a > 1$ wint de exponentiële functie uiteindelijk, zelfs van $x^{100}$.`,
+      widget: { type: 'plot', props: { fns: ['a^x', 'x^2'], params: [{ name: 'a', min: 0.3, max: 3, value: 2, step: 0.05 }], x: [-3, 6], y: [-1, 30], legend: ['aˣ', 'x²'] } },
+    },
+    {
+      kind: 'choice',
+      question: 'Een bedrag groeit met $6\\%$ per jaar. Na ongeveer hoeveel jaar is het verdubbeld?',
+      options: [
+        { text: 'Ongeveer $12$ jaar', correct: true, why: 'Precies is het $11{,}9$ jaar. Een handige vuistregel: deel $72$ door het percentage, $72 / 6 = 12$.' },
+        { text: 'Ongeveer $17$ jaar', why: 'Dat zou gelden zonder rente op rente: $100 / 6$.' },
+        { text: 'Ongeveer $6$ jaar', why: 'Dan zou je ruim $12\\%$ per jaar nodig hebben.' },
+      ],
+      explain: 'De vuistregel van $72$ werkt goed voor percentages tussen ongeveer $2$ en $15$.',
+    },
+    {
+      kind: 'learn',
+      title: 'De logaritme',
+      body: `De **logaritme** beantwoordt de omgekeerde vraag: tot welke macht moet je $a$ verheffen om $x$ te krijgen?
 
-$$\\log(xy) = \\log x + \\log y, \\qquad \\log(x^n) = n \\log x.$$
+$$\\log_a x = y \\quad\\text{betekent}\\quad a^y = x.$$
 
-Logaritmen maken van vermenigvuldigen optellen. Eeuwenlang rekenden zeelieden, astronomen en ingenieurs daarom met logaritmetafels en rekenlinialen. Vandaag zie je ze in elke schaal die vele ordes van grootte bestrijkt: decibel, pH, de schaal van Richter, sterrenmagnitudes.`,
-        },
-        {
-          kind: 'input',
-          question: 'Hoeveel cijfers heeft $2^{100}$? Gebruik $\\log_{10} 2 \\approx 0{,}30103$.',
-          mode: 'number',
-          answer: 31,
-          hint: 'Een getal $x$ met $10^{k} \\leq x < 10^{k+1}$ heeft $k + 1$ cijfers.',
-          explain: '$\\log_{10} 2^{100} = 100 \\cdot 0{,}30103 = 30{,}103$, dus $10^{30} < 2^{100} < 10^{31}$: $31$ cijfers. (Het is $1\\,267\\,650\\,600\\,228\\,229\\,401\\,496\\,703\\,205\\,376$.)',
-        },
-        {
-          kind: 'choice',
-          question: 'Een kapitaal groeit met $6\\%$ per jaar. Na ongeveer hoeveel jaar is het verdubbeld?',
-          options: [
-            { text: 'Ongeveer $12$ jaar', correct: true, why: 'Exact: $\\log 2 / \\log 1{,}06 \\approx 11{,}9$. De vuistregel van $72$: $72 / 6 = 12$.' },
-            { text: 'Ongeveer $17$ jaar', why: 'Dat zou gelden zonder rente-op-rente: $100 / 6$.' },
-            { text: 'Ongeveer $6$ jaar', why: 'Dan zou je ruim $12\\%$ per jaar nodig hebben.' },
-          ],
-        },
-        {
-          kind: 'code',
-          title: 'Verdubbelen en tellen',
-          body: 'Schrijf `verdubbeltijd(r)`: het (niet noodzakelijk gehele) aantal perioden waarin iets met groeifactor $1 + r$ verdubbelt. En schrijf `aantal_cijfers(n)` die **exact** het aantal cijfers van een positief geheel getal teruggeeft.',
-          lang: 'python',
-          starter: `import math
+Zo is $\\log_2 8 = 3$, want $2^3 = 8$. En $\\log_{10} 1000 = 3$, want $10^3 = 1000$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is $\\log_2 1024$?',
+      mode: 'number',
+      answer: 10,
+      explain: '$2^{10} = 1024$. Daarom heet $1024$ bytes een kilobyte (eigenlijk een kibibyte).',
+    },
+    {
+      kind: 'learn',
+      title: 'Van keer naar plus',
+      body: `Omdat $a^m \\cdot a^n = a^{m+n}$, maakt de logaritme van vermenigvuldigen optellen:
+
+$$\\begin{gathered} \\log(xy) = \\log x + \\log y \\\\ \\log(x^n) = n \\log x \\end{gathered}$$
+
+John Napier publiceerde de eerste logaritmetafels in $1614$. Eeuwenlang rekenden zeelieden, astronomen en ingenieurs zo: opzoeken, optellen, terugzoeken. Vandaag zie je logaritmen in elke schaal die vele ordes van grootte beslaat: decibel, pH, de schaal van Richter.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel cijfers heeft $2^{100}$? Gebruik $\\log_{10} 2 \\approx 0{,}30103$.',
+      mode: 'number',
+      answer: 31,
+      hint: 'Een getal $x$ met $10^{k} \\leq x < 10^{k+1}$ heeft $k + 1$ cijfers.',
+      explain: '$\\log_{10} 2^{100} = 100 \\cdot 0{,}30103 = 30{,}103$. Dus $10^{30} < 2^{100} < 10^{31}$: $31$ cijfers. (Het is $1\\,267\\,650\\,600\\,228\\,229\\,401\\,496\\,703\\,205\\,376$.)',
+    },
+    {
+      kind: 'code',
+      title: 'Verdubbelen en tellen',
+      body: 'Schrijf `verdubbeltijd(r)`: het aantal perioden (niet per se geheel) waarin iets met groeifactor $1 + r$ verdubbelt. Schrijf ook `aantal_cijfers(n)` die **exact** het aantal cijfers van een positief geheel getal teruggeeft.',
+      lang: 'python',
+      starter: `import math
 
 def verdubbeltijd(r):
     return 72 / (100 * r)
@@ -302,7 +500,7 @@ def verdubbeltijd(r):
 def aantal_cijfers(n):
     return math.floor(math.log10(n)) + 1
 `,
-          solution: `import math
+      solution: `import math
 
 def verdubbeltijd(r):
     return math.log(2) / math.log(1 + r)
@@ -310,106 +508,196 @@ def verdubbeltijd(r):
 def aantal_cijfers(n):
     return len(str(n))
 `,
-          tests: [
-            { name: '6% per jaar', code: 'assert abs(verdubbeltijd(0.06) - 11.8957) < 1e-3' },
-            { name: '100% per periode verdubbelt in 1', code: 'assert abs(verdubbeltijd(1.0) - 1) < 1e-12' },
-            { name: '2^100 heeft 31 cijfers', code: 'assert_equal(aantal_cijfers(2**100), 31)' },
-            { name: 'twintig negens', code: 'assert_equal(aantal_cijfers(10**20 - 1), 20)' },
-          ],
-          hint: 'De starter van `aantal_cijfers` is wiskundig correct, maar gaat mis bij $10^{20} - 1$: als kommagetal is dat niet van $10^{20}$ te onderscheiden. Gehele getallen zijn in Python exact — gebruik dat.',
-          explain: 'Een les die terugkomt in de cursus over hoe computers rekenen: een formule die wiskundig klopt kan numeriek falen. `math.log10(10**20 - 1)` geeft precies `20.0`.',
-        },
+      tests: [
+        { name: '6% per jaar', code: 'assert abs(verdubbeltijd(0.06) - 11.8957) < 1e-3' },
+        { name: '100% per periode verdubbelt in 1', code: 'assert abs(verdubbeltijd(1.0) - 1) < 1e-12' },
+        { name: '2^100 heeft 31 cijfers', code: 'assert_equal(aantal_cijfers(2**100), 31)' },
+        { name: 'twintig negens', code: 'assert_equal(aantal_cijfers(10**20 - 1), 20)' },
       ],
+      hint: 'Verdubbelen: los $(1 + r)^t = 2$ op met logaritmen. De starter van `aantal_cijfers` klopt wiskundig, maar gaat mis bij $10^{20} - 1$: als kommagetal is dat niet van $10^{20}$ te onderscheiden. Gehele getallen zijn in Python exact: gebruik dat.',
+      explain: 'Een formule die wiskundig klopt, kan op een computer toch falen: `math.log10(10**20 - 1)` geeft precies `20.0`. Daarover gaat de cursus over hoe computers rekenen.',
+    },
+  ],
+};
+
+const functies: Lesson = {
+  id: 'fu-functies',
+  title: 'Functies',
+  summary: 'Machines die getallen omzetten: verschuiven, rekken, samenstellen en omkeren.',
+  minutes: 15,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Een machine',
+      body: `Een **functie** is een machine: je stopt er een getal in, en er komt een getal uit. Neem de machine "verdubbel en tel $1$ op":
+
+$$f(x) = 2x + 1.$$
+
+Stop je er $3$ in, dan komt er $f(3) = 7$ uit. Belangrijk: bij elke invoer hoort **precies één** uitvoer.`,
     },
     {
-      id: 'fu-functies',
-      title: 'Functies',
-      summary: 'Machines die getallen omzetten: verschuiven, rekken, samenstellen en omkeren.',
-      minutes: 13,
-      steps: [
-        {
-          kind: 'learn',
-          title: 'Een machine met een invoer en een uitvoer',
-          body: `Een **functie** $f$ koppelt aan elke invoer $x$ precies één uitvoer $f(x)$. De **grafiek** is de verzameling punten $(x, f(x))$.
+      kind: 'input',
+      question: 'Neem $f(x) = x^2 - 1$. Wat is $f(4)$?',
+      mode: 'number',
+      answer: 15,
+      explain: '$4^2 - 1 = 16 - 1 = 15$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Een machine geeft bij invoer $4$ soms $2$ en soms $-2$. Is dat een functie?',
+      options: [
+        { text: 'Nee, bij een functie hoort bij elke invoer precies één uitvoer', correct: true, why: 'Bij invoer $4$ zijn er hier twee mogelijke uitvoeren.' },
+        { text: 'Ja, want beide uitvoeren zijn juiste wortels van $4$', why: 'Dat ze allebei kloppen, maakt het nog geen functie. Daarom is $\\sqrt4$ afgesproken als alleen $2$.' },
+      ],
+      explain: 'Een functie mag wel verschillende invoeren op dezelfde uitvoer sturen: $(-2)^2 = 2^2 = 4$.',
+    },
+    {
+      kind: 'learn',
+      title: 'De grafiek',
+      body: `Teken voor elke invoer $x$ het punt $(x, f(x))$. Samen vormen die punten de **grafiek**. Voor $f(x) = x^2$:
 
-Met drie knoppen kun je een grafiek vervormen. Neem $f(x) = x^2$ en bekijk
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+|---|---|---|---|---|---|
+| $f(x)$ | $4$ | $1$ | $0$ | $1$ | $4$ |
 
-$$g(x) = a\\,(x - b)^2 + c.$$
+Die punten liggen op een **parabool** met de top in $(0, 0)$.`,
+      widget: { type: 'plot', props: { fns: ['x^2'], x: [-4, 4], y: [-1, 8] } },
+    },
+    {
+      kind: 'learn',
+      title: 'Omhoog en omlaag',
+      body: `Tel je bij elke uitvoer $3$ op, dan schuift de hele grafiek $3$ omhoog. De grafiek van $x^2 + 3$ is dus de parabool met de top in $(0, 3)$.
 
-- $a$ rekt verticaal uit (en spiegelt als $a < 0$);
-- $b$ schuift naar **rechts** — let op het minteken;
-- $c$ schuift omhoog.`,
-          widget: { type: 'plot', props: { fns: ['a*(x-b)^2+c'], params: [{ name: 'a', min: -3, max: 3, value: 1, step: 0.1 }, { name: 'b', min: -4, max: 4, value: 0, step: 0.1 }, { name: 'c', min: -3, max: 3, value: 0, step: 0.1 }], x: [-6, 6], y: [-4, 6] } },
-        },
-        {
-          kind: 'choice',
-          question: 'Hoe verschuif je de grafiek van $f$ drie eenheden naar **rechts**?',
-          options: [
-            { text: '$f(x - 3)$', correct: true, why: 'De nieuwe functie bereikt bij $x = 3$ wat $f$ bij $0$ bereikte: alles gebeurt drie eenheden later.' },
-            { text: '$f(x + 3)$', why: 'Die schuift naar **links**: alles gebeurt drie eenheden eerder.' },
-            { text: '$f(x) + 3$', why: 'Die schuift **omhoog**.' },
-          ],
-        },
-        {
-          kind: 'input',
-          question: 'Bij welke $x$ ligt de top van de parabool $2(x - 3)^2 + 1$?',
-          mode: 'number',
-          answer: 3,
-          explain: 'De top van $x^2$ ligt in $(0, 0)$; die schuift naar $(3, 1)$.',
-        },
-        {
-          kind: 'learn',
-          title: 'Samenstellen en omkeren',
-          body: `Functies kun je achter elkaar schakelen. De **samenstelling** $f \\circ g$ voert eerst $g$ uit en dan $f$:
+Zo schuift $f(x) + c$ de grafiek $c$ omhoog (en bij negatieve $c$ omlaag).`,
+    },
+    {
+      kind: 'input',
+      question: 'Op welke hoogte ligt de top van de grafiek van $x^2 - 2$?',
+      mode: 'number',
+      answer: -2,
+      explain: 'De top van $x^2$ ligt op hoogte $0$. Alles schuift $2$ omlaag: de top ligt in $(0, -2)$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Naar links en rechts',
+      body: `Bekijk $(x - 3)^2$. Waar ligt de top? Het kwadraat is het kleinst als wat erin staat nul is: bij $x = 3$. De parabool is dus $3$ naar **rechts** geschoven.
+
+Let op het minteken: $f(x - 3)$ doet bij $x = 3$ wat $f$ bij $0$ deed. Alles gebeurt drie eenheden later.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Hoe verschuif je de grafiek van $f$ twee eenheden naar **links**?',
+      options: [
+        { text: '$f(x + 2)$', correct: true, why: 'Bij $x = -2$ doet de nieuwe functie wat $f$ bij $0$ deed: alles gebeurt twee eenheden eerder.' },
+        { text: '$f(x - 2)$', why: 'Die schuift naar **rechts**.' },
+        { text: '$f(x) - 2$', why: 'Die schuift **omlaag**.' },
+      ],
+      explain: 'Iets bij $x$ optellen schuift naar links, iets aftrekken naar rechts. Het voelt omgekeerd, maar de top laat zien waarom.',
+    },
+    {
+      kind: 'learn',
+      title: 'Uitrekken',
+      body: `Vermenigvuldig je de uitvoer met $a$, dan rek je de grafiek verticaal uit. Bij $a < 0$ klapt hij bovendien om. Probeer alle drie de knoppen in
+
+$$g(x) = a\\,(x - b)^2 + c.$$`,
+      widget: { type: 'plot', props: { fns: ['a*(x-b)^2+c'], params: [{ name: 'a', min: -3, max: 3, value: 1, step: 0.1 }, { name: 'b', min: -4, max: 4, value: 0, step: 0.1 }, { name: 'c', min: -3, max: 3, value: 0, step: 0.1 }], x: [-6, 6], y: [-4, 6] } },
+    },
+    {
+      kind: 'input',
+      question: 'Bij welke $x$ ligt de top van de parabool $2(x - 3)^2 + 1$?',
+      mode: 'number',
+      answer: 3,
+      explain: 'De top van $x^2$ ligt in $(0, 0)$. Die schuift $3$ naar rechts en $1$ omhoog, naar $(3, 1)$. De $2$ maakt de parabool alleen smaller.',
+    },
+    {
+      kind: 'learn',
+      title: 'Machines achter elkaar',
+      body: `Je kunt twee machines achter elkaar zetten. De **samenstelling** $f \\circ g$ voert eerst $g$ uit, en dan $f$:
 
 $$(f \\circ g)(x) = f(g(x)).$$
 
-De **inverse** $f^{-1}$ draait $f$ terug: $f^{-1}(f(x)) = x$. Je vindt hem door $y = f(x)$ op te lossen naar $x$. Grafisch is de inverse het spiegelbeeld van de grafiek in de lijn $y = x$ — en de logaritme is zo de inverse van de exponentiële functie.`,
-        },
-        {
-          kind: 'input',
-          question: 'Neem $f(x) = 2x + 1$ en $g(x) = x^2$. Wat is $f(g(3))$?',
-          mode: 'number',
-          answer: 19,
-          explain: '$g(3) = 9$ en $f(9) = 19$. Andersom: $g(f(3)) = g(7) = 49$. Volgorde doet ertoe.',
-        },
-        {
-          kind: 'input',
-          question: 'Wat is de inverse van $f(x) = 2x + 1$? Typ een uitdrukking in $x$.',
-          mode: 'expr',
-          vars: ['x'],
-          answer: '(x - 1)/2',
-          placeholder: 'f⁻¹(x) = …',
-          explain: '$y = 2x + 1$ geeft $x = \\tfrac{y - 1}{2}$. Hernoem de variabele: $f^{-1}(x) = \\tfrac{x - 1}{2}$. Controle: $f^{-1}(f(x)) = \\tfrac{2x + 1 - 1}{2} = x$.',
-        },
-        {
-          kind: 'learn',
-          title: 'Nulpunten',
-          body: `Waar snijdt een grafiek de $x$-as? Voor een tweedegraadsfunctie $ax^2 + bx + c$ geeft de **abc-formule** het antwoord:
+Lees van binnen naar buiten: eerst wat het dichtst bij $x$ staat.`,
+    },
+    {
+      kind: 'input',
+      question: 'Neem $f(x) = 2x + 1$ en $g(x) = x^2$. Wat is $f(g(3))$?',
+      mode: 'number',
+      answer: 19,
+      explain: '$g(3) = 9$ en $f(9) = 19$. Andersom: $g(f(3)) = g(7) = 49$. De volgorde doet ertoe.',
+    },
+    {
+      kind: 'learn',
+      title: 'De machine terugdraaien',
+      body: `De **inverse** $f^{-1}$ draait een functie terug. De machine $f(x) = 2x + 1$ verdubbelt en telt dan $1$ op. Terugdraaien gaat in omgekeerde volgorde: eerst $1$ eraf, dan halveren.
+
+Dus $f(3) = 7$, en $f^{-1}(7) = 3$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Nog steeds $f(x) = 2x + 1$. Wat is $f^{-1}(11)$?',
+      mode: 'number',
+      answer: 5,
+      explain: '$11 - 1 = 10$, en de helft is $5$. Controle: $f(5) = 11$.',
+    },
+    {
+      kind: 'input',
+      question: 'Schrijf de inverse van $f(x) = 2x + 1$ als formule in $x$.',
+      mode: 'expr',
+      vars: ['x'],
+      answer: '(x - 1)/2',
+      placeholder: 'f⁻¹(x) = …',
+      explain: 'Eerst $1$ eraf, dan halveren: $f^{-1}(x) = \\tfrac{x - 1}{2}$. Controle: $f^{-1}(f(x)) = \\tfrac{2x + 1 - 1}{2} = x$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Spiegelen',
+      body: `Wisselt de inverse invoer en uitvoer om, dan wisselen ook de coördinaten van elk punt: $(3, 7)$ wordt $(7, 3)$. De grafiek van $f^{-1}$ is dus het **spiegelbeeld** van die van $f$ in de lijn $y = x$.
+
+Hieronder zie je $2^x$ en zijn inverse $\\log_2 x$, gespiegeld in de stippellijn $y = x$.`,
+      widget: { type: 'plot', props: { fns: ['2^x', 'log2(x)', 'x'], x: [-4, 6], y: [-4, 6], legend: ['2ˣ', 'log₂ x', 'y = x'] } },
+    },
+    {
+      kind: 'learn',
+      title: 'Nulpunten',
+      body: `Waar snijdt een grafiek de $x$-as? Daar is $f(x) = 0$: dat heet een **nulpunt**.
+
+Neem $x^2 - 5x + 6$. Dat is hetzelfde als $(x - 2)(x - 3)$; reken maar na. Een product is alleen nul als een van de factoren nul is. Dus $x = 2$ of $x = 3$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is het grootste nulpunt van $(x + 1)(x - 4)$?',
+      mode: 'number',
+      answer: 4,
+      explain: '$x + 1 = 0$ geeft $x = -1$, en $x - 4 = 0$ geeft $x = 4$. Het grootste is $4$.',
+    },
+    {
+      kind: 'learn',
+      title: 'De abc-formule',
+      body: `Lukt ontbinden niet, dan geeft de **abc-formule** de nulpunten van $ax^2 + bx + c$:
 
 $$x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}.$$
 
-De **discriminant** $D = b^2 - 4ac$ vertelt hoeveel nulpunten er zijn: twee als $D > 0$, één als $D = 0$, geen (reële) als $D < 0$. Dat laatste geval leidt tot de complexe getallen.`,
-        },
-        {
-          kind: 'input',
-          question: 'Wat is het grootste nulpunt van $x^2 - 5x + 6$?',
-          mode: 'number',
-          answer: 3,
-          explain: '$x^2 - 5x + 6 = (x - 2)(x - 3)$, dus de nulpunten zijn $2$ en $3$.',
-        },
-        {
-          kind: 'code',
-          title: 'Functies als waarden',
-          body: 'In Python zijn functies gewone waarden: je kunt ze doorgeven en teruggeven. Schrijf `samenstellen(f, g)` die de functie $f \\circ g$ teruggeeft, en `herhaal(f, n)` die de functie teruggeeft die $f$ precies $n$ keer toepast.',
-          lang: 'python',
-          starter: `def samenstellen(f, g):
+Het stuk onder de wortel heet de **discriminant**: $D = b^2 - 4ac$. Is $D > 0$, dan zijn er twee nulpunten. Bij $D = 0$ één. Bij $D < 0$ geen: je kunt geen wortel trekken uit een negatief getal. Dat laatste geval leidt later tot de complexe getallen.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de discriminant van $x^2 + 2x + 5$?',
+      mode: 'number',
+      answer: -16,
+      explain: '$D = 2^2 - 4 \\cdot 1 \\cdot 5 = 4 - 20 = -16$. Negatief, dus de parabool raakt de $x$-as nergens: hij zweeft erboven.',
+    },
+    {
+      kind: 'code',
+      title: 'Functies als waarden',
+      body: 'In Python zijn functies gewone waarden: je kunt ze doorgeven en teruggeven. Schrijf `samenstellen(f, g)` die de functie $f \\circ g$ teruggeeft, en `herhaal(f, n)` die de functie teruggeeft die $f$ precies $n$ keer toepast.',
+      lang: 'python',
+      starter: `def samenstellen(f, g):
     return f
 
 def herhaal(f, n):
     return f
 `,
-          solution: `def samenstellen(f, g):
+      solution: `def samenstellen(f, g):
     return lambda x: f(g(x))
 
 def herhaal(f, n):
@@ -419,19 +707,29 @@ def herhaal(f, n):
         return x
     return h
 `,
-          tests: [
-            { name: 'f(g(3)) = 19', code: 'assert_equal(samenstellen(lambda x: 2 * x + 1, lambda x: x * x)(3), 19)' },
-            { name: 'volgorde doet ertoe', code: 'assert_equal(samenstellen(lambda x: x * x, lambda x: 2 * x + 1)(3), 49)' },
-            { name: 'tien keer verdubbelen', code: 'assert_equal(herhaal(lambda x: 2 * x, 10)(1), 1024)' },
-            { name: 'nul keer is de identiteit', code: 'assert_equal(herhaal(lambda x: x + 1, 0)(5), 5)' },
-            { name: 'naar √2 met Newton', code: 'stap = lambda x: (x + 2 / x) / 2\nassert abs(herhaal(stap, 6)(1.0) - 2 ** 0.5) < 1e-12' },
-          ],
-          hint: 'Een `lambda` maakt ter plekke een functie: `lambda x: f(g(x))`.',
-          explain: 'Functies die functies maken heten **hogere-ordefuncties**. Ze zijn de kern van functioneel programmeren, en het laatste voorbeeld — Newtons methode voor $\\sqrt2$ — verdubbelt bij elke stap het aantal correcte cijfers.',
-        },
+      tests: [
+        { name: 'f(g(3)) = 19', code: 'assert_equal(samenstellen(lambda x: 2 * x + 1, lambda x: x * x)(3), 19)' },
+        { name: 'volgorde doet ertoe', code: 'assert_equal(samenstellen(lambda x: x * x, lambda x: 2 * x + 1)(3), 49)' },
+        { name: 'tien keer verdubbelen', code: 'assert_equal(herhaal(lambda x: 2 * x, 10)(1), 1024)' },
+        { name: 'nul keer is de identiteit', code: 'assert_equal(herhaal(lambda x: x + 1, 0)(5), 5)' },
+        { name: 'naar √2 met Newton', code: 'stap = lambda x: (x + 2 / x) / 2\nassert abs(herhaal(stap, 6)(1.0) - 2 ** 0.5) < 1e-12' },
       ],
+      hint: 'Een `lambda` maakt ter plekke een functie: `lambda x: f(g(x))`. Voor `herhaal` kun je binnen de functie een nieuwe functie `h` definiëren met een `for`-lus, en `h` teruggeven.',
+      explain: 'Functies die functies maken heten **hogere-ordefuncties**. Het laatste voorbeeld is de methode van Newton voor $\\sqrt2$: elke stap verdubbelt ongeveer het aantal goede cijfers.',
     },
   ],
+};
+
+export const fundamenten: Course = {
+  id: 'fundamenten',
+  track: 'wiskunde',
+  title: 'Fundamenten',
+  tagline: 'Priemgetallen, breuken, machten en functies: het gereedschap voor al het andere.',
+  description: 'Elke cursus op Wiscode bouwt op een handvol ideeën: priemgetallen als bouwstenen van de gehele getallen, het verschil tussen rationale en irrationale getallen, machten en logaritmen, en functies als machines die getallen omzetten. Ook als je dit al kent: hier leer je het waarom, met bewijzen die je in één minuut kunt navertellen.',
+  level: 'basis',
+  art: 'numbers',
+  prereq: ['algebra'],
+  lessons: [priem, breuken, machten, functies],
   planned: [
     { title: 'Verzamelingen en afbeeldingen', summary: 'Injectief, surjectief en bijectief: wanneer twee verzamelingen even groot zijn.' },
   ],
