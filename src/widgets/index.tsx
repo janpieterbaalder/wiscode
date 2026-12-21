@@ -17,6 +17,7 @@ const groups: Record<Group, Loader> = {
   ml: () => import('./ml'),
   meetkunde: () => import('./meetkunde'),
   geld: () => import('./geld'),
+  cijfers: () => import('./cijfers'),
 };
 
 

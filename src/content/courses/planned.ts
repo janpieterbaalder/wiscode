@@ -135,26 +135,6 @@ export const planned: Course[] = [
   },
   // ---------- nieuw: wiskunde ----------
   {
-    id: 'cijfers',
-    track: 'wiskunde',
-    title: 'Cijfers kritisch lezen',
-    tagline: 'Gemiddelden, grafieken en onderzoeken: zo zie je wanneer cijfers misleiden.',
-    description: 'Nieuws, reclame en beleid staan vol getallen. Deze cursus leert je ze lezen zoals een statisticus: wat een gemiddelde wel en niet zegt, hoe een grafiek kan misleiden zonder één fout getal, waarom samenhang nog geen oorzaak is en hoe een goed onderzoek eruitziet. Je hebt geen formules nodig; je leert vooral de juiste vragen stellen.',
-    level: 'basis',
-    art: 'bars',
-    prereq: ['rekenen'],
-    lessons: [],
-    planned: [
-      { title: 'Gemiddelde en mediaan', summary: 'Waarom het gemiddelde inkomen hoger is dan wat de meeste mensen verdienen.' },
-      { title: 'Grafieken die misleiden', summary: 'Afgeknipte assen, uitgekozen periodes en plaatjes die te groot zijn.' },
-      { title: 'Relatief en absoluut risico', summary: '"Twee keer zo veel kans" klinkt eng, maar van hoeveel naar hoeveel?' },
-      { title: 'Samenhang en oorzaak', summary: 'IJsjes en verdrinkingen: de verborgen derde factor.' },
-      { title: 'De paradox van Simpson', summary: 'Een verband dat omdraait zodra je groepen samenvoegt.' },
-      { title: 'Steekproeven en toeval', summary: 'Wie je vraagt bepaalt wat je hoort, en hoe groot de foutmarge is.' },
-      { title: 'Goed onderzoek herkennen', summary: 'Controlegroepen, loting en waarom één studie weinig zegt.' },
-    ],
-  },
-  {
     id: 'muziek',
     track: 'wiskunde',
     title: 'Wiskunde van muziek',
