@@ -104,7 +104,7 @@ def assert_equal(actual, expected, msg=None):
             pass
     if not ok:
         raise AssertionError((msg + ': ' if msg else '') + 'verwacht ' + repr(expected) + ', maar kreeg ' + repr(actual))
-spec = json.load(open(sys.argv[1]))
+spec = json.load(open(sys.argv[1], encoding='utf-8'))
 g = {'__name__': '__main__', 'assert_equal': assert_equal}
 res = {'error': None, 'tests': []}
 old = sys.stdout
@@ -123,13 +123,16 @@ sys.stdout = old
 print(json.dumps(res))
 `;
 
+// Op Windows heet de interpreter meestal `python`; overschrijfbaar met PYTHON=...
+const PYTHON = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+
 const dir = mkdtempSync(join(tmpdir(), 'wiscode-'));
 writeFileSync(join(dir, 'harness.py'), PY_HARNESS);
 
 function runPy(code: string, step: CodeStep) {
   const f = join(dir, 'spec.json');
   writeFileSync(f, JSON.stringify({ code, tests: step.tests }));
-  const out = execFileSync('python3', [join(dir, 'harness.py'), f], { timeout: 20000 }).toString();
+  const out = execFileSync(PYTHON, [join(dir, 'harness.py'), f], { timeout: 20000 }).toString();
   return JSON.parse(out.trim().split('\n').pop()!) as { error: string | null; tests: (true | string)[] };
 }
 
