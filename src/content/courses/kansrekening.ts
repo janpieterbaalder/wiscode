@@ -615,6 +615,442 @@ def binomiaal(n, p):
   ],
 };
 
+const markov: Lesson = {
+  id: 'ka-markov',
+  title: 'Markovketens',
+  summary: 'Toevalswandelingen, stationaire verdelingen en PageRank.',
+  minutes: 14,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Het weer van morgen',
+      body: `Een eenvoudig weermodel: na een zonnige dag is het de volgende dag in $80\\%$ van de gevallen weer zonnig en in $20\\%$ regenachtig. Na een regendag is het $50/50$.
+
+Het weer van morgen hangt in dit model **alleen** af van het weer van vandaag, niet van eerdere dagen. Zo'n toevalsproces heet een **Markovketen**, naar de Russische wiskundige Andrej Markov, die ze rond 1906 begon te bestuderen.`,
+    },
+    {
+      kind: 'input',
+      question: 'Vandaag schijnt de zon. Hoe groot is de kans dat het **overmorgen** regent?',
+      mode: 'number',
+      answer: 0.26,
+      hint: 'Er zijn twee routes: zon, zon, regen en zon, regen, regen. Vermenigvuldig langs elke route en tel op.',
+      explain: '$0{,}8 \\cdot 0{,}2 + 0{,}2 \\cdot 0{,}5 = 0{,}16 + 0{,}10 = 0{,}26$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Lang laten lopen',
+      body: `Laat de keten in de figuur een tijd lopen. Het lopende aandeel zonnige dagen schommelt eerst, en komt dan steeds dichter bij één getal: het rode streepje.
+
+Schuif ook met de kansen. Het streepje verschuift mee.`,
+      widget: { type: 'markov', props: { mode0: 'weer' } },
+    },
+    {
+      kind: 'learn',
+      title: 'Evenwicht',
+      body: `Op den duur is het weer in **evenwicht**: van zon naar regen gaat even vaak als van regen naar zon. Noem het aandeel zonnige dagen $\\pi_z$ en het aandeel regendagen $\\pi_r$. Dan geldt
+
+$$\\pi_z \\cdot 0{,}2 = \\pi_r \\cdot 0{,}5.$$
+
+Samen met $\\pi_z + \\pi_r = 1$ volgt daaruit de **stationaire verdeling**.`,
+    },
+    {
+      kind: 'input',
+      question: 'Welk deel van de dagen is op den duur zonnig? Geef een kans in twee decimalen.',
+      mode: 'number',
+      answer: '5/7',
+      tolerance: 0.01,
+      hint: 'Uit de vergelijking volgt $\\pi_r = 0{,}4 \\, \\pi_z$. Vul in bij $\\pi_z + \\pi_r = 1$.',
+      explain: '$\\pi_z + 0{,}4\\pi_z = 1$, dus $\\pi_z = 1/1{,}4 = 5/7 \\approx 0{,}71$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Maakt het voor dat aandeel op den duur uit of je begint op een zonnige of een regenachtige dag?',
+      options: [
+        { text: 'Nee, de beginsituatie wordt vergeten', correct: true, why: 'Na een paar weken weet de keten niet meer waar ze begon. Dat geldt voor elke keten waarin je overal kunt komen en die geen vast ritme heeft.' },
+        { text: 'Ja, je blijft in de buurt van het begin', why: 'Laat de figuur lang lopen: het aandeel komt op hetzelfde uit, waar je ook begint.' },
+      ],
+      explain: 'Daarom kun je de stationaire verdeling zien als "waar de keten op den duur gemiddeld is".',
+    },
+    {
+      kind: 'learn',
+      title: 'PageRank',
+      body: `In 1998 bedachten Larry Page en Sergey Brin, de oprichters van Google, een manier om webpagina's te rangschikken. Stel je een surfer voor die op een willekeurige link klikt, en af en toe ($15\\%$ van de keren) naar een willekeurige pagina springt.
+
+Dat is een Markovketen. Het deel van de tijd dat de surfer op een pagina doorbrengt, is de **PageRank** van die pagina. Kies "Vier webpagina's" en laat de surfer lopen.`,
+      widget: { type: 'markov', props: { mode0: 'web' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Welke pagina heeft de hoogste PageRank?',
+      options: [
+        { text: 'C', correct: true, why: 'Drie pagina’s linken naar C. Ongeveer $39\\%$ van de tijd is de surfer daar.' },
+        { text: 'A', why: 'A komt dicht in de buurt (ongeveer $37\\%$), maar C is net hoger.' },
+        { text: 'D', why: 'Niemand linkt naar D. De surfer komt er alleen bij een willekeurige sprong: $15\\%$ gedeeld door $4$ pagina’s is ongeveer $4\\%$.' },
+      ],
+      explain: 'De evenwichtsverdeling is ongeveer A $0{,}37$, B $0{,}20$, C $0{,}39$ en D $0{,}04$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Naar A wijst maar één link, en toch is de PageRank van A bijna zo hoog als die van C. Hoe kan dat?',
+      options: [
+        { text: 'De ene link komt van C, de belangrijkste pagina, en C linkt nergens anders naar', correct: true, why: 'Bijna alles wat bij C binnenkomt, stroomt door naar A.' },
+        { text: 'A staat bovenaan in het alfabet', why: 'De namen doen er niet toe. Alleen de links tellen.' },
+        { text: 'A linkt zelf naar twee pagina’s', why: 'Uitgaande links geven juist weg. Het gaat om wat er binnenkomt, en van wie.' },
+      ],
+      explain: 'Dat is het idee van PageRank: een link van een belangrijke pagina telt zwaarder.',
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom springt de surfer af en toe naar een willekeurige pagina?',
+      options: [
+        { text: 'Anders kan de surfer vastlopen, en komt nooit op pagina’s waar geen link naartoe gaat', correct: true, why: 'Een pagina zonder uitgaande links, of een groepje pagina’s dat alleen naar elkaar linkt, zou de surfer anders voor altijd vasthouden.' },
+        { text: 'Om de berekening sneller te maken', why: 'Het gaat erom dat de keten een eerlijk evenwicht heeft, niet om snelheid.' },
+        { text: 'Omdat echte mensen nooit op links klikken', why: 'Echte mensen klikken wel, maar typen ook weleens zelf een adres in. Daar staat de sprong voor.' },
+      ],
+      explain: 'Met de sprong kun je overal komen, en dan bestaat er precies één stationaire verdeling.',
+    },
+    {
+      kind: 'code',
+      title: 'De stationaire verdeling uitrekenen',
+      body: 'Een verdeling `v` is een lijst kansen, één per toestand. `P[i][j]` is de kans om van `i` naar `j` te gaan. Na één stap is de kans op `j` gelijk aan de som van `v[i] * P[i][j]` over alle `i`. Die stap is gegeven. Schrijf `stationair(P, stappen)`: begin bij de gelijke verdeling en doe het gegeven aantal stappen.',
+      lang: 'python',
+      starter: `def stap(v, P):
+    n = len(v)
+    return [sum(v[i] * P[i][j] for i in range(n)) for j in range(n)]
+
+def stationair(P, stappen=200):
+    n = len(P)
+    v = [1 / n] * n
+    # herhaal hier de stap
+    return v
+
+weer = [[0.8, 0.2], [0.5, 0.5]]
+print(stationair(weer))
+`,
+      solution: `def stap(v, P):
+    n = len(v)
+    return [sum(v[i] * P[i][j] for i in range(n)) for j in range(n)]
+
+def stationair(P, stappen=200):
+    n = len(P)
+    v = [1 / n] * n
+    for k in range(stappen):
+        v = stap(v, P)
+    return v
+
+weer = [[0.8, 0.2], [0.5, 0.5]]
+print(stationair(weer))
+`,
+      tests: [
+        { name: 'één stap vanaf zon', code: 'assert_equal(stap([1, 0], weer), [0.8, 0.2])' },
+        { name: 'het weer: 5/7 zon', code: 'v = stationair(weer)\nassert abs(v[0] - 5 / 7) < 1e-9, v\nassert abs(v[1] - 2 / 7) < 1e-9, v' },
+        { name: 'drie toestanden in een kring', code: 'v = stationair([[0.5, 0.5, 0], [0, 0.5, 0.5], [0.5, 0, 0.5]])\nfor x in v:\n    assert abs(x - 1 / 3) < 1e-9, v' },
+        { name: 'een ongelijke keten', code: 'v = stationair([[0.9, 0.1], [0.3, 0.7]])\nassert abs(v[0] - 0.75) < 1e-9, v' },
+      ],
+      hint: 'Een `for`-lus over `range(stappen)` met daarin `v = stap(v, P)`.',
+      explain: 'Herhaald vermenigvuldigen heet de **machtsmethode**. Google deed in essentie dit, met een tabel van miljarden pagina’s.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- In een **Markovketen** hangt de volgende stap alleen af van de huidige toestand.
+- Kansen over meer stappen vind je door langs alle routes te vermenigvuldigen en op te tellen.
+- Op den duur raakt de keten in **evenwicht**: de stationaire verdeling, los van het begin.
+- **PageRank** is de stationaire verdeling van een surfer die links volgt en af en toe willekeurig springt.`,
+    },
+  ],
+};
+
+const schatten: Lesson = {
+  id: 'ka-schatten',
+  title: 'Schatten en betrouwbaarheidsintervallen',
+  summary: 'Hoe zeker is een peiling van 1000 mensen?',
+  minutes: 13,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Een peiling',
+      body: `Een bureau vraagt $1000$ willekeurige kiezers of ze op partij X stemmen. $400$ zeggen ja. De schatting is dus $\\hat p = 0{,}40$: het dakje betekent "geschat".
+
+Een ander bureau trekt andere mensen en vindt misschien $0{,}42$. Hoe ver kan de echte waarde $p$ van de schatting af liggen?`,
+    },
+    {
+      kind: 'learn',
+      title: 'De standaardfout',
+      body: `Elke ondervraagde is als een muntworp: $1$ (ja) met kans $p$, anders $0$. Zo'n worp heeft standaardafwijking $\\sqrt{p(1 - p)}$. Het gemiddelde van $n$ worpen heeft dan, zoals je eerder zag, standaardafwijking
+
+$$\\text{standaardfout} = \\sqrt{\\frac{p(1 - p)}{n}}.$$
+
+Dat is de typische afstand tussen de schatting en de echte waarde.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoe groot is de standaardfout bij $p = 0{,}5$ en $n = 100$?',
+      mode: 'number',
+      answer: 0.05,
+      explain: '$\\sqrt{0{,}25 / 100} = \\sqrt{0{,}0025} = 0{,}05$: zo’n $5$ procentpunt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Het interval',
+      body: `Bij veel ondervraagden is de schatting ongeveer normaal verdeeld rond $p$. Dan ligt in $95\\%$ van de peilingen de schatting binnen $1{,}96$ standaardfouten van $p$.
+
+Draai het om: het interval
+
+$$\\hat p \\pm 1{,}96 \\sqrt{\\frac{\\hat p(1 - \\hat p)}{n}}$$
+
+bevat in $95\\%$ van de peilingen de echte waarde. Dat heet een **95%-betrouwbaarheidsinterval**. Omdat je $p$ niet kent, vul je de schatting $\\hat p$ in.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de marge $1{,}96 \\sqrt{0{,}4 \\cdot 0{,}6 / 1000}$, in procentpunten? Geef één decimaal.',
+      mode: 'number',
+      answer: 3.0,
+      tolerance: 0.02,
+      unit: 'procentpunt',
+      explain: '$\\sqrt{0{,}00024} \\approx 0{,}0155$, en $1{,}96 \\cdot 0{,}0155 \\approx 0{,}030$. Het interval loopt van ongeveer $37\\%$ tot $43\\%$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Honderd peilingen',
+      body: `In de figuur kies je zelf de echte waarde. Laat telkens $20$ peilingen tegelijk doen. Elke lijn is een interval; rood zijn de intervallen die de echte waarde missen.
+
+Tel hoe vaak het misgaat.`,
+      widget: { type: 'intervallen', props: { p0: 0.4 } },
+    },
+    {
+      kind: 'choice',
+      question: 'Wat betekent "95% betrouwbaar"?',
+      options: [
+        { text: 'Als je de peiling heel vaak herhaalt, vangt ongeveer $95\\%$ van de intervallen de echte waarde', correct: true, why: 'Het gaat over de methode: zo vaak gaat het goed. Elk afzonderlijk interval zit er wel of niet naast.' },
+        { text: '$95\\%$ van de ondervraagden stemt binnen het interval', why: 'Het interval gaat over het aandeel kiezers van X, niet over individuele mensen.' },
+        { text: 'De peiling zit er hooguit $5$ procentpunt naast', why: 'De marge is hier zo’n $3$ procentpunt. En in $5\\%$ van de peilingen zit je er zelfs verder naast.' },
+      ],
+      explain: 'Eén op de twintig peilingen zit er dus gewoon naast, zonder dat iemand iets fout deed.',
+    },
+    {
+      kind: 'learn',
+      title: 'Vier keer zoveel mensen',
+      body: `In de standaardfout staat $n$ onder een wortel. Om de marge te halveren heb je dus **vier keer** zoveel mensen nodig.
+
+Bij $\\hat p = 0{,}5$ is de marge $1{,}96 \\cdot 0{,}5 / \\sqrt n \\approx 1/\\sqrt n$. Dat is de vuistregel uit de cursus over cijfers.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel mensen moet je ongeveer ondervragen voor een marge van $1$ procentpunt, bij $\\hat p = 0{,}5$?',
+      mode: 'number',
+      answer: 9604,
+      tolerance: 0.05,
+      hint: 'Los $1{,}96 \\cdot 0{,}5 / \\sqrt n = 0{,}01$ op naar $n$.',
+      explain: '$\\sqrt n = 98$, dus $n = 9604$: bijna tien keer zoveel als bij een gewone peiling.',
+    },
+    {
+      kind: 'choice',
+      question: 'Heb je voor een peiling in een land met $1{,}4$ miljard inwoners meer mensen nodig dan in Nederland, voor dezelfde marge?',
+      options: [
+        { text: 'Nee, de marge hangt af van het aantal ondervraagden, niet van het aantal inwoners', correct: true, why: 'In de formule staat alleen $n$. Zolang je een klein deel van de bevolking ondervraagt, maakt de grootte van het land niet uit.' },
+        { text: 'Ja, ongeveer tachtig keer zoveel', why: 'Een soeplepel uit een grote pan is net zo representatief als uit een kleine, mits je goed roert.' },
+      ],
+      explain: 'Goed roeren is hier het punt: de steekproef moet echt willekeurig zijn.',
+    },
+    {
+      kind: 'choice',
+      question: 'Een bureau peilt via een website waar iedereen zich kan aanmelden. Wat vangt het betrouwbaarheidsinterval dan **niet** op?',
+      options: [
+        { text: 'Dat de deelnemers anders kunnen zijn dan de kiezers in het algemeen', correct: true, why: 'Het interval rekent alleen met toevallige afwijkingen. Een scheve steekproef blijft scheef, hoe groot ook.' },
+        { text: 'Toevallige schommelingen door wie er toevallig meedoet', why: 'Juist die vangt het interval wel op.' },
+      ],
+      explain: 'Dit heet een **systematische fout**. Meer mensen ondervragen maakt het interval smaller, maar niet eerlijker.',
+    },
+    {
+      kind: 'code',
+      title: 'Een interval berekenen',
+      body: 'Schrijf `interval(ja, n)`: het 95%-betrouwbaarheidsinterval als paar `(laag, hoog)`, als `ja` van de `n` ondervraagden ja zeggen. Gebruik `math.sqrt`.',
+      lang: 'python',
+      starter: `import math
+
+def interval(ja, n):
+    p = ja / n
+    marge = 1.96 * p * (1 - p) / n
+    return (p - marge, p + marge)
+
+print(interval(400, 1000))
+`,
+      solution: `import math
+
+def interval(ja, n):
+    p = ja / n
+    marge = 1.96 * math.sqrt(p * (1 - p) / n)
+    return (p - marge, p + marge)
+
+print(interval(400, 1000))
+`,
+      tests: [
+        { name: '400 van de 1000', code: 'lo, hi = interval(400, 1000)\nassert abs(lo - 0.36964) < 1e-4 and abs(hi - 0.43036) < 1e-4, (lo, hi)' },
+        { name: '50 van de 100', code: 'lo, hi = interval(50, 100)\nassert abs(lo - 0.402) < 1e-9 and abs(hi - 0.598) < 1e-9, (lo, hi)' },
+        { name: 'vier keer zoveel mensen, half zo breed', code: 'a = interval(50, 100)\nb = interval(200, 400)\nassert abs((a[1] - a[0]) / (b[1] - b[0]) - 2) < 1e-9' },
+      ],
+      hint: 'De marge mist een wortel: `1.96 * math.sqrt(p * (1 - p) / n)`.',
+      explain: 'Bij heel kleine of heel grote aandelen, of weinig mensen, werkt deze formule minder goed. Dan gebruiken statistici verfijnde varianten.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Een schatting $\\hat p$ schommelt rond de echte waarde, met **standaardfout** $\\sqrt{p(1 - p)/n}$.
+- Het **95%-betrouwbaarheidsinterval** is $\\hat p \\pm 1{,}96$ standaardfouten. Eén op de twintig keer mist het de echte waarde.
+- Twee keer zo nauwkeurig kost vier keer zoveel mensen. De grootte van de bevolking doet er niet toe, een scheve steekproef wel.`,
+    },
+  ],
+};
+
+const toetsen: Lesson = {
+  id: 'ka-toetsen',
+  title: 'Hypothesetoetsen',
+  summary: 'p-waarden, en waarom $p < 0{,}05$ minder zegt dan je denkt.',
+  minutes: 14,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Is deze munt eerlijk?',
+      body: `Je gooit een munt $100$ keer en krijgt $60$ keer kop. Toeval, of is de munt scheef?
+
+Een **hypothesetoets** pakt dat zo aan. Je neemt eerst de saaiste verklaring aan, de **nulhypothese**: de munt is eerlijk. Daarna reken je uit hoe verrassend je uitkomst zou zijn als dat waar is.`,
+    },
+    {
+      kind: 'learn',
+      title: 'De p-waarde',
+      body: `De **p-waarde** is de kans dat je, als de nulhypothese klopt, een uitkomst krijgt die minstens zo extreem is als de jouwe. Bij $60$ keer kop zijn dat $60$ of meer, of $40$ of minder.
+
+In de figuur zijn dat de rode staafjes. Schuif met het aantal keer kop.`,
+      widget: { type: 'toets', props: { mode0: 'munt', n0: 100, k0: 60 } },
+    },
+    {
+      kind: 'input',
+      question: 'Lees af: hoe groot is de p-waarde bij $60$ keer kop uit $100$? Geef drie decimalen.',
+      mode: 'number',
+      answer: 0.057,
+      tolerance: 0.02,
+      explain: 'Ongeveer $0{,}057$. Bij een eerlijke munt krijg je in bijna $6\\%$ van de gevallen een uitkomst die minstens zo scheef is.',
+    },
+    {
+      kind: 'learn',
+      title: 'De grens van 0,05',
+      body: `Sinds de statisticus Ronald Fisher in 1925 een vuistregel voorstelde, noemen onderzoekers een resultaat **significant** als $p < 0{,}05$. Dan verwerpen ze de nulhypothese.
+
+$60$ keer kop geeft $p \\approx 0{,}057$: net niet significant. Bij $61$ keer kop is $p \\approx 0{,}035$: wel significant. Eén worp verschil.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Bij $61$ keer kop is $p \\approx 0{,}035$. Wat betekent dat?',
+      options: [
+        { text: 'Als de munt eerlijk is, krijg je in ongeveer $3{,}5\\%$ van de gevallen een uitkomst die minstens zo scheef is', correct: true, why: 'Precies de definitie: een kans over uitkomsten, uitgerekend alsof de munt eerlijk is.' },
+        { text: 'De kans dat de munt eerlijk is, is $3{,}5\\%$', why: 'Een heel gewone vergissing. De p-waarde rekent met een eerlijke munt; hij zegt niet hoe waarschijnlijk dat is. Daarvoor heb je Bayes nodig, en een kans vooraf.' },
+        { text: 'De munt valt in $3{,}5\\%$ van de worpen op kop', why: 'De munt valt in ongeveer $61\\%$ van de worpen op kop. De $3{,}5\\%$ is iets heel anders.' },
+      ],
+      explain: 'Bij een munt die je net uit je portemonnee haalt, is een eerlijke munt nog steeds verreweg het waarschijnlijkst, ook bij $p = 0{,}035$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Klein effect, grote steekproef',
+      body: `Een p-waarde zegt ook niet hoe **groot** een effect is. Met genoeg worpen wordt elk verschil significant, hoe klein ook.
+
+Bij $10\\,000$ worpen met een eerlijke munt is de standaardafwijking van het aantal kop $\\sqrt{10\\,000} / 2 = 50$. Een uitkomst ligt dan in $95\\%$ van de gevallen binnen $1{,}96 \\cdot 50$ van $5000$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Vanaf ongeveer hoeveel keer kop uit $10\\,000$ is het resultaat significant?',
+      mode: 'number',
+      answer: 5098,
+      tolerance: 0.0005,
+      explain: '$5000 + 1{,}96 \\cdot 50 = 5098$. Een munt die $51\\%$ van de keren kop geeft, is dus "significant scheef", terwijl je er in de praktijk niets van merkt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Twintig onderzoeken',
+      body: `Stel dat twintig onderzoekers elk een effect onderzoeken dat **niet bestaat**: twintig kleuren snoep, en of elke kleur puistjes veroorzaakt. Bij een effect dat niet bestaat, is elke p-waarde even waarschijnlijk. Een kleine dus ook.
+
+Kies "Twintig onderzoeken" en druk een paar keer op de knop.`,
+      widget: { type: 'toets', props: { mode0: 'veel' } },
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel van de twintig onderzoeken geven gemiddeld een significant resultaat?',
+      mode: 'number',
+      answer: 1,
+      explain: '$20 \\cdot 0{,}05 = 1$. Gemiddeld één kleur snoep "veroorzaakt" puistjes, puur door toeval.',
+    },
+    {
+      kind: 'input',
+      question: 'Hoe groot is de kans dat minstens één van de twintig significant is? Geef twee decimalen.',
+      mode: 'number',
+      answer: '1 - 0.95^20',
+      tolerance: 0.02,
+      hint: 'Reken eerst de kans uit dat er **geen enkele** significant is: $0{,}95^{20}$.',
+      explain: '$1 - 0{,}95^{20} \\approx 0{,}64$. En juist dat ene resultaat haalt de krant.',
+    },
+    {
+      kind: 'learn',
+      title: 'De replicatiecrisis',
+      body: `In 2015 herhaalde een groot project honderd gepubliceerde psychologische onderzoeken. Bijna alle oorspronkelijke studies hadden een significant resultaat; bij de herhaling was dat maar ruim een derde.
+
+Een deel van de verklaring: er wordt veel getoetst, en vooral significante resultaten worden gepubliceerd. Wie lang genoeg zoekt, vindt altijd wel ergens $p < 0{,}05$. Dat heet **p-hacking**.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Welke werkwijze maakt valse ontdekkingen juist **waarschijnlijker**?',
+      options: [
+        { text: 'Blijven analyseren, op steeds andere manieren, tot er iets significants uitkomt', correct: true, why: 'Elke extra toets is een nieuwe kans op toeval. Na twintig pogingen is de kans op een "vondst" al $64\\%$.' },
+        { text: 'Vooraf vastleggen welke toets je gaat doen', why: 'Dat heet **preregistratie**, en het beschermt juist tegen p-hacking.' },
+        { text: 'Een grotere steekproef nemen en ook de grootte van het effect melden', why: 'Dat maakt een onderzoek juist betrouwbaarder.' },
+      ],
+      explain: 'Een betrouwbaarheidsinterval voor de grootte van het effect zegt vaak meer dan één p-waarde.',
+    },
+    {
+      kind: 'code',
+      title: 'Een p-waarde uitrekenen',
+      body: 'Schrijf `p_waarde(kop, n)` voor een tweezijdige toets van een eerlijke munt. Tel de kansen op van alle uitkomsten $j$ die minstens zo ver van $n/2$ liggen als `kop`. De kans op precies $j$ keer kop is `math.comb(n, j) / 2 ** n`. De starter telt alleen de kant van `kop` zelf.',
+      lang: 'python',
+      starter: `import math
+
+def p_waarde(kop, n):
+    totaal = 0
+    for j in range(kop, n + 1):
+        totaal = totaal + math.comb(n, j) / 2 ** n
+    return totaal
+
+print(p_waarde(60, 100))
+`,
+      solution: `import math
+
+def p_waarde(kop, n):
+    afstand = abs(kop - n / 2)
+    totaal = 0
+    for j in range(n + 1):
+        if abs(j - n / 2) >= afstand:
+            totaal = totaal + math.comb(n, j) / 2 ** n
+    return totaal
+
+print(p_waarde(60, 100))
+`,
+      tests: [
+        { name: '60 uit 100', code: 'assert abs(p_waarde(60, 100) - 0.0569) < 1e-3, p_waarde(60, 100)' },
+        { name: '61 uit 100 is significant', code: 'assert p_waarde(61, 100) < 0.05, p_waarde(61, 100)' },
+        { name: 'beide kanten', code: 'assert abs(p_waarde(40, 100) - p_waarde(60, 100)) < 1e-12' },
+        { name: 'precies de helft', code: 'assert abs(p_waarde(50, 100) - 1) < 1e-12' },
+      ],
+      hint: 'Bereken eerst `afstand = abs(kop - n / 2)`. Loop dan over alle `j` van $0$ tot en met $n$ en tel mee als `abs(j - n / 2) >= afstand`.',
+      explain: 'Dit is de **binomiale toets**. Voor grote $n$ benaderen statistici de staafjes met de normale verdeling.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Een **hypothesetoets** neemt de nulhypothese aan en meet hoe verrassend de uitkomst dan is: de **p-waarde**.
+- $p < 0{,}05$ heet significant. Het is **niet** de kans dat de nulhypothese waar is, en het zegt niets over hoe groot een effect is.
+- Wie veel toetst, vindt door toeval altijd wel iets. Vooraf vastleggen wat je toetst, en effecten met intervallen melden, helpt daartegen.`,
+    },
+  ],
+};
+
 export const kansrekening: Course = {
   id: 'kansrekening',
   track: 'wiskunde',
@@ -624,10 +1060,5 @@ export const kansrekening: Course = {
   level: 'midden',
   art: 'galton',
   prereq: ['fundamenten'],
-  lessons: [tellen, bayes, verwachting, normaal],
-  planned: [
-    { title: 'Markovketens', summary: 'Toevalswandelingen, stationaire verdelingen en PageRank.' },
-    { title: 'Schatten en betrouwbaarheidsintervallen', summary: 'Hoe zeker is een peiling van 1000 mensen?' },
-    { title: 'Hypothesetoetsen', summary: 'p-waarden, en waarom $p < 0{,}05$ minder zegt dan je denkt.' },
-  ],
+  lessons: [tellen, bayes, verwachting, normaal, markov, schatten, toetsen],
 };
