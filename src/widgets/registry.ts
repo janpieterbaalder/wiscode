@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -84,4 +84,10 @@ export const WIDGETS: Record<string, [Group, string]> = {
   deelverzamelingen: ['oneindig', 'PowerSet'],
   cantor: ['oneindig', 'CantorGrid'],
   paradox: ['oneindig', 'Paradox'],
+  uitbetaling: ['spel', 'Payoff'],
+  ssp: ['spel', 'RockPaperScissors'],
+  strafschop: ['spel', 'Penalty'],
+  herhaald: ['spel', 'Repeated'],
+  veiling: ['spel', 'Auction'],
+  stemmen: ['spel', 'Voting'],
 };

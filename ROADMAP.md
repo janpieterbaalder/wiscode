@@ -15,7 +15,7 @@ Gepland binnen bestaande cursussen (ook zichtbaar in de app als "In ontwikkeling
 - **Algoritmen**: Dijkstra en A*, hashing, gretige algoritmen, stroomnetwerken
 - **Machine learning**: overfitting, CNN's, clustering en PCA
 
-Klaar in december 2026: Rekenen vanaf nul, Algebra vanaf nul, Meetkunde en goniometrie (zeven lessen), Rekenen met geld en groei (zes lessen), Cijfers kritisch lezen (zeven lessen), Wiskunde van muziek (zes lessen), Werken met data in Python (zes lessen), Logica, bewijs en grafen (vijf lessen), Oneindigheid (zes lessen), en de geplande lessen van lineaire algebra (veegmethode, basis, kleinste kwadraten, SVD) en analyse (integratietechnieken, toepassingen). Ook de elf oudere cursussen (Fundamenten t/m Machine learning) zijn herschreven in kleine stappen: één idee per stap, eerst een voorbeeld, dan de regel, en na elke uitleg een vraag.
+Klaar in december 2026: Rekenen vanaf nul, Algebra vanaf nul, Meetkunde en goniometrie (zeven lessen), Rekenen met geld en groei (zes lessen), Cijfers kritisch lezen (zeven lessen), Wiskunde van muziek (zes lessen), Werken met data in Python (zes lessen), Logica, bewijs en grafen (vijf lessen), Oneindigheid (zes lessen), Speltheorie en strategie (zes lessen), en de geplande lessen van lineaire algebra (veegmethode, basis, kleinste kwadraten, SVD) en analyse (integratietechnieken, toepassingen). Ook de elf oudere cursussen (Fundamenten t/m Machine learning) zijn herschreven in kleine stappen: één idee per stap, eerst een voorbeeld, dan de regel, en na elke uitleg een vraag.
 
 ### Nieuwe cursussen
 
@@ -23,7 +23,6 @@ Elke cursus staat met zijn geplande lessen in `src/content/courses/planned.ts`.
 
 Wiskunde:
 
-- **Speltheorie en strategie** — Nash, gemengde strategieën, veilingen, stemmen
 - **Topologie** — Euler-karakteristiek, Möbius, oppervlakken, knopen, vaste punten
 - **Informatie, compressie en foutcorrectie** — entropie, Huffman, controlegetallen, Hamming, Shannon
 - **Analyse in meer dimensies** — partiële afgeleiden, gradiënt, Lagrange, dubbele integralen, vectorvelden
