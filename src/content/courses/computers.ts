@@ -732,18 +732,575 @@ for x in range(16):
   ],
 };
 
+const geheugen: Lesson = {
+  id: 'co-geheugen',
+  title: 'Geheugen: flipflops en registers',
+  summary: 'Hoe een schakeling een bit onthoudt.',
+  minutes: 15,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Iets onthouden',
+      body: `De schakelingen uit de vorige les hebben geen geheugen: de uitgang hangt alleen af van wat er **nu** binnenkomt. Haal je de ingangen weg, dan is het antwoord ook weg.
+
+Een computer moet juist dingen onthouden: tussenantwoorden, de instructie waar hij is, alles wat in het geheugen staat. Daarvoor heb je een schakeling nodig waarvan de uitgang ook afhangt van wat er **eerder** gebeurde.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Een rondje terug',
+      body: `De truc is **terugkoppeling**: sluit de uitgang van een poort weer aan op een ingang. Neem twee NOR-poorten ("niet-of": alleen $1$ als beide ingangen $0$ zijn) en geef elk de uitgang van de ander.
+
+Is $Q = 1$, dan krijgt de onderste poort een $1$ binnen en geeft hij $0$. Die $0$ gaat terug naar de bovenste poort, die daardoor $1$ blijft geven. De schakeling houdt zichzelf in stand.
+
+Tik op $R$ en $S$, en zet ze daarna weer op $0$.`,
+      widget: { type: 'latch', props: { mode0: 'sr' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Je zet $S$ even op $1$ en daarna weer op $0$. $R$ blijft $0$. Wat is $Q$ nu?',
+      options: [
+        { text: '$1$', correct: true, why: 'Met $S = 1$ wordt $Q$ gelijk aan $1$, en de terugkoppeling houdt dat vast als $S$ weer $0$ is.' },
+        { text: '$0$', why: 'Dat zou gelden zonder geheugen. Hier onthoudt de lus de $1$.' },
+      ],
+      explain: 'Dat is een **SR-latch**: $S$ (set) zet hem op $1$, $R$ (reset) op $0$, en met beide op $0$ onthoudt hij wat hij was.',
+    },
+    {
+      kind: 'choice',
+      question: 'Wat is $Q$ na deze rij: eerst $S$ even $1$, dan $R$ even $1$, en daarna niets meer?',
+      options: [
+        { text: '$0$', correct: true, why: 'De reset kwam als laatste. Daarna onthoudt de latch die $0$.' },
+        { text: '$1$', why: 'Na de set kwam nog een reset, en die zette $Q$ terug op $0$.' },
+      ],
+      explain: 'De latch onthoudt alleen het laatste commando. Wat daarvoor kwam, is vergeten.',
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom mogen $S$ en $R$ niet tegelijk $1$ zijn?',
+      options: [
+        { text: 'Dan zijn $Q$ en "niet $Q$" allebei $0$, en wat er daarna gebeurt hangt af van welke poort net iets sneller is', correct: true, why: 'Laat je ze tegelijk los, dan ontstaat er een wedloop tussen de twee poorten. De uitkomst is onvoorspelbaar.' },
+        { text: 'Dan gaat de chip kapot', why: 'Er gaat niets kapot. Alleen is de toestand daarna niet te voorspellen.' },
+        { text: 'Dan wordt $Q$ gelijk aan $2$', why: 'Een draad is altijd $0$ of $1$. Probeer het in de figuur.' },
+      ],
+      explain: 'Een goede schakeling zorgt dat die toestand nooit kan voorkomen. Dat is precies wat de volgende versie doet.',
+    },
+    {
+      kind: 'learn',
+      title: 'De D-latch',
+      body: `Twee knoppen die nooit allebei aan mogen, is onhandig. Daarom maak je $S$ en $R$ uit één **data**-ingang $D$ en een schakelaar $C$:
+
+$$S = D \\text{ AND } C, \\qquad R = (\\text{NOT } D) \\text{ AND } C.$$
+
+Zolang $C = 1$, volgt $Q$ de ingang $D$. Is $C = 0$, dan zijn $S$ en $R$ allebei $0$ en onthoudt de latch. Ze kunnen nu nooit tegelijk $1$ zijn.`,
+      widget: { type: 'latch', props: { mode0: 'd' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Bij een D-latch is $C = 0$. Je zet $D$ van $0$ op $1$. Wat gebeurt er met $Q$?',
+      options: [
+        { text: 'Niets: $Q$ houdt zijn oude waarde', correct: true, why: 'Met $C = 0$ zijn $S$ en $R$ allebei $0$. De latch luistert even niet naar $D$.' },
+        { text: '$Q$ wordt $1$', why: 'Dat gebeurt pas als $C$ ook $1$ wordt.' },
+        { text: '$Q$ wordt $0$', why: '$Q$ verandert helemaal niet zolang $C = 0$.' },
+      ],
+      explain: 'Met $C$ bepaal je dus **wanneer** de latch iets nieuws opslaat.',
+    },
+    {
+      kind: 'learn',
+      title: 'De klok',
+      body: `In een processor bepaalt een **klok** dat moment: een signaal dat razendsnel wisselt tussen $0$ en $1$. Een **flipflop** is een geheugencel die $D$ alleen overneemt op het moment dat de klok van $0$ naar $1$ springt.
+
+Zo werken miljarden flipflops in een chip precies tegelijk, stap voor stap, in de maat van de klok. Bij $3$ GHz tikt de klok drie miljard keer per seconde.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel nanoseconden duurt één tik bij $3$ GHz? (Eén nanoseconde is $10^{-9}$ seconde.)',
+      mode: 'number',
+      answer: '1/3',
+      tolerance: 0.02,
+      explain: '$\\frac{1}{3 \\cdot 10^9}$ seconde is ongeveer $0{,}33$ nanoseconde. Zelfs licht komt in die tijd maar zo\'n $10$ centimeter ver.',
+    },
+    {
+      kind: 'learn',
+      title: 'Een register',
+      body: `Zet een paar flipflops naast elkaar met dezelfde klok, en je hebt een **register**: een cel die een heel getal onthoudt. Bij elke tik nemen ze allemaal tegelijk de bits van $D$ over.
+
+Zet hieronder de bits van $D$ en tik dan pas op de klok.`,
+      widget: { type: 'latch', props: { mode0: 'register' } },
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel verschillende getallen kan een register van $8$ flipflops onthouden?',
+      mode: 'number',
+      answer: 256,
+      explain: 'Elke flipflop is $0$ of $1$: $2^8 = 256$ mogelijkheden, de getallen $0$ tot en met $255$.',
+    },
+    {
+      kind: 'code',
+      title: 'Een latch nabootsen',
+      body: 'Schrijf `latch(s, r, q)`: de nieuwe $Q$ als je $S$ en $R$ instelt, vanuit de oude $Q$. Laat de terugkoppeling een paar keer rondgaan: `q = nor(r, niet_q)` en daarna `niet_q = nor(s, q)`.',
+      lang: 'python',
+      starter: `def nor(a, b):
+    return 1 - (a | b)
+
+def latch(s, r, q):
+    niet_q = 1 - q
+    # laat de terugkoppeling hier een paar keer rondgaan
+    return q
+`,
+      solution: `def nor(a, b):
+    return 1 - (a | b)
+
+def latch(s, r, q):
+    niet_q = 1 - q
+    for _ in range(4):
+        q = nor(r, niet_q)
+        niet_q = nor(s, q)
+    return q
+`,
+      tests: [
+        { name: 'set', code: 'assert_equal(latch(1, 0, 0), 1)' },
+        { name: 'reset', code: 'assert_equal(latch(0, 1, 1), 0)' },
+        { name: 'onthouden', code: 'assert_equal(latch(0, 0, 1), 1)\nassert_equal(latch(0, 0, 0), 0)' },
+        { name: 'een rij commando\'s', code: 'q = 0\nfor s, r in [(1, 0), (0, 0), (0, 0), (0, 1), (0, 0)]:\n    q = latch(s, r, q)\nassert_equal(q, 0)' },
+      ],
+      hint: 'Een `for _ in range(4):` met daarin de twee regels uit de opdracht.',
+      explain: 'In een echte chip gaat dat rondje vanzelf, in een fractie van een nanoseconde. Na twee keer rond is de lus al tot rust gekomen.',
+    },
+    {
+      kind: 'code',
+      title: 'Een teller',
+      body: 'Een register dat bij elke tik $1$ optelt, heet een **teller**. Schrijf `volgende(bits)`: de lijst bits (links het grootste) plus $1$. Gebruik halve optellers van rechts naar links, met een overdracht die begint bij $1$. Na $1111$ komt weer $0000$.',
+      lang: 'python',
+      starter: `def volgende(bits):
+    uit = bits[:]
+    overdracht = 1
+    return uit
+`,
+      solution: `def volgende(bits):
+    uit = bits[:]
+    overdracht = 1
+    for i in range(len(bits) - 1, -1, -1):
+        uit[i] = bits[i] ^ overdracht
+        overdracht = bits[i] & overdracht
+    return uit
+`,
+      tests: [
+        { name: '0111 + 1 = 1000', code: 'assert_equal(volgende([0, 1, 1, 1]), [1, 0, 0, 0])' },
+        { name: '1111 + 1 = 0000', code: 'assert_equal(volgende([1, 1, 1, 1]), [0, 0, 0, 0])' },
+        { name: 'elf tikken vanaf 0', code: 'b = [0, 0, 0, 0]\nfor _ in range(11):\n    b = volgende(b)\nassert_equal(b, [1, 0, 1, 1])' },
+      ],
+      hint: 'Loop met `range(len(bits) - 1, -1, -1)` van rechts naar links. De som is `bits[i] ^ overdracht`, de nieuwe overdracht `bits[i] & overdracht`.',
+      explain: 'Na $1111$ "loopt de teller over" naar $0000$: de laatste overdracht past nergens meer in. Hetzelfde gebeurt met de getallen uit de les over negatieve getallen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Van register tot werkgeheugen',
+      body: `Een processor heeft maar een handvol registers, maar die zijn razendsnel. Het **werkgeheugen** (RAM) bevat miljarden bits, en is anders gebouwd: elk bit is een piepkleine condensator met wel of geen lading.
+
+Die lading lekt weg. Daarom wordt het hele geheugen ongeveer elke $64$ milliseconden opnieuw gelezen en teruggeschreven. Zonder stroom lukt dat niet, en daarom is alles in het werkgeheugen weg als je de computer uitzet.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- **Terugkoppeling** geeft geheugen: twee NOR-poorten die elkaars uitgang krijgen, onthouden één bit. Dat is een **SR-latch**.
+- Een **D-latch** maakt $S$ en $R$ uit $D$ en $C$. Zo neemt hij $D$ alleen over als $C = 1$.
+- Een **flipflop** neemt $D$ over op de tik van de **klok**. Een rij flipflops met één klok is een **register**.`,
+    },
+  ],
+};
+
+const processor: Lesson = {
+  id: 'co-processor',
+  title: 'Een processor van binnen',
+  summary: 'Instructies, de ALU en de fetch-decode-execute-cyclus.',
+  minutes: 16,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Wat een processor eigenlijk doet',
+      body: `Een processor kan maar heel eenvoudige dingen: een getal in een register zetten, twee getallen optellen, kijken of iets nul is, naar een andere instructie springen. Maar hij doet er miljarden per seconde.
+
+Een **programma** is een lijst van zulke **instructies**, die in het geheugen staat. De processor werkt die lijst één voor één af.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Een mini-processor',
+      body: `Hieronder staat een mini-processor met drie registers, $A$, $B$ en $C$. Het speciale register **PC** (programmateller) onthoudt bij welke instructie hij is. Hij kent deze instructies:
+
+| instructie | betekenis |
+|---|---|
+| \`LOAD A 2\` | zet $2$ in $A$ |
+| \`ADD A B\` | tel $B$ op bij $A$ |
+| \`SUB A 1\` | trek $1$ af van $A$ |
+| \`JUMP 1\` | ga verder bij instructie $1$ |
+| \`JZ A 5\` | als $A$ nul is: ga naar $5$ |
+| \`OUT A\` | laat $A$ zien |
+| \`HALT\` | stop |
+
+Druk een paar keer op "Hele instructie".`,
+      widget: { type: 'cpu', props: { prog0: 'optellen' } },
+    },
+    {
+      kind: 'input',
+      question: 'Wat staat er in register $A$ na `LOAD A 2`, `LOAD B 3` en `ADD A B`?',
+      mode: 'number',
+      answer: 5,
+      explain: '$A$ wordt $2$, $B$ wordt $3$, en `ADD A B` telt $B$ op bij $A$: $2 + 3 = 5$. $B$ blijft $3$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Ophalen, ontcijferen, uitvoeren',
+      body: `Elke instructie gaat in drie fasen, steeds weer:
+
+1. **Ophalen** (*fetch*): lees de instructie op het adres in de PC, en zet de PC alvast één verder.
+2. **Ontcijferen** (*decode*): zoek uit welke bewerking het is en welke registers erbij horen.
+3. **Uitvoeren** (*execute*): doe het, en schrijf het resultaat weg.
+
+Druk nu op "Volgende fase" om ze één voor één te zien.`,
+      widget: { type: 'cpu', props: { prog0: 'optellen' } },
+    },
+    {
+      kind: 'order',
+      question: 'Zet de stappen voor één instructie in de goede volgorde.',
+      items: [
+        'Lees de instructie op het adres in de programmateller',
+        'Verhoog de programmateller met $1$',
+        'Ontcijfer welke bewerking het is',
+        'Voer de bewerking uit en sla het resultaat op',
+      ],
+      explain: 'Deze cyclus heet de **fetch-decode-execute-cyclus**. Een processor doet hem zolang hij aanstaat, op het ritme van de klok.',
+    },
+    {
+      kind: 'learn',
+      title: 'De ALU',
+      body: `Het rekenen gebeurt in de **ALU** (*arithmetic logic unit*). Die is gebouwd uit precies de schakelingen van eerder: volledige optellers naast elkaar, plus AND-, OR- en XOR-poorten voor bewerkingen met bits.
+
+Aftrekken heeft geen eigen schakeling nodig. Weet je nog uit de les over negatieve getallen? $A - B = A + (\\text{NOT } B) + 1$. De ALU draait alle bits van $B$ om en telt op, met een extra overdracht van $1$.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Hoe trekt de ALU $B$ af van $A$?',
+      options: [
+        { text: 'Hij telt $A$ op bij het two\'s complement van $B$', correct: true, why: 'Het two\'s complement van $B$ is $-B$. Dus $A + (-B) = A - B$, met dezelfde optellers.' },
+        { text: 'Met een aparte aftrekschakeling die van links naar rechts leent', why: 'Dat kan, maar het is niet nodig: optellen met het two\'s complement doet hetzelfde.' },
+        { text: 'Hij telt $1$ af, $B$ keer', why: 'Dat zou veel te traag zijn bij grote getallen.' },
+      ],
+      explain: 'Dat is de echte reden dat computers two\'s complement gebruiken: optellen en aftrekken worden dezelfde schakeling.',
+    },
+    {
+      kind: 'learn',
+      title: 'Springen',
+      body: `Met \`JUMP\` en \`JZ\` kan het programma terugspringen of een stuk overslaan. Daarmee maak je lussen en beslissingen: de \`while\` en de \`if\` uit Python worden in de processor allemaal sprongen.
+
+Het programma "Aftellen" laat $5, 4, 3, 2, 1$ zien. Volg wat de PC doet bij \`JUMP 1\`.`,
+      widget: { type: 'cpu', props: { prog0: 'aftellen' } },
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel instructies voert de processor in totaal uit bij "Aftellen", de `HALT` meegeteld?',
+      mode: 'number',
+      answer: 21,
+      hint: 'Eén `LOAD`, dan rondes van `OUT`, `SUB`, `JZ` en `JUMP`. In de laatste ronde springt `JZ` naar `HALT`. Controleer met "Tot HALT" in de figuur.',
+      explain: '`LOAD` ($1$), vier volle rondes bij $A = 5, 4, 3, 2$ ($4 \\cdot 4 = 16$), bij $A = 1$ nog `OUT`, `SUB` en een `JZ` die springt ($3$), en `HALT` ($1$): samen $21$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Vermenigvuldigen zonder vermenigvuldiger',
+      body: `Veel oude processors, zoals de 6502 uit de Apple II en de Commodore 64, hadden geen instructie om te vermenigvuldigen. Je deed het met een lus: steeds optellen.
+
+Het programma "4 × 3" telt drie keer $4$ op bij $A$. Register $C$ telt af hoe vaak dat nog moet.`,
+      widget: { type: 'cpu', props: { prog0: 'keer' } },
+    },
+    {
+      kind: 'input',
+      question: 'Hoe vaak voert de processor in "4 × 3" de instructie `ADD A 4` uit?',
+      mode: 'number',
+      answer: 3,
+      explain: '$C$ begint bij $3$ en gaat na elke optelling $1$ omlaag. Bij $C = 0$ springt `JZ C 6` uit de lus, na drie keer optellen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Programma en gegevens in één geheugen',
+      body: `In een echte processor is elke instructie een getal: \`LOAD\` is bijvoorbeeld code $1$, \`ADD\` code $2$. Het programma staat dus als getallen in hetzelfde geheugen als de gegevens. John von Neumann beschreef dat ontwerp in $1945$, en vrijwel elke computer werkt nog zo.
+
+Een **compiler** vertaalt code als \`x = x + 1\` naar zulke instructies. Python doet iets vergelijkbaars, met een eigen lijst instructies voor een "virtuele" processor.`,
+    },
+    {
+      kind: 'code',
+      title: 'Zelf een processor bouwen',
+      body: 'Hieronder staat een processor in Python die `LOAD`, `ADD`, `OUT` en `HALT` al kent. Elke instructie is een tuple, zoals `("ADD", "A", 4)`. Voeg `SUB`, `JUMP` en `JZ` toe. Let op: bij een sprong verander je `pc`.',
+      lang: 'python',
+      starter: `def waarde(reg, x):
+    if isinstance(x, str):
+        return reg[x]
+    return x
+
+def voer_uit(programma):
+    reg = {"A": 0, "B": 0, "C": 0}
+    uitvoer = []
+    pc = 0
+    stappen = 0
+    while pc < len(programma) and stappen < 10000:
+        stappen += 1
+        op, *args = programma[pc]
+        pc += 1
+        if op == "LOAD":
+            reg[args[0]] = args[1]
+        elif op == "ADD":
+            reg[args[0]] += waarde(reg, args[1])
+        elif op == "OUT":
+            uitvoer.append(reg[args[0]])
+        elif op == "HALT":
+            break
+        # voeg hier SUB, JUMP en JZ toe
+    return uitvoer
+`,
+      solution: `def waarde(reg, x):
+    if isinstance(x, str):
+        return reg[x]
+    return x
+
+def voer_uit(programma):
+    reg = {"A": 0, "B": 0, "C": 0}
+    uitvoer = []
+    pc = 0
+    stappen = 0
+    while pc < len(programma) and stappen < 10000:
+        stappen += 1
+        op, *args = programma[pc]
+        pc += 1
+        if op == "LOAD":
+            reg[args[0]] = args[1]
+        elif op == "ADD":
+            reg[args[0]] += waarde(reg, args[1])
+        elif op == "OUT":
+            uitvoer.append(reg[args[0]])
+        elif op == "HALT":
+            break
+        elif op == "SUB":
+            reg[args[0]] -= waarde(reg, args[1])
+        elif op == "JUMP":
+            pc = args[0]
+        elif op == "JZ":
+            if reg[args[0]] == 0:
+                pc = args[1]
+    return uitvoer
+`,
+      tests: [
+        { name: '2 + 3', code: 'p = [("LOAD", "A", 2), ("LOAD", "B", 3), ("ADD", "A", "B"), ("OUT", "A"), ("HALT",)]\nassert_equal(voer_uit(p), [5])' },
+        { name: 'aftellen', code: 'p = [("LOAD", "A", 5), ("OUT", "A"), ("SUB", "A", 1), ("JZ", "A", 5), ("JUMP", 1), ("HALT",)]\nassert_equal(voer_uit(p), [5, 4, 3, 2, 1])' },
+        { name: '4 × 3', code: 'p = [("LOAD", "A", 0), ("LOAD", "C", 3), ("ADD", "A", 4), ("SUB", "C", 1), ("JZ", "C", 6), ("JUMP", 2), ("OUT", "A"), ("HALT",)]\nassert_equal(voer_uit(p), [12])' },
+      ],
+      hint: 'Drie extra `elif`s. `SUB` lijkt op `ADD` met `-=`. `JUMP` zet `pc = args[0]`. `JZ` doet dat alleen `if reg[args[0]] == 0`, met `args[1]`.',
+      explain: 'Een programma dat een processor nabootst heet een **emulator**. Zo draaien oude spelcomputers nu in je browser.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Een processor voert eenvoudige **instructies** uit, met **registers** als kladblok en de **programmateller** als bladwijzer.
+- Elke instructie doorloopt **ophalen, ontcijferen, uitvoeren**: de fetch-decode-execute-cyclus.
+- De **ALU** rekent met optellers en poorten; aftrekken is optellen met het two's complement.
+- **Sprongen** maken lussen en beslissingen mogelijk. Programma en gegevens staan samen in het geheugen.`,
+    },
+  ],
+};
+
+const unicode: Lesson = {
+  id: 'co-unicode',
+  title: 'Tekst en Unicode',
+  summary: 'Van ASCII tot UTF-8 en emoji.',
+  minutes: 15,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Letters zijn getallen',
+      body: `Een computer kan alleen getallen opslaan. Voor tekst spreek je dus af welk getal bij welk teken hoort. De bekendste afspraak is **ASCII**, uit $1963$: $128$ tekens, genummerd van $0$ tot en met $127$. Daar passen het Engelse alfabet, cijfers, leestekens en een paar besturingstekens in, zoals "nieuwe regel".
+
+In ASCII is \`A\` het getal $65$, \`B\` is $66$, enzovoort. In Python geeft \`ord("A")\` het getal $65$ en \`chr(65)\` weer \`"A"\`.`,
+    },
+    {
+      kind: 'input',
+      question: 'In ASCII is `A` gelijk aan $65$. Welk getal hoort bij `E`?',
+      mode: 'number',
+      answer: 69,
+      explain: '`E` is de vijfde letter: $65 + 4 = 69$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Hoofdletters en kleine letters',
+      body: `De kleine \`a\` is $97$, precies $32$ meer dan \`A\`. Dat geldt voor elke letter. En $32 = 2^5$: binair verschillen \`A\` en \`a\` in maar één bit.
+
+$$\\texttt{A} = 1000001_2, \\qquad \\texttt{a} = 1100001_2$$
+
+Zo konden oude computers met één bitbewerking van kleine naar hoofdletters gaan.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Wat is `chr(ord("g") - 32)`?',
+      options: [
+        { text: '`"G"`', correct: true, why: 'Trek $32$ af van een kleine letter en je krijgt dezelfde hoofdletter.' },
+        { text: '`"g"`', why: '`- 32` verandert de letter wel: van klein naar groot.' },
+        { text: '`"F"`', why: 'Je gaat niet één letter terug in het alfabet, maar van het kleine naar het grote alfabet.' },
+      ],
+      explain: 'Werkt alleen voor `a` tot en met `z`. Voor `é` of `ß` zijn de regels ingewikkelder, en daarom heeft Python `upper()`.',
+    },
+    {
+      kind: 'learn',
+      title: 'Te weinig plaats',
+      body: `In ASCII zit geen \`é\`, geen \`ë\`, geen \`€\`, geen Grieks, Arabisch of Chinees. Elk land bedacht daarom zijn eigen uitbreiding voor de getallen $128$ tot en met $255$, en die uitbreidingen spraken elkaar tegen.
+
+Lees je tekst met de verkeerde afspraak, dan krijg je wartaal. Een bekend voorbeeld: \`café\` dat verschijnt als \`cafÃ©\`.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Unicode: één lijst voor alles',
+      body: `**Unicode** (versie 1.0 in $1991$) geeft elk teken uit elk schrift een eigen nummer: een **code point**. Je schrijft het hexadecimaal met \`U+\` ervoor: \`A\` is \`U+0041\`, \`é\` is \`U+00E9\`, \`€\` is \`U+20AC\`.
+
+Er is ruimte voor $1\\,114\\,112$ code points, en ruim $150\\,000$ daarvan zijn in gebruik: letters, cijfers, wiskundige tekens, oude schriften en emoji.`,
+    },
+    {
+      kind: 'input',
+      question: '`é` is `U+00E9`. Wat is hexadecimaal $\\text{E9}$ in het tientallig stelsel?',
+      mode: 'number',
+      answer: 233,
+      hint: '$\\text{E} = 14$, dus $\\text{E9} = 14 \\cdot 16 + 9$.',
+      explain: '$14 \\cdot 16 + 9 = 233$. In Python: `ord("é")` is $233$.',
+    },
+    {
+      kind: 'learn',
+      title: 'UTF-8',
+      body: `Hoe sla je die getallen op? Overal $4$ bytes gebruiken kan, maar dan wordt Engelse tekst vier keer zo groot. **UTF-8** (Ken Thompson en Rob Pike, $1992$) gebruikt $1$ tot $4$ bytes:
+
+| code point | bytes |
+|---|---|
+| tot \`U+007F\` | \`0xxxxxxx\` |
+| tot \`U+07FF\` | \`110xxxxx 10xxxxxx\` |
+| tot \`U+FFFF\` | \`1110xxxx\` + 2 keer \`10xxxxxx\` |
+| daarboven | \`11110xxx\` + 3 keer \`10xxxxxx\` |
+
+De bits van het code point komen op de plaatsen van de \`x\`. ASCII-tekst blijft precies wat hij was: één byte per teken. Typ hieronder zelf iets.`,
+      widget: { type: 'utf8', props: { text0: 'café' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Hoeveel bytes heeft `€` (`U+20AC`) in UTF-8?',
+      options: [
+        { text: '$3$', correct: true, why: '`U+20AC` ligt tussen `U+0800` en `U+FFFF`, dus drie bytes: `11100010 10000010 10101100`.' },
+        { text: '$2$', why: 'Twee bytes is genoeg tot `U+07FF`. `U+20AC` is groter.' },
+        { text: '$1$', why: 'Eén byte is alleen voor ASCII, tot `U+007F`.' },
+      ],
+      explain: 'Kies `€` in de figuur om de drie bytes te zien.',
+    },
+    {
+      kind: 'choice',
+      question: 'Een byte begint met `10`. Wat weet je dan?',
+      options: [
+        { text: 'Het is een vervolgbyte: het eerste byte van dit teken staat eerder', correct: true, why: 'Alleen vervolgbytes beginnen met `10`. Een teken begint altijd met `0` of `11`.' },
+        { text: 'Het teken is $10$ bytes lang', why: 'Een teken heeft hoogstens $4$ bytes. Het aantal enen vooraan het eerste byte zegt hoeveel.' },
+        { text: 'Het is het getal $2$', why: 'De kopbits zijn geen getal: ze zeggen welke rol de byte heeft.' },
+      ],
+      explain: 'Daardoor kun je midden in een bestand altijd terugvinden waar een teken begint. Eén kapotte byte verpest maar één teken, niet de rest van de tekst.',
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel bytes is `café` in UTF-8?',
+      mode: 'number',
+      answer: 5,
+      explain: '`c`, `a` en `f` zijn ASCII: $1$ byte elk. `é` (`U+00E9`) heeft er $2$. Samen $5$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Emoji',
+      body: `Ook emoji zijn code points: 😀 is \`U+1F600\` en heeft $4$ bytes. Sommige emoji bestaan uit meerdere code points die samen één plaatje vormen. 👍🏽 is een duim (\`U+1F44D\`) plus een teken voor de huidskleur (\`U+1F3FD\`).
+
+Wat jij als één teken ziet, kan voor de computer dus uit meerdere code points bestaan. Kies 👍🏽 in de figuur.`,
+      widget: { type: 'utf8', props: { text0: '👍🏽' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Wat geeft `len("👍🏽")` in Python?',
+      options: [
+        { text: '$2$', correct: true, why: 'Python telt code points, en dit emoji bestaat uit twee code points.' },
+        { text: '$1$', why: 'Je ziet één plaatje, maar Python telt de code points: de duim en de huidskleur.' },
+        { text: '$8$', why: 'Dat is het aantal bytes in UTF-8. `len` op tekst telt code points, niet bytes.' },
+      ],
+      explain: 'Daarom is "hoeveel tekens heeft deze tekst?" lastiger dan het lijkt. Een tekst knippen midden in zo\'n emoji geeft een losse duim en een los kleurvlak.',
+    },
+    {
+      kind: 'code',
+      title: 'Hoofdletters zelf maken',
+      body: 'Schrijf `hoofdletters(tekst)` zonder `upper()`: zet elke letter van `a` tot en met `z` om naar de hoofdletter, met `ord` en `chr`. Andere tekens blijven zoals ze zijn.',
+      lang: 'python',
+      starter: `def hoofdletters(tekst):
+    uit = ""
+    for c in tekst:
+        uit += c
+    return uit
+`,
+      solution: `def hoofdletters(tekst):
+    uit = ""
+    for c in tekst:
+        if "a" <= c <= "z":
+            uit += chr(ord(c) - 32)
+        else:
+            uit += c
+    return uit
+`,
+      tests: [
+        { name: 'een woord', code: 'assert_equal(hoofdletters("hallo"), "HALLO")' },
+        { name: 'cijfers en leestekens blijven', code: 'assert_equal(hoofdletters("Wiskunde 101!"), "WISKUNDE 101!")' },
+        { name: 'é blijft é', code: 'assert_equal(hoofdletters("café"), "CAFé")' },
+      ],
+      hint: 'Controleer `if "a" <= c <= "z":` en voeg dan `chr(ord(c) - 32)` toe.',
+      explain: 'De `é` blijft staan, want die valt buiten `a` tot en met `z`. `"café".upper()` geeft wel `CAFÉ`: Python kent de regels voor alle schriften.',
+    },
+    {
+      kind: 'code',
+      title: 'Bytes tellen',
+      body: 'Schrijf `utf8_lengte(tekst)`: hoeveel bytes de tekst in UTF-8 kost, zonder `encode`. Tel per code point `ord(c)`: tot `0x7F` is het $1$ byte, tot `0x7FF` $2$, tot `0xFFFF` $3$, en daarboven $4$.',
+      lang: 'python',
+      starter: `def utf8_lengte(tekst):
+    return len(tekst)
+`,
+      solution: `def utf8_lengte(tekst):
+    n = 0
+    for c in tekst:
+        p = ord(c)
+        if p <= 0x7F:
+            n += 1
+        elif p <= 0x7FF:
+            n += 2
+        elif p <= 0xFFFF:
+            n += 3
+        else:
+            n += 4
+    return n
+`,
+      tests: [
+        { name: 'ASCII', code: 'assert_equal(utf8_lengte("hallo"), 5)' },
+        { name: 'café', code: 'assert_equal(utf8_lengte("café"), 5)' },
+        { name: 'Grieks, Japans en emoji', code: 'for t in ["Ελληνικά", "日本語", "😀", "👍🏽", "€ 5"]:\n    assert_equal(utf8_lengte(t), len(t.encode("utf-8")))' },
+      ],
+      hint: 'Een lus over de tekst met `p = ord(c)` en een rij `if`/`elif` voor de vier gevallen.',
+      explain: 'Grieks kost $2$ bytes per letter, Japans $3$. UTF-8 is zuinig voor talen met het Latijnse alfabet, en wordt nu door bijna alle websites gebruikt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Tekst is een rij getallen. **ASCII** had er $128$, genoeg voor Engels maar niet voor de rest van de wereld.
+- **Unicode** geeft elk teken een **code point**, zoals \`U+00E9\` voor \`é\`.
+- **UTF-8** schrijft een code point in $1$ tot $4$ bytes. De kopbits zeggen hoe lang een teken is, en ASCII blijft $1$ byte.
+- Wat jij als één teken ziet, kan uit meerdere code points bestaan.`,
+    },
+  ],
+};
+
 export const computers: Course = {
   id: 'computers',
   track: 'code',
   title: 'Hoe een computer rekent',
-  tagline: 'Bits, negatieve getallen, kommagetallen en logische poorten: van schakelaar tot optelmachine.',
-  description: 'Waarom geeft $0{,}1 + 0{,}2$ in bijna elke programmeertaal $0{,}30000000000000004$? Waarom sprong de YouTube-teller van Gangnam Style ooit bijna uit zijn voegen? In deze cursus daal je af naar de bodem van de computer: hoe getallen in bits worden opgeslagen, hoe negatieve en gebroken getallen werken, en hoe je met een handvol logische poorten een rekenmachine bouwt.',
+  tagline: 'Bits, getallen, poorten, geheugen en tekst: van schakelaar tot processor.',
+  description: 'Waarom geeft $0{,}1 + 0{,}2$ in bijna elke programmeertaal $0{,}30000000000000004$? Waarom sprong de YouTube-teller van Gangnam Style ooit bijna uit zijn voegen? In deze cursus daal je af naar de bodem van de computer: hoe getallen in bits worden opgeslagen, hoe negatieve en gebroken getallen werken, en hoe je met een handvol logische poorten een rekenmachine bouwt. Daarna maak je geheugen uit poorten, kijk je hoe een processor een programma afwerkt, en ontdek je hoe tekst en emoji als bytes worden opgeslagen.',
   level: 'basis',
   art: 'bits',
-  lessons: [binair, negatief, kommagetallen, poorten],
-  planned: [
-    { title: 'Geheugen: flipflops en registers', summary: 'Hoe een schakeling een bit onthoudt.' },
-    { title: 'Een processor van binnen', summary: 'Instructies, de ALU en de fetch-decode-execute-cyclus.' },
-    { title: 'Tekst en Unicode', summary: 'Van ASCII tot UTF-8 en emoji.' },
-  ],
+  lessons: [binair, negatief, kommagetallen, poorten, geheugen, processor, unicode],
 };

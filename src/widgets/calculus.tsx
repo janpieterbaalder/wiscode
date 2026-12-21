@@ -483,8 +483,8 @@ export function Heat({ mode0 = 'warmte', profile0 = 'blok' }: { mode0?: 'warmte'
       </div>
       <div className="controls">
         <Slider id="heat-t" label="tijd" value={t} min={0} max={tmax} step={tmax / 200} onChange={(v) => { setPlay(false); setT(v); }} show={fmt(t, 2)} />
-        {!reduce && <button onClick={() => { if (!play && t >= tmax) setT(0); setPlay(!play); }}>{play ? 'pauze' : 'afspelen'}</button>}
       </div>
+      {!reduce && <div className="seg"><button onClick={() => { if (!play && t >= tmax) setT(0); setPlay(!play); }}>{play ? 'Pauze' : 'Afspelen'}</button></div>}
       <Seg options={[{ v: 'blok', label: 'Blok' }, { v: 'getokkeld', label: 'Getokkeld' }]} value={prof} onChange={(v) => { setProf(v); setT(0); }} />
       <Seg options={[{ v: 'warmte', label: 'Warmte' }, { v: 'snaar', label: 'Snaar' }]} value={mode} onChange={(v) => { setMode(v); setT(0); setPlay(false); }} />
     </Frame>
