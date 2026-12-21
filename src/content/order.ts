@@ -2,11 +2,11 @@
 // moet hier staan (de catalogus weigert anders te bouwen).
 export const ORDER: string[] = [
   // wiskunde
-  'rekenen', 'algebra', 'meetkunde', 'geld', 'cijfers', 'muziek', 'fundamenten', 'discreet', 'analyse', 'lineaire-algebra', 'getaltheorie', 'kansrekening', 'complexe-getallen', 'reeksen',
+  'rekenen', 'algebra', 'meetkunde', 'geld', 'cijfers', 'muziek', 'fundamenten', 'discreet', 'oneindig', 'analyse', 'lineaire-algebra', 'getaltheorie', 'kansrekening', 'complexe-getallen', 'reeksen',
   // code
   'python', 'data', 'computers', 'algoritmen', 'ml',
   // in ontwikkeling: wiskunde
-  'oneindig', 'speltheorie', 'topologie', 'informatie',
+  'speltheorie', 'topologie', 'informatie',
   'meerdim', 'optimalisatie', 'dv', 'abstracte-algebra', 'reele-analyse',
   // in ontwikkeling: code
   'software', 'simulatie', 'graphics', 'netwerken', 'datastructuren', 'functioneel', 'interpreter',
