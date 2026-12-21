@@ -15,7 +15,7 @@ Gepland binnen bestaande cursussen (ook zichtbaar in de app als "In ontwikkeling
 - **Algoritmen**: Dijkstra en A*, hashing, gretige algoritmen, stroomnetwerken
 - **Machine learning**: overfitting, CNN's, clustering en PCA
 
-Klaar in december 2026: Rekenen vanaf nul, Algebra vanaf nul, Meetkunde en goniometrie (zeven lessen), Rekenen met geld en groei (zes lessen), Logica, bewijs en grafen (vijf lessen), en de geplande lessen van lineaire algebra (veegmethode, basis, kleinste kwadraten, SVD) en analyse (integratietechnieken, toepassingen). Ook de elf oudere cursussen (Fundamenten t/m Machine learning) zijn herschreven in kleine stappen: één idee per stap, eerst een voorbeeld, dan de regel, en na elke uitleg een vraag.
+Klaar in december 2026: Rekenen vanaf nul, Algebra vanaf nul, Meetkunde en goniometrie (zeven lessen), Rekenen met geld en groei (zes lessen), Cijfers kritisch lezen (zeven lessen), Logica, bewijs en grafen (vijf lessen), en de geplande lessen van lineaire algebra (veegmethode, basis, kleinste kwadraten, SVD) en analyse (integratietechnieken, toepassingen). Ook de elf oudere cursussen (Fundamenten t/m Machine learning) zijn herschreven in kleine stappen: één idee per stap, eerst een voorbeeld, dan de regel, en na elke uitleg een vraag.
 
 ### Nieuwe cursussen
 
@@ -23,7 +23,6 @@ Elke cursus staat met zijn geplande lessen in `src/content/courses/planned.ts`.
 
 Wiskunde:
 
-- **Cijfers kritisch lezen** (basis) — gemiddelden, misleidende grafieken, samenhang en oorzaak, Simpson
 - **Wiskunde van muziek** (basis) — trillingen, verhoudingen, stemmingen, boventonen
 - **Oneindigheid** — Hilbert, aftelbaarheid, het diagonaalbewijs, Gödel in vogelvlucht
 - **Speltheorie en strategie** — Nash, gemengde strategieën, veilingen, stemmen
