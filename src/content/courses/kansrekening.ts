@@ -372,7 +372,7 @@ Een rad geeft €$10$ met kans $\\tfrac14$, en anders niets. Dan is $E[X] = 10 \
       title: 'Verwachtingen optellen',
       body: `Wat is de verwachte som van twee dobbelstenen? Je kunt alle $36$ uitkomsten afgaan. Maar het kan veel sneller:
 
-$$E[X + Y] = E[X] + E[Y] = 3{,}5 + 3{,}5 = 7.$$
+$$\\begin{aligned} E[X + Y] &= E[X] + E[Y] \\\\ &= 3{,}5 + 3{,}5 = 7. \\end{aligned}$$
 
 Deze regel heet **lineariteit**. Hij geldt altijd, ook als $X$ en $Y$ van elkaar afhangen. Net zo is $E[cX] = c\\,E[X]$.`,
     },

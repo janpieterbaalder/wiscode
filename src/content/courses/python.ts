@@ -732,7 +732,7 @@ Python controleert de voorwaarde vóór elke ronde. Is ze onwaar, dan gaat hij v
       title: 'Het vermoeden van Collatz',
       body: `Neem een positief geheel getal. Is het even, halveer het. Is het oneven, neem $3n + 1$. Herhaal dat. Vanaf $6$:
 
-$$6 \\to 3 \\to 10 \\to 5 \\to 16 \\to 8 \\to 4 \\to 2 \\to 1$$
+$$\\begin{gathered} 6 \\to 3 \\to 10 \\to 5 \\to 16 \\\\ \\to 8 \\to 4 \\to 2 \\to 1 \\end{gathered}$$
 
 Iedereen die het probeert, komt uiteindelijk bij $1$ uit. Maar niemand heeft ooit bewezen dat dat voor **elk** getal zo is.`,
     },

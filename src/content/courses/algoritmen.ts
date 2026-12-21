@@ -687,7 +687,7 @@ Maar stel dat de munten $1$, $3$ en $4$ zijn, en je moet $6$ betalen. Gretig: $4
       title: 'Een tabel van klein naar groot',
       body: `Laat $M(b)$ het minimale aantal munten voor bedrag $b$ zijn. De **laatste** munt is een van de munten $c$. Daarvoor heb je bedrag $b - c$ al zo goed mogelijk betaald:
 
-$$M(0) = 0, \\qquad M(b) = 1 + \\min_{c \\leq b} M(b - c).$$
+$$\\begin{gathered} M(0) = 0, \\\\ M(b) = 1 + \\min_{c \\leq b} M(b - c). \\end{gathered}$$
 
 Vul de tabel van klein naar groot. Met munten $1, 3, 4$:
 
@@ -750,7 +750,7 @@ Vul de tabel van klein naar groot. Met munten $1, 3, 4$:
       title: 'De tabel voor bewerkingsafstand',
       body: `Laat $D(i, j)$ de afstand zijn tussen de eerste $i$ letters van $a$ en de eerste $j$ letters van $b$. Kijk naar de laatste letters. Je kunt $a_i$ verwijderen, $b_j$ invoegen, of $a_i$ vervangen door $b_j$ (gratis als ze al gelijk zijn):
 
-$$D(i, j) = \\min\\begin{cases} D(i - 1, j) + 1 \\\\ D(i, j - 1) + 1 \\\\ D(i - 1, j - 1) + [a_i \\neq b_j] \\end{cases}$$
+$$\\begin{aligned} &D(i, j) = \\\\ &\\quad \\min\\begin{cases} D(i - 1, j) + 1 \\\\ D(i, j - 1) + 1 \\\\ D(i - 1, j - 1) + [a_i \\neq b_j] \\end{cases} \\end{aligned}$$
 
 Hier is $[a_i \\neq b_j]$ gelijk aan $1$ als de letters verschillen, en $0$ als ze gelijk zijn.`,
     },

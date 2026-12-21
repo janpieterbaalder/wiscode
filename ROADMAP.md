@@ -15,7 +15,7 @@ Gepland binnen bestaande cursussen (ook zichtbaar in de app als "In ontwikkeling
 - **Algoritmen**: Dijkstra en A*, hashing, gretige algoritmen, stroomnetwerken
 - **Machine learning**: overfitting, CNN's, clustering en PCA
 
-Klaar in december 2026: Rekenen vanaf nul, Algebra vanaf nul, Logica, bewijs en grafen (vijf lessen), en de geplande lessen van lineaire algebra (veegmethode, basis, kleinste kwadraten, SVD) en analyse (integratietechnieken, toepassingen).
+Klaar in december 2026: Rekenen vanaf nul, Algebra vanaf nul, Logica, bewijs en grafen (vijf lessen), en de geplande lessen van lineaire algebra (veegmethode, basis, kleinste kwadraten, SVD) en analyse (integratietechnieken, toepassingen). Ook de elf oudere cursussen (Fundamenten t/m Machine learning) zijn herschreven in kleine stappen: één idee per stap, eerst een voorbeeld, dan de regel, en na elke uitleg een vraag.
 
 ### Nieuwe cursussen
 
@@ -47,10 +47,6 @@ Code:
 - Datastructuren · Functioneel programmeren · Bouw je eigen programmeertaal · Berekenbaarheid en P vs NP
 
 Verhuisd naar een eigen cursus: goniometrie (uit Fundamenten), logica en bewijzen (Fundamenten), entropie (Kansrekening), compressie (Computers) en attention (Machine learning).
-
-### Didactiek
-
-- De oudere lessen (Fundamenten t/m Machine learning) opsplitsen in kleinere stappen, zoals de nieuwe cursussen: één idee per stap, eerst een figuur of voorbeeld, dan pas de formule.
 
 ## Product
 

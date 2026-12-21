@@ -4,7 +4,7 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 
 ## Wat er in zit
 
-**14 cursussen met 76 lessen en 412 oefeningen** (en 24 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
+**14 cursussen met 77 lessen en 563 oefeningen** (en 24 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
 
 | Wiskunde | Code |
 |---|---|
@@ -19,7 +19,7 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 | Complexe getallen — Euler, Mandelbrot | |
 | Oneindige reeksen en Fourier — Taylor, Parseval, DFT | |
 
-Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (42 widgets), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (59) die in de browser draaien en automatisch getest worden.
+Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (42 widgets), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (65) die in de browser draaien en automatisch getest worden.
 
 Verder: herhaling met gespreide herhaling (Leitner), een Lab met code-speeltuin en functieplotter, zoeken, voortgang, reeksen en XP, licht/donker thema. Alles werkt zonder account; voortgang staat in `localStorage`.
 

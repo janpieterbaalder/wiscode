@@ -47,7 +47,7 @@ Dat geeft $\\text{ggd} = 2 \\cdot 3 = 6$.`,
       title: 'Het idee van Euclides',
       body: `Voor getallen van honderden cijfers, zoals in de cryptografie, zijn delerlijstjes en priemontbindingen hopeloos. Rond $300$ v.Chr. beschreef Euclides iets veel beters. Het idee: een gemene deler van $a$ en $b$ deelt ook hun **verschil** $a - b$. Dus
 
-$$\\text{ggd}(21, 9) = \\text{ggd}(12, 9) = \\text{ggd}(3, 9) = 3.$$
+$$\\begin{aligned} \\text{ggd}(21, 9) &= \\text{ggd}(12, 9) \\\\ &= \\text{ggd}(3, 9) = 3. \\end{aligned}$$
 
 Steeds het kleinste getal van het grootste aftrekken maakt de getallen snel kleiner.`,
     },
