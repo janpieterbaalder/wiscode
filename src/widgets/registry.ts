@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -124,4 +124,12 @@ export const WIDGETS: Record<string, [Group, string]> = {
   plakken: ['topo', 'Glue'],
   knoop: ['topo', 'Knot'],
   vastpunt: ['topo', 'FixedPoint'],
+  jaennee: ['info', 'Guess'],
+  entropie: ['info', 'Entropy'],
+  huffman: ['info', 'Huffman'],
+  golfblok: ['info', 'Lossy'],
+  controlecijfer: ['info', 'CheckDigit'],
+  kaartenrooster: ['info', 'ParityGrid'],
+  hamming: ['info', 'Hamming'],
+  ruiskanaal: ['info', 'Channel'],
 };

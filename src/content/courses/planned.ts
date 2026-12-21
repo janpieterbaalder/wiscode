@@ -135,26 +135,6 @@ export const planned: Course[] = [
   },
   // ---------- nieuw: wiskunde ----------
   {
-    id: 'informatie',
-    track: 'wiskunde',
-    title: 'Informatie, compressie en foutcorrectie',
-    tagline: 'Hoeveel informatie zit er in een bericht, en hoe krijg je het foutloos over?',
-    description: 'Claude Shannon legde in 1948 de basis voor het digitale tijdperk met één vraag: wat is informatie, en hoe meet je die? Je leert informatie tellen in bits, bestanden kleiner maken zonder iets te verliezen, en berichten zo versturen dat ze een kras of storing overleven: van barcodes en QR-codes tot ruimtesondes.',
-    level: 'midden',
-    art: 'hamming',
-    prereq: ['kansrekening', 'computers'],
-    lessons: [],
-    planned: [
-      { title: 'Informatie meten', summary: 'Twintig vragen en de bit: hoeveel ja-neevragen heb je nodig?' },
-      { title: 'Entropie', summary: 'Hoe verrassend is een bericht gemiddeld?' },
-      { title: 'Compressie zonder verlies', summary: 'Huffmancodes: korte codes voor tekens die vaak voorkomen.' },
-      { title: 'Compressie met verlies', summary: 'Wat JPEG en MP3 weglaten zonder dat je het merkt.' },
-      { title: 'Fouten opsporen', summary: 'Pariteitsbits, de elfproef en het controlegetal in je IBAN.' },
-      { title: 'Fouten herstellen', summary: 'Hammingcodes: een bericht dat zichzelf repareert.' },
-      { title: 'De grens van Shannon', summary: 'Hoe snel je hooguit betrouwbaar kunt communiceren over een kanaal met ruis.' },
-    ],
-  },
-  {
     id: 'meerdim',
     track: 'wiskunde',
     title: 'Analyse in meer dimensies',
