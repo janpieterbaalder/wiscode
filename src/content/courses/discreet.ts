@@ -568,6 +568,160 @@ Elk **punt** precies één keer (een Hamiltonpad) lijkt erop, maar daarvoor kent
   ],
 };
 
+const bomen: Lesson = {
+  id: 'di-bomen',
+  title: 'Bomen en kleuringen',
+  summary: 'De vierkleurenstelling en wat een computer bewees.',
+  minutes: 13,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Bomen',
+      body: `Een **boom** is een graaf die samenhangt en geen **kring** heeft: je kunt nergens rondlopen en op je beginpunt terugkomen zonder een lijn twee keer te gebruiken.
+
+Je kent ze al: een stamboom, de mappen op je computer, het schema van een knock-outtoernooi.`,
+      widget: { type: 'kleuren', props: { graph0: 'boom', graphs: ['boom'] } },
+    },
+    {
+      kind: 'learn',
+      title: 'Tel de lijnen',
+      body: `De boom in de figuur heeft $9$ punten en $8$ lijnen. Dat is geen toeval. Begin met één punt en bouw de boom op door steeds een nieuw punt met één lijn vast te maken. Elke stap geeft precies één punt en één lijn erbij.
+
+Een boom met $n$ punten heeft dus altijd $n - 1$ lijnen.`,
+    },
+    {
+      kind: 'input',
+      question: 'Een boom heeft $10$ punten. Hoeveel lijnen heeft hij?',
+      mode: 'number',
+      answer: 9,
+      explain: '$n - 1 = 10 - 1 = 9$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Je trekt in een boom één extra lijn tussen twee punten die nog niet verbonden waren. Wat gebeurt er?',
+      options: [
+        { text: 'Er ontstaat een kring', correct: true, why: 'Tussen die twee punten liep al een pad. Met de nieuwe lijn erbij kun je rondlopen.' },
+        { text: 'Er gebeurt niets bijzonders: het blijft een boom', why: 'Een boom met $n$ punten heeft precies $n - 1$ lijnen. Met een lijn meer kan het geen boom meer zijn.' },
+        { text: 'De graaf valt in twee delen uiteen', why: 'Een lijn erbij kan niets losmaken. Een lijn weghalen uit een boom doet dat wel.' },
+      ],
+      explain: 'In een boom loopt tussen elk tweetal punten precies één pad. Daarom zijn bomen zo handig voor mappenstructuren en netwerken.',
+    },
+    {
+      kind: 'learn',
+      title: 'Kleuren',
+      body: `Geef elk punt een kleur, zo dat twee punten met een lijn ertussen nooit dezelfde kleur hebben. Hoeveel kleuren heb je minstens nodig?
+
+Dat klinkt als een spelletje, maar het is een echt planningsprobleem. Zet een punt voor elk examen en een lijn tussen twee examens die een leerling allebei moet maken. Een kleur is dan een tijdstip: examens met dezelfde kleur kunnen tegelijk.
+
+Probeer de boom te kleuren met zo weinig mogelijk kleuren.`,
+      widget: { type: 'kleuren', props: { graph0: 'boom', graphs: ['boom'] } },
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom kun je elke boom met twee kleuren kleuren?',
+      options: [
+        { text: 'Kleur de punten om en om, laag voor laag vanaf één punt', correct: true, why: 'Elke lijn verbindt een laag met de volgende. Omdat er geen kring is, kom je nooit een punt van de verkeerde kleur tegen.' },
+        { text: 'Omdat een boom weinig lijnen heeft', why: 'Een kring van drie heeft ook weinig lijnen, maar heeft drie kleuren nodig. Het gaat erom dat een boom geen kringen heeft.' },
+        { text: 'Dat kan niet altijd', why: 'Het kan altijd: begin ergens en wissel bij elke stap van kleur.' },
+      ],
+      explain: 'Een boom met minstens één lijn heeft precies twee kleuren nodig.',
+    },
+    {
+      kind: 'learn',
+      title: 'Een kring',
+      body: `Kies in de figuur "kring van vijf". Rondom wisselen lukt nu niet: na vijf stappen kom je terug bij het begin, en vijf is oneven.`,
+      widget: { type: 'kleuren', props: { graph0: 'kring', graphs: ['kring'] } },
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel kleuren heb je minstens nodig voor een kring van vijf punten?',
+      mode: 'number',
+      answer: 3,
+      explain: 'Met twee kleuren om en om lopen de laatste en de eerste dezelfde kleur. Met een derde kleur voor één punt lukt het wel.',
+    },
+    {
+      kind: 'learn',
+      title: 'Landkaarten',
+      body: `Een landkaart kun je ook als graaf zien: elk land is een punt, en twee landen die een grens delen krijgen een lijn. Buurlanden moeten op de kaart verschillende kleuren krijgen.
+
+In de figuur staan Nederland, België, Luxemburg, Duitsland en Frankrijk. België, Luxemburg, Duitsland en Frankrijk grenzen alle vier aan elkaar.`,
+      widget: { type: 'kleuren', props: { graph0: 'benelux', graphs: ['benelux'] } },
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel kleuren zijn minstens nodig voor deze vijf landen?',
+      mode: 'number',
+      answer: 4,
+      hint: 'Vier landen grenzen allemaal aan elkaar. Die moeten allemaal een andere kleur hebben.',
+      explain: 'België, Luxemburg, Duitsland en Frankrijk hebben elk een eigen kleur nodig. Nederland kan daarna de kleur van Frankrijk of Luxemburg krijgen.',
+    },
+    {
+      kind: 'learn',
+      title: 'De vierkleurenstelling',
+      body: `In 1852 merkte Francis Guthrie op dat hij de graafschappen van Engeland met vier kleuren kon kleuren. Zou dat bij **elke** landkaart lukken?
+
+Meer dan honderd jaar lang vond niemand een bewijs. In 1976 lukte het Kenneth Appel en Wolfgang Haken, met hulp van een computer. Ze lieten zien dat elke kaart terug te brengen is tot een van bijna tweeduizend gevallen, en lieten de computer die gevallen één voor één controleren.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Waarom was het bewijs van Appel en Haken omstreden?',
+      options: [
+        { text: 'Geen mens kon alle gevallen met de hand nalopen', correct: true, why: 'Wiskundigen moesten erop vertrouwen dat het programma klopte. Dat was nieuw.' },
+        { text: 'Er bleek later een kaart te bestaan met vijf kleuren', why: 'Zo’n kaart is nooit gevonden. Het bewijs is later zelfs volledig door een computer gecontroleerd.' },
+        { text: 'Het gold alleen voor Engeland', why: 'Het geldt voor elke kaart in het platte vlak, waarbij elk land één aaneengesloten stuk is.' },
+      ],
+      explain: 'In 2005 controleerde Georges Gonthier het hele bewijs met een programma dat elke redeneerstap nagaat. Sindsdien twijfelt bijna niemand meer.',
+    },
+    {
+      kind: 'code',
+      title: 'Gretig kleuren',
+      body: 'Een eenvoudige manier: loop de punten in een vaste volgorde af en geef elk punt de **laagste** kleur (0, 1, 2, …) die geen al gekleurde buur heeft. Schrijf `kleur(buren, volgorde)`, waarbij `buren` voor elk punt een lijst buren geeft. Geef een dictionary van punt naar kleur.',
+      lang: 'python',
+      starter: `def kleur(buren, volgorde):
+    kleuren = {}
+    for p in volgorde:
+        kleuren[p] = 0   # kijkt nog niet naar de buren
+    return kleuren
+
+kaart = {'NL': ['BE', 'DE'], 'BE': ['NL', 'DE', 'LU', 'FR'], 'DE': ['NL', 'BE', 'LU', 'FR'],
+         'LU': ['BE', 'DE', 'FR'], 'FR': ['BE', 'LU', 'DE']}
+print(kleur(kaart, ['NL', 'BE', 'DE', 'LU', 'FR']))
+`,
+      solution: `def kleur(buren, volgorde):
+    kleuren = {}
+    for p in volgorde:
+        bezet = set()
+        for q in buren[p]:
+            if q in kleuren:
+                bezet.add(kleuren[q])
+        k = 0
+        while k in bezet:
+            k = k + 1
+        kleuren[p] = k
+    return kleuren
+
+kaart = {'NL': ['BE', 'DE'], 'BE': ['NL', 'DE', 'LU', 'FR'], 'DE': ['NL', 'BE', 'LU', 'FR'],
+         'LU': ['BE', 'DE', 'FR'], 'FR': ['BE', 'LU', 'DE']}
+print(kleur(kaart, ['NL', 'BE', 'DE', 'LU', 'FR']))
+`,
+      tests: [
+        { name: 'een pad: om en om', code: "assert_equal(kleur({'a': ['b'], 'b': ['a', 'c'], 'c': ['b', 'd'], 'd': ['c']}, ['a', 'b', 'c', 'd']), {'a': 0, 'b': 1, 'c': 0, 'd': 1})" },
+        { name: 'een driehoek: drie kleuren', code: "assert_equal(kleur({'a': ['b', 'c'], 'b': ['a', 'c'], 'c': ['a', 'b']}, ['a', 'b', 'c']), {'a': 0, 'b': 1, 'c': 2})" },
+        { name: 'de kaart: geldig, vier kleuren', code: "k = kleur(kaart, ['NL', 'BE', 'DE', 'LU', 'FR'])\nfor p in kaart:\n    for q in kaart[p]:\n        assert k[p] != k[q], p + ' en ' + q + ' hebben dezelfde kleur'\nassert_equal(len(set(k.values())), 4)" },
+      ],
+      hint: 'Verzamel eerst in `bezet` de kleuren van buren die al een kleur hebben. Begin dan bij `k = 0` en verhoog `k` zolang `k in bezet`.',
+      explain: 'Gretig kleuren geeft altijd een geldige kleuring, maar niet altijd met zo weinig mogelijk kleuren: de volgorde maakt uit. De kleinste kleuring vinden is voor grote grafen erg moeilijk.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Een **boom** is samenhangend en heeft geen kringen. Met $n$ punten heeft hij $n - 1$ lijnen.
+- **Kleuren**: buren krijgen verschillende kleuren. Bomen hebben er twee nodig, een kring van vijf drie.
+- **Vierkleurenstelling** (1976): elke landkaart kan met vier kleuren, bewezen met hulp van een computer.`,
+    },
+  ],
+};
+
 export const discreet: Course = {
   id: 'discreet',
   track: 'wiskunde',
@@ -577,8 +731,5 @@ export const discreet: Course = {
   level: 'midden',
   art: 'logic',
   prereq: ['algebra'],
-  lessons: [uitspraken, kwantoren, inductie, duivenhok, grafen],
-  planned: [
-    { title: 'Bomen en kleuringen', summary: 'De vierkleurenstelling en wat een computer bewees.' },
-  ],
+  lessons: [uitspraken, kwantoren, inductie, duivenhok, grafen, bomen],
 };

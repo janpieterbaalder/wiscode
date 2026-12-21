@@ -633,6 +633,397 @@ Zo zie je dat punten vlak bij de rand pas heel laat ontsnappen.`,
   ],
 };
 
+const conform: Lesson = {
+  id: 'cx-conform',
+  title: 'Complexe functies en conforme afbeeldingen',
+  summary: 'Hoe $z \\mapsto z^2$ of $z \\mapsto 1/z$ het vlak vervormt.',
+  minutes: 13,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Een functie van het vlak',
+      body: `Een complexe functie stuurt elk punt $z$ van het vlak naar een punt $f(z)$. Een grafiek tekenen lukt niet: daarvoor heb je vier dimensies nodig, twee voor $z$ en twee voor $f(z)$.
+
+Daarom kijken we hoe de functie een **rooster** vervormt. Schuif van $0$ naar $1$ en zie het rooster bewegen. Begin met $i \\cdot z$.`,
+      widget: { type: 'conform', props: { fn0: 'i' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Wat doet $z \\mapsto i \\cdot z$ met het vlak?',
+      options: [
+        { text: 'Het draait alles een kwartslag tegen de klok in, om $0$', correct: true, why: 'Vermenigvuldigen met $i$ telt $90°$ bij de hoek op en laat de lengte gelijk.' },
+        { text: 'Het spiegelt alles in de reële as', why: 'Spiegelen doet $z \\mapsto \\bar z$. Kijk hoe het rooster in de figuur draait.' },
+        { text: 'Het schuift alles een stukje omhoog', why: 'Omhoog schuiven is $z \\mapsto z + i$: optellen, niet vermenigvuldigen.' },
+      ],
+      explain: 'Dat zag je al bij het vermenigvuldigen: lengtes vermenigvuldigen, hoeken tellen op.',
+    },
+    {
+      kind: 'learn',
+      title: 'Kwadrateren',
+      body: `Bij $z \\mapsto z^2$ wordt de lengte gekwadrateerd en de hoek verdubbeld. Het kwart van het vlak rechtsboven, met hoeken van $0°$ tot $90°$, wordt zo de hele bovenste helft, met hoeken van $0°$ tot $180°$.`,
+      widget: { type: 'conform', props: { fn0: 'kwadraat' } },
+    },
+    {
+      kind: 'input',
+      question: 'Waar komt $i$ terecht onder $z \\mapsto z^2$?',
+      mode: 'number',
+      answer: -1,
+      explain: '$i^2 = -1$. De hoek gaat van $90°$ naar $180°$.',
+    },
+    {
+      kind: 'input',
+      question: 'En $1 + i$?',
+      mode: 'text',
+      answer: ['2i', '0+2i'],
+      placeholder: 'bijvoorbeeld 3+4i',
+      hint: '$(1 + i)^2 = 1 + 2i + i^2$.',
+      explain: '$(1 + i)^2 = 1 + 2i - 1 = 2i$. Lengte $\\sqrt2$ wordt $2$, hoek $45°$ wordt $90°$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Hoeken blijven heel',
+      body: `Kijk naar het rode vakje. Het wordt groter en draait, maar de blauwe en rode lijnen blijven elkaar **loodrecht** snijden. Dat geldt overal in het rooster.
+
+Een afbeelding die hoeken bewaart, heet **conform**. Kleine vierkantjes blijven vierkantjes, al worden ze groter, kleiner of gedraaid. Elke complexe functie die je kunt differentiëren is conform, behalve op de plekken waar de afgeleide $0$ is.`,
+    },
+    {
+      kind: 'input',
+      question: 'De positieve reële as en de positieve imaginaire as maken in $0$ een hoek van $90°$. Hoe groot is de hoek tussen hun beelden onder $z^2$?',
+      mode: 'number',
+      answer: 180,
+      unit: '°',
+      explain: 'Hoeken vanuit $0$ verdubbelen. In $0$ is $z^2$ dus niet conform: daar is de afgeleide $2z = 0$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Omkeren',
+      body: `Bij $z \\mapsto 1/z$ wordt de lengte omgekeerd: $|1/z| = 1/|z|$. Wat dicht bij $0$ ligt, komt ver weg, en andersom. Rechte lijnen worden cirkels.`,
+      widget: { type: 'conform', props: { fn0: 'omgekeerd' } },
+    },
+    {
+      kind: 'input',
+      question: 'Waar komt $i$ terecht onder $z \\mapsto 1/z$?',
+      mode: 'text',
+      answer: ['-i', '0-i', '-1i'],
+      placeholder: 'bijvoorbeeld 2i',
+      hint: 'Welk getal geeft $1$ als je het met $i$ vermenigvuldigt?',
+      explain: '$i \\cdot (-i) = -i^2 = 1$, dus $1/i = -i$.',
+    },
+    {
+      kind: 'learn',
+      title: 'De e-macht',
+      body: `Uit de les over Euler weet je: $e^{x + iy} = e^x(\\cos y + i \\sin y)$. Het reële deel $x$ bepaalt de lengte $e^x$, het imaginaire deel $y$ de hoek. Horizontale lijnen worden daardoor stralen vanuit $0$, verticale lijnen worden cirkelbogen.`,
+      widget: { type: 'conform', props: { fn0: 'exp' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Een zeekaart in de projectie van Mercator is conform. Wat klopt daardoor op de kaart?',
+      options: [
+        { text: 'Hoeken: een vaste kompaskoers is een rechte lijn', correct: true, why: 'Daarom gebruiken zeevaarders de kaart al sinds de zestiende eeuw.' },
+        { text: 'Oppervlaktes: Groenland is zo groot als het echt is', why: 'Juist niet: Groenland lijkt op een Mercatorkaart even groot als Afrika, terwijl Afrika ruim tien keer zo groot is.' },
+        { text: 'Afstanden: elke centimeter is overal even veel kilometer', why: 'Dat kan geen platte kaart van een bol. Bij Mercator worden afstanden naar de polen toe steeds groter getekend.' },
+      ],
+      explain: 'Conform betekent: hoeken kloppen, en kleine vormen kloppen. Grote oppervlaktes kunnen flink vertekenen.',
+    },
+    {
+      kind: 'code',
+      title: 'Kwadrateren met de hand',
+      body: 'Python rekent met `complex`, maar het is goed om de formule zelf te kennen. Schrijf `kwadraat(a, b)` die het kwadraat van $a + bi$ teruggeeft als paar `(reëel deel, imaginair deel)`. Gebruik $(a + bi)^2 = a^2 - b^2 + 2abi$.',
+      lang: 'python',
+      starter: `def kwadraat(a, b):
+    return (a * a, b * b)
+
+print(kwadraat(1, 1))
+`,
+      solution: `def kwadraat(a, b):
+    return (a * a - b * b, 2 * a * b)
+
+print(kwadraat(1, 1))
+`,
+      tests: [
+        { name: 'i in het kwadraat', code: 'assert_equal(kwadraat(0, 1), (-1, 0))' },
+        { name: '1 + i', code: 'assert_equal(kwadraat(1, 1), (0, 2))' },
+        { name: '3 + 4i', code: 'assert_equal(kwadraat(3, 4), (-7, 24))' },
+        { name: 'klopt met Python', code: 'for a, b in [(2, -1), (-1.5, 0.5), (0.3, 0.7)]:\n    z = complex(a, b) ** 2\n    re, im = kwadraat(a, b)\n    assert abs(re - z.real) < 1e-9 and abs(im - z.imag) < 1e-9, (a, b)' },
+      ],
+      hint: 'Het reële deel is `a * a - b * b`, want $i^2 = -1$. Het imaginaire deel is `2 * a * b`.',
+      explain: 'Precies de rekenregel achter het verdubbelen van de hoek en het kwadrateren van de lengte.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Een complexe functie bekijk je via wat ze met een rooster doet.
+- $i \\cdot z$ draait, $z^2$ verdubbelt hoeken vanuit $0$, $1/z$ keert binnen en buiten om, $e^z$ maakt van lijnen stralen en cirkels.
+- **Conform**: hoeken blijven gelijk. Dat geldt voor complexe functies die je kunt differentiëren, behalve waar de afgeleide $0$ is.`,
+    },
+  ],
+};
+
+const julia: Lesson = {
+  id: 'cx-julia',
+  title: 'Juliaverzamelingen',
+  summary: 'Het zusje van Mandelbrot: vaste $c$, variabel startpunt.',
+  minutes: 12,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Andersom kijken',
+      body: `Bij de Mandelbrotverzameling begon je altijd bij $z_0 = 0$ en varieerde je $c$. Draai het nu om: **houd $c$ vast** en kies steeds een ander **startpunt** $z_0$. Herhaal weer $z \\mapsto z^2 + c$.
+
+De startpunten waarvan de reeks begrensd blijft, vormen de **gevulde Juliaverzameling** van $c$.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Het eenvoudigste geval',
+      body: `Bij $c = 0$ is de stap gewoon kwadrateren: $z \\mapsto z^2$. Een startpunt met $|z_0| < 1$ wordt steeds kleiner, een startpunt met $|z_0| > 1$ steeds groter.`,
+      widget: { type: 'julia', props: { c0: 'nul' } },
+    },
+    {
+      kind: 'input',
+      question: 'Bij $c = 0$ begin je bij $z_0 = 2$. Wat is $z_3$?',
+      mode: 'number',
+      answer: 256,
+      explain: '$2 \\to 4 \\to 16 \\to 256$. Deze reeks vliegt weg.',
+    },
+    {
+      kind: 'choice',
+      question: 'Welke startpunten blijven bij $c = 0$ begrensd?',
+      options: [
+        { text: 'Alle $z_0$ met $|z_0| \\leq 1$: de eenheidsschijf', correct: true, why: 'Lengtes worden gekwadrateerd: kleiner dan $1$ blijft klein, groter dan $1$ groeit.' },
+        { text: 'Alleen $z_0 = 0$', why: 'Ook $z_0 = 0{,}5$ blijft klein: $0{,}25$, $0{,}0625$, …' },
+        { text: 'Alle reële getallen', why: '$z_0 = 2$ is reëel, maar $2, 4, 16, \\ldots$ groeit zonder grens.' },
+      ],
+      explain: 'Bij $c = 0$ is de Juliaverzameling een gewone cirkel. Andere waarden van $c$ geven veel wildere vormen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Het konijn',
+      body: `Kies "konijn": $c \\approx -0{,}123 + 0{,}745i$. Deze vorm heet het konijn van Douady, naar de Franse wiskundige Adrien Douady. Probeer ook $c = -1$ en $c = i$, of schuif zelf met $c$.`,
+      widget: { type: 'julia', props: { c0: 'konijn' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Bij $c = -1$ begin je bij $z_0 = 0$. Wat doet de reeks?',
+      options: [
+        { text: 'Hij springt heen en weer tussen $0$ en $-1$', correct: true, why: '$0^2 - 1 = -1$ en $(-1)^2 - 1 = 0$. Begrensd dus.' },
+        { text: 'Hij vliegt weg', why: 'Reken het na: $0 \\to -1 \\to 0 \\to -1 \\to \\ldots$' },
+        { text: 'Hij gaat naar $1$', why: '$0^2 - 1 = -1$, niet $1$.' },
+      ],
+      explain: 'Dat $0$ begrensd blijft, betekent dat $c = -1$ in de Mandelbrotverzameling ligt.',
+    },
+    {
+      kind: 'learn',
+      title: 'Eén stuk of stof',
+      body: `In de jaren rond 1918, zonder computers, ontdekten de Franse wiskundigen Gaston Julia en Pierre Fatou iets verrassends. Wat er met het startpunt $0$ gebeurt, bepaalt de vorm van de hele Juliaverzameling:
+
+- blijft $0$ begrensd (dus $c$ ligt in de Mandelbrotverzameling), dan is de Juliaverzameling **één samenhangend stuk**;
+- vliegt $0$ weg, dan valt de Juliaverzameling uiteen in **stof**: oneindig veel losse punten.
+
+De Mandelbrotverzameling is dus een soort landkaart van alle Juliaverzamelingen. Kies "stof" in de figuur.`,
+      widget: { type: 'julia', props: { c0: 'stof' } },
+    },
+    {
+      kind: 'choice',
+      question: 'Bij $c = 0{,}3$ vliegt de reeks vanaf $0$ weg: $0$, $0{,}3$, $0{,}39$, … Hoe ziet de Juliaverzameling eruit?',
+      options: [
+        { text: 'Als stof: losse punten zonder samenhang', correct: true, why: '$0$ is niet begrensd, dus $c = 0{,}3$ ligt buiten de Mandelbrotverzameling.' },
+        { text: 'Als één samenhangend stuk', why: 'Dat geldt alleen als $0$ begrensd blijft.' },
+        { text: 'Als een gewone cirkel', why: 'Een cirkel krijg je bij $c = 0$.' },
+      ],
+      explain: 'Schuif in de figuur het reële deel van $c$ naar $0{,}3$ en het imaginaire deel naar $0$.',
+    },
+    {
+      kind: 'code',
+      title: 'Blijft het begrensd?',
+      body: 'Schrijf `begrensd(z0, c, stappen)`: `True` als de reeks $z_0, z_0^2 + c, \\ldots$ binnen dat aantal stappen nooit verder dan $2$ van $0$ komt, anders `False`. Gebruik `abs(z)` voor de afstand tot $0$.',
+      lang: 'python',
+      starter: `def begrensd(z0, c, stappen):
+    z = z0
+    for k in range(stappen):
+        if abs(z) > 2:
+            return False
+        z = z * z   # c vergeten
+    return abs(z) <= 2
+
+print(begrensd(0, 0.3, 100))
+`,
+      solution: `def begrensd(z0, c, stappen):
+    z = z0
+    for k in range(stappen):
+        if abs(z) > 2:
+            return False
+        z = z * z + c
+    return abs(z) <= 2
+
+print(begrensd(0, 0.3, 100))
+`,
+      tests: [
+        { name: 'c = 0, binnen de cirkel', code: 'assert_equal(begrensd(0.5, 0, 50), True)' },
+        { name: 'c = 0, buiten de cirkel', code: 'assert_equal(begrensd(2, 0, 50), False)' },
+        { name: 'c = −1, heen en weer', code: 'assert_equal(begrensd(0, -1, 100), True)' },
+        { name: 'c = 0,3 vliegt weg', code: 'assert_equal(begrensd(0, 0.3, 100), False)' },
+        { name: 'het konijn', code: 'assert_equal(begrensd(0, -0.123 + 0.745j, 200), True)' },
+      ],
+      hint: 'De stap is `z = z * z + c`.',
+      explain: 'Precies wat de figuur voor elk pixel doet, met maximaal $120$ stappen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- **Juliaverzameling**: vaste $c$, alle startpunten waarvan $z \\mapsto z^2 + c$ begrensd blijft.
+- Bij $c = 0$ is het de eenheidsschijf; andere $c$ geven fractals zoals het konijn.
+- Ligt $c$ in de Mandelbrotverzameling, dan is de Juliaverzameling één stuk; anders is het stof.`,
+    },
+  ],
+};
+
+const fasoren: Lesson = {
+  id: 'cx-fasoren',
+  title: 'Wisselstroom en fasoren',
+  summary: 'Complexe getallen in de elektrotechniek.',
+  minutes: 14,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Het stopcontact',
+      body: `De spanning in het stopcontact is geen vaste $230$ volt. Ze gaat op en neer als een golf, $50$ keer per seconde: **wisselspanning** van $50$ hertz.
+
+De $230$ volt is een soort gemiddelde. De top van de golf ligt hoger, bij $230 \\cdot \\sqrt2 \\approx 325$ volt.`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoeveel milliseconden duurt één volledige golf bij $50$ hertz?',
+      mode: 'number',
+      answer: 20,
+      unit: 'ms',
+      explain: '$1/50$ seconde $= 0{,}02$ s $= 20$ ms.',
+    },
+    {
+      kind: 'learn',
+      title: 'Een draaiende pijl',
+      body: `Teken een pijl die rondjes draait. De hoogte van de pijlpunt, uitgezet tegen de tijd, is precies een golf. In complexe getallen: de pijl is $U e^{i\\omega t}$, en de spanning is het reële deel daarvan:
+
+$$u(t) = U\\cos(\\omega t) = \\operatorname{Re}\\left(U e^{i\\omega t}\\right).$$
+
+Zo'n draaiende pijl heet een **fasor**.`,
+      widget: { type: 'fasor', props: { two0: false } },
+    },
+    {
+      kind: 'choice',
+      question: 'Hoe vaak draait de pijl rond bij het stopcontact?',
+      options: [
+        { text: '$50$ keer per seconde', correct: true, why: 'Eén rondje is één golf, en er zijn er $50$ per seconde.' },
+        { text: 'Eén keer per seconde', why: 'Dan zou het $1$ hertz zijn. Het net is $50$ hertz.' },
+        { text: '$230$ keer per seconde', why: '$230$ is de spanning in volt, niet het aantal rondjes.' },
+      ],
+      explain: 'Bij $50$ hertz is $\\omega = 2\\pi \\cdot 50 \\approx 314$ radialen per seconde.',
+    },
+    {
+      kind: 'learn',
+      title: 'Golven optellen',
+      body: `In een stroomkring tel je vaak twee spanningen op met dezelfde frequentie maar een verschillend **faseverschil**: de ene golf loopt wat achter op de andere. Met sinussen is dat lastig rekenwerk.
+
+Met fasoren is het eenvoudig: **tel de pijlen op**. Omdat beide pijlen even snel draaien, draait hun som mee als één stijve pijl. Kies "twee golven" en schuif met het faseverschil.`,
+      widget: { type: 'fasor', props: { two0: true } },
+    },
+    {
+      kind: 'input',
+      question: 'Twee golven met amplitude $1$ en faseverschil $0°$. Wat is de amplitude van de som?',
+      mode: 'number',
+      answer: 2,
+      explain: 'De pijlen wijzen dezelfde kant op: $1 + 1 = 2$.',
+    },
+    {
+      kind: 'input',
+      question: 'En bij een faseverschil van $180°$?',
+      mode: 'number',
+      answer: 0,
+      explain: 'De pijlen wijzen precies tegen elkaar in: ze heffen elkaar op. Zo werken koptelefoons met ruisonderdrukking.',
+    },
+    {
+      kind: 'input',
+      question: 'En bij $90°$? Geef twee decimalen.',
+      mode: 'number',
+      answer: '2^0.5',
+      tolerance: 0.005,
+      hint: 'Twee loodrechte pijlen van lengte $1$: gebruik Pythagoras.',
+      explain: '$\\sqrt{1^2 + 1^2} = \\sqrt2 \\approx 1{,}41$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Weerstand, spoel en condensator',
+      body: `In een gewone **weerstand** lopen stroom en spanning gelijk op. In een **spoel** loopt de stroom een kwart golf achter, in een **condensator** een kwart golf voor. Een kwart golf is $90°$: vermenigvuldigen met $i$ of $-i$.
+
+Daarom geven elektrotechnici elk onderdeel een complexe **impedantie** $Z$. De wet van Ohm wordt $U = Z \\cdot I$, met complexe getallen. Een weerstand van $3$ ohm in serie met een spoel van $4$ ohm geeft
+
+$$Z = 3 + 4i.$$`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoe groot is $|Z|$ voor $Z = 3 + 4i$, in ohm?',
+      mode: 'number',
+      answer: 5,
+      unit: 'Ω',
+      explain: '$|3 + 4i| = \\sqrt{9 + 16} = 5$.',
+    },
+    {
+      kind: 'input',
+      question: 'De spanning over deze schakeling heeft amplitude $10$ volt. Wat is de amplitude van de stroom, in ampère?',
+      mode: 'number',
+      answer: 2,
+      unit: 'A',
+      explain: '$|I| = |U| / |Z| = 10 / 5 = 2$ ampère.',
+    },
+    {
+      kind: 'learn',
+      title: 'Steinmetz',
+      body: `De Duits-Amerikaanse ingenieur Charles Steinmetz liet in 1893 zien hoe handig complexe getallen zijn voor wisselstroom. Differentiëren naar de tijd wordt vermenigvuldigen met $i\\omega$, golven optellen wordt pijlen optellen. Een rekentruc die niemand vertrouwde, werd zo gereedschap voor het hele elektriciteitsnet.`,
+    },
+    {
+      kind: 'code',
+      title: 'Fasoren optellen',
+      body: 'Een fasor is een paar `(amplitude, fase in graden)`. Schrijf `som(fasoren)` die de amplitude en fase van de som teruggeeft. `cmath.rect(r, hoek)` maakt een complex getal uit lengte en hoek in radialen; `abs` en `cmath.phase` gaan terug.',
+      lang: 'python',
+      starter: `import cmath, math
+
+def som(fasoren):
+    amplitude, fase = 0, 0
+    for a, f in fasoren:
+        amplitude = amplitude + a   # gewoon optellen klopt niet
+        fase = fase + f
+    return (amplitude, fase / len(fasoren))
+
+print(som([(1, 0), (1, 90)]))
+`,
+      solution: `import cmath, math
+
+def som(fasoren):
+    totaal = 0
+    for a, f in fasoren:
+        totaal = totaal + cmath.rect(a, math.radians(f))
+    return (abs(totaal), math.degrees(cmath.phase(totaal)))
+
+print(som([(1, 0), (1, 90)]))
+`,
+      tests: [
+        { name: 'in fase', code: 'a, f = som([(1, 0), (1, 0)])\nassert_equal(a, 2.0)\nassert abs(f) < 1e-9, f' },
+        { name: 'tegen elkaar in', code: 'a, f = som([(1, 0), (1, 180)])\nassert abs(a) < 1e-9, a' },
+        { name: 'kwart golf verschil', code: 'a, f = som([(1, 0), (1, 90)])\nassert abs(a - 2 ** 0.5) < 1e-9, a\nassert abs(f - 45) < 1e-9, f' },
+        { name: '3 en 4', code: 'a, f = som([(3, 0), (4, 90)])\nassert abs(a - 5) < 1e-9, a\nassert abs(f - 53.13010235415598) < 1e-6, f' },
+      ],
+      hint: 'Tel `cmath.rect(a, math.radians(f))` op voor elke fasor. Geef dan `abs(totaal)` en `math.degrees(cmath.phase(totaal))` terug.',
+      explain: 'Dit is hoe netbeheerders en ontwerpers van elektronica rekenen: alles als pijlen optellen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Samengevat',
+      body: `- Wisselspanning is een golf; die golf is de schaduw van een draaiende pijl, een **fasor**.
+- Golven met dezelfde frequentie tel je op door hun **pijlen** op te tellen.
+- Spoelen en condensatoren verschuiven de fase $90°$: vermenigvuldigen met $\\pm i$. Met de **impedantie** $Z$ wordt de wet van Ohm $U = Z \\cdot I$.`,
+    },
+  ],
+};
+
 export const complex: Course = {
   id: 'complexe-getallen',
   track: 'wiskunde',
@@ -642,10 +1033,5 @@ export const complex: Course = {
   level: 'gevorderd',
   art: 'spiral',
   prereq: ['fundamenten'],
-  lessons: [vlak, vermenigvuldigen, euler, wortels, mandelbrot],
-  planned: [
-    { title: 'Complexe functies en conforme afbeeldingen', summary: 'Hoe $z \\mapsto z^2$ of $z \\mapsto 1/z$ het vlak vervormt.' },
-    { title: 'Juliaverzamelingen', summary: 'Het zusje van Mandelbrot: vaste $c$, variabel startpunt.' },
-    { title: 'Wisselstroom en fasoren', summary: 'Complexe getallen in de elektrotechniek.' },
-  ],
+  lessons: [vlak, vermenigvuldigen, euler, wortels, mandelbrot, conform, julia, fasoren],
 };
