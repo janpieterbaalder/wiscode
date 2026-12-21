@@ -430,6 +430,5 @@ def binomiaal(n, p):
     { title: 'Markovketens', summary: 'Toevalswandelingen, stationaire verdelingen en PageRank.' },
     { title: 'Schatten en betrouwbaarheidsintervallen', summary: 'Hoe zeker is een peiling van 1000 mensen?' },
     { title: 'Hypothesetoetsen', summary: 'p-waarden, en waarom $p < 0{,}05$ minder zegt dan je denkt.' },
-    { title: 'Informatie en entropie', summary: 'Shannon: hoeveel bits zit er in een bericht?' },
   ],
 };

@@ -422,6 +422,5 @@ for x in range(16):
     { title: 'Geheugen: flipflops en registers', summary: 'Hoe een schakeling een bit onthoudt.' },
     { title: 'Een processor van binnen', summary: 'Instructies, de ALU en de fetch-decode-execute-cyclus.' },
     { title: 'Tekst en Unicode', summary: 'Van ASCII tot UTF-8 en emoji.' },
-    { title: 'Compressie', summary: 'Huffmancodes en waarom een zip-bestand kleiner is.' },
   ],
 };

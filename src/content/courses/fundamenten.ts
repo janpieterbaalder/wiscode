@@ -433,8 +433,6 @@ def herhaal(f, n):
     },
   ],
   planned: [
-    { title: 'Logica en bewijzen', summary: 'Implicaties, kwantoren, en bewijs uit het ongerijmde en met inductie.' },
-    { title: 'Verzamelingen en afbeeldingen', summary: 'Injectief, surjectief, en Cantors oneindigheden.' },
-    { title: 'Goniometrie', summary: 'Sinus, cosinus en de eenheidscirkel.' },
+    { title: 'Verzamelingen en afbeeldingen', summary: 'Injectief, surjectief en bijectief: wanneer twee verzamelingen even groot zijn.' },
   ],
 };
