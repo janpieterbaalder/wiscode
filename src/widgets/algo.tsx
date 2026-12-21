@@ -321,3 +321,333 @@ export function Maze({ algo0 = 'bfs' }: { algo0?: 'bfs' | 'dfs' }) {
     </Frame>
   );
 }
+
+// ---------- kortste paden: Dijkstra en A* ----------
+
+const DJ_POS: Record<string, [number, number]> = { A: [30, 110], B: [125, 40], C: [125, 180], D: [220, 40], E: [220, 180], F: [312, 110] };
+const DJ_EDGES: [string, string, number][] = [['A', 'B', 4], ['A', 'C', 2], ['C', 'B', 1], ['B', 'D', 5], ['C', 'E', 10], ['D', 'E', 3], ['D', 'F', 6], ['E', 'F', 2]];
+type DjFrame = { dist: Record<string, number>; prev: Record<string, string>; done: string[]; cur: string | null; queue: [string, number][]; note: string };
+
+function dijkstraFrames(): DjFrame[] {
+  const nodes = Object.keys(DJ_POS);
+  const dist: Record<string, number> = Object.fromEntries(nodes.map((n) => [n, Infinity]));
+  const prev: Record<string, string> = {};
+  dist.A = 0;
+  const done: string[] = [];
+  let queue: [string, number][] = [['A', 0]];
+  const frames: DjFrame[] = [{ dist: { ...dist }, prev: { ...prev }, done: [], cur: null, queue: [...queue], note: 'Begin: A heeft afstand 0, de rest nog ∞. A staat in de wachtrij.' }];
+  while (queue.length) {
+    queue.sort((a, b) => a[1] - b[1] || a[0].localeCompare(b[0]));
+    const [u] = queue.shift()!;
+    if (done.includes(u)) continue;
+    done.push(u);
+    const changed: string[] = [];
+    for (const [x, y, w] of DJ_EDGES) {
+      const v = x === u ? y : y === u ? x : null;
+      if (!v || done.includes(v)) continue;
+      if (dist[u] + w < dist[v]) { dist[v] = dist[u] + w; prev[v] = u; queue.push([v, dist[v]]); changed.push(`${v} → ${dist[v]}`); }
+    }
+    queue = queue.filter(([n, d]) => !done.includes(n) && d === dist[n]);
+    frames.push({ dist: { ...dist }, prev: { ...prev }, done: [...done], cur: u, queue: [...queue].sort((a, b) => a[1] - b[1]), note: `${u} heeft de kleinste afstand in de wachtrij (${dist[u]}), dus die ligt nu vast. ${changed.length ? 'Verbeterd: ' + changed.join(', ') + '.' : 'Geen buur wordt korter.'}` });
+  }
+  return frames;
+}
+
+const GRID_C = 15, GRID_R = 9;
+const GRID_WALLS = new Set<number>([2, 3, 4, 5, 6].map((y) => y * GRID_C + 7));
+function gridSearch(astar: boolean) {
+  const start = 4 * GRID_C, goal = 4 * GRID_C + 14;
+  const g = new Map<number, number>([[start, 0]]);
+  const parent = new Map<number, number>();
+  const done = new Set<number>();
+  const order: number[] = [];
+  const h = (id: number) => (astar ? Math.abs((id % GRID_C) - (goal % GRID_C)) + Math.abs(Math.floor(id / GRID_C) - Math.floor(goal / GRID_C)) : 0);
+  let pq: [number, number, number, number][] = [[h(start), h(start), 0, start]];
+  let cnt = 0;
+  while (pq.length) {
+    pq.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+    const [, , , u] = pq.shift()!;
+    if (done.has(u)) continue;
+    done.add(u); order.push(u);
+    if (u === goal) break;
+    const x = u % GRID_C, y = Math.floor(u / GRID_C);
+    for (const [dx, dy] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) {
+      const nx = x + dx, ny = y + dy, v = ny * GRID_C + nx;
+      if (nx < 0 || ny < 0 || nx >= GRID_C || ny >= GRID_R || GRID_WALLS.has(v)) continue;
+      const ng = g.get(u)! + 1;
+      if (!g.has(v) || ng < g.get(v)!) { g.set(v, ng); parent.set(v, u); pq.push([ng + h(v), h(v), ++cnt, v]); }
+    }
+  }
+  return { order, parent, start, goal };
+}
+
+/** Dijkstra stap voor stap in een gewogen graaf, en Dijkstra tegen A* in een rooster. */
+export function Dijkstra({ mode0 = 'graaf' }: { mode0?: 'graaf' | 'rooster' }) {
+  const [ref, w] = useWidth<HTMLDivElement>();
+  const [mode, setMode] = useState(mode0);
+  const [k, setK] = useState(0);
+  const [alg, setAlg] = useState<'dijkstra' | 'astar'>('dijkstra');
+  const [play, setPlay] = useState(false);
+  const frames = useMemo(dijkstraFrames, []);
+  const grid = useMemo(() => gridSearch(alg === 'astar'), [alg]);
+  const max = mode === 'graaf' ? frames.length - 1 : grid.order.length;
+  useInterval(() => setK((v) => { if (v >= max) { setPlay(false); return v; } return v + 1; }), play ? (mode === 'graaf' ? 900 : reduceMotion() ? 120 : 40) : null);
+  const reset = () => { setK(0); setPlay(false); };
+  const controls = (
+    <div className="seg">
+      <button onClick={() => setPlay((p) => !p)}>{play ? 'Pauze' : 'Afspelen'}</button>
+      <button onClick={() => setK((v) => Math.min(v + 1, max))}>Stap</button>
+      <button onClick={reset}>Opnieuw</button>
+    </div>
+  );
+  if (mode === 'rooster') {
+    const visited = new Set(grid.order.slice(0, k));
+    const path = new Set<number>();
+    if (k >= grid.order.length) { let c: number | undefined = grid.goal; while (c !== undefined) { path.add(c); c = grid.parent.get(c); } }
+    const s = (w - 8) / GRID_C;
+    return (
+      <Frame caption={alg === 'dijkstra' ? 'Dijkstra breidt in alle richtingen even ver uit, als een cirkel. Hij weet niet waar het doel ligt.' : 'A* kiest steeds het vakje met de kleinste afgelegde afstand plus geschatte rest. Zo zoekt hij gericht naar het doel.'}>
+        <div ref={ref}>
+          <svg className="fig" width={w} height={GRID_R * s + 8} role="img" aria-label={`${alg === 'dijkstra' ? 'Dijkstra' : 'A*'} in een rooster`}>
+            {Array.from({ length: GRID_C * GRID_R }, (_, id) => {
+              const x = 4 + (id % GRID_C) * s, y = 4 + Math.floor(id / GRID_C) * s;
+              const fill = GRID_WALLS.has(id) ? 'var(--ink)' : path.has(id) ? 'var(--red)' : visited.has(id) ? 'color-mix(in srgb, var(--blue) 30%, var(--paper))' : 'var(--paper)';
+              return <rect key={id} x={x + 1} y={y + 1} width={s - 2} height={s - 2} rx={3} fill={fill} stroke="var(--line)" strokeWidth={0.75} />;
+            })}
+            <text x={4 + s / 2} y={4 + 4.5 * s + 4} textAnchor="middle" style={{ fontWeight: 800, fill: path.size ? '#fff' : 'var(--ink)' }}>S</text>
+            <text x={4 + 14.5 * s} y={4 + 4.5 * s + 4} textAnchor="middle" style={{ fontWeight: 800, fill: path.size ? '#fff' : 'var(--ink)' }}>D</text>
+          </svg>
+        </div>
+        <div className="readout"><span>bekeken vakjes: <b>{Math.min(k, grid.order.length)}</b></span>{path.size > 0 && <span className="r">kortste pad: <b>{path.size - 1}</b> stappen</span>}</div>
+        {controls}
+        <Seg options={[{ v: 'dijkstra', label: 'Dijkstra' }, { v: 'astar', label: 'A*' }]} value={alg} onChange={(v) => { setAlg(v); reset(); }} />
+        <Seg options={[{ v: 'graaf', label: 'Graaf' }, { v: 'rooster', label: 'Rooster' }]} value={mode} onChange={(v) => { setMode(v); reset(); }} />
+      </Frame>
+    );
+  }
+  const f = frames[Math.min(k, frames.length - 1)];
+  const last = k >= frames.length - 1;
+  const onPath = new Set<string>();
+  if (last) { let c: string | undefined = 'F'; while (c && f.prev[c]) { onPath.add(`${f.prev[c]}${c}`); onPath.add(`${c}${f.prev[c]}`); c = f.prev[c]; } }
+  const tree = new Set(Object.entries(f.prev).flatMap(([v, u]) => [`${u}${v}`, `${v}${u}`]));
+  return (
+    <Frame caption="Het getal bij elke weg is de lengte. Bij elke knoop staat de kortste afstand vanaf A die tot nu toe bekend is. Blauw: ligt vast. Rood: wordt nu vastgelegd.">
+      <svg className="fig" viewBox="0 0 340 222" role="img" aria-label="Gewogen graaf met Dijkstra" style={{ maxHeight: 320 }}>
+        {DJ_EDGES.map(([a, b, wt]) => {
+          const [x1, y1] = DJ_POS[a], [x2, y2] = DJ_POS[b];
+          const hot = onPath.has(`${a}${b}`), inTree = tree.has(`${a}${b}`);
+          return (
+            <g key={a + b}>
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={hot ? 'var(--red)' : inTree ? 'var(--blue)' : 'var(--ink-3)'} strokeWidth={hot ? 4 : inTree ? 2.5 : 1.5} />
+              <rect x={(x1 + x2) / 2 - 11} y={(y1 + y2) / 2 - 10} width={22} height={20} rx={5} fill="var(--paper-2)" />
+              <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 + 5} textAnchor="middle" style={{ fontSize: 13, fontWeight: 700, fill: 'var(--ink-2)' }}>{wt}</text>
+            </g>
+          );
+        })}
+        {Object.entries(DJ_POS).map(([n, [x, y]]) => {
+          const isDone = f.done.includes(n), isCur = f.cur === n;
+          const ly = y < 60 ? y - 24 : y > 160 ? y + 34 : y - 26;
+          return (
+            <g key={n}>
+              <circle cx={x} cy={y} r={16} fill={isCur ? 'var(--red)' : isDone ? 'var(--blue)' : 'var(--paper)'} stroke="var(--ink)" strokeWidth={2} />
+              <text x={x} y={y + 5} textAnchor="middle" style={{ fontWeight: 800, fontSize: 14, fill: isCur || isDone ? '#fff' : 'var(--ink)' }}>{n}</text>
+              <text x={x} y={ly} textAnchor="middle" style={{ fontWeight: 800, fontSize: 14, fill: isCur ? 'var(--red)' : 'var(--ink)' }}>{Number.isFinite(f.dist[n]) ? f.dist[n] : '∞'}</text>
+            </g>
+          );
+        })}
+      </svg>
+      <div className="readout" style={{ display: 'grid', gap: 4 }} aria-live="polite">
+        <span>{last ? `Klaar. De kortste route van A naar F is ${f.dist.F} lang.` : f.note}</span>
+        <span>wachtrij: <b>{f.queue.length ? f.queue.map(([n, d]) => `${n} (${d})`).join(', ') : 'leeg'}</b></span>
+      </div>
+      {controls}
+      <Seg options={[{ v: 'graaf', label: 'Graaf' }, { v: 'rooster', label: 'Rooster' }]} value={mode} onChange={(v) => { setMode(v); reset(); }} />
+    </Frame>
+  );
+}
+
+// ---------- hashing ----------
+
+const HASH_WORDS = ['kat', 'tak', 'hond', 'vis', 'pot', 'top', 'melk', 'klem', 'muis', 'boom', 'huis', 'fiets', 'appel', 'peer', 'rest', 'ster'];
+const hashSom = (s: string) => Array.from(s).reduce((a, c) => a + c.codePointAt(0)!, 0);
+const hash31 = (s: string) => Array.from(s).reduce((a, c) => (a * 31 + c.codePointAt(0)!) % 1000000007, 0);
+
+/** Een hashtabel met laatjes: kies de hashfunctie en het aantal laatjes. */
+export function HashTable() {
+  const [words, setWords] = useState<string[]>(['kat', 'hond', 'vis']);
+  const [fn, setFn] = useState<'som' | 'beter'>('som');
+  const [m, setM] = useState(10);
+  const [txt, setTxt] = useState('');
+  const h = fn === 'som' ? hashSom : hash31;
+  const buckets: string[][] = Array.from({ length: m }, () => []);
+  for (const wd of words) buckets[h(wd) % m].push(wd);
+  const longest = Math.max(...buckets.map((b) => b.length));
+  const last = words[words.length - 1];
+  const add = (wd: string) => { const v = wd.trim().toLowerCase(); if (v && !words.includes(v)) setWords([...words, v]); };
+  const nextWord = HASH_WORDS.find((x) => !words.includes(x));
+  const explainLast = last ? (fn === 'som'
+    ? `${last}: ${Array.from(last).map((c) => c.codePointAt(0)).join(' + ')} = ${hashSom(last)} → laatje ${hashSom(last) % m}`
+    : `${last}: h = ${hash31(last)} → laatje ${hash31(last) % m}`) : '';
+  return (
+    <Frame caption={fn === 'som' ? 'Hashfunctie: tel de lettercodes op. Het laatje is de rest bij deling door het aantal laatjes.' : 'Betere hashfunctie: h = 31·h + lettercode, letter voor letter. Nu telt ook de volgorde van de letters.'}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 6, padding: 4 }}>
+        {buckets.map((b, i) => (
+          <div key={i} style={{ minHeight: 52, borderRadius: 8, padding: '3px 4px', background: b.length > 1 ? 'var(--red-fill)' : 'var(--paper)', boxShadow: 'inset 0 0 0 1.5px var(--line)' }}>
+            <div style={{ font: '700 11px var(--mono)', color: 'var(--ink-3)' }}>{i}</div>
+            {b.map((wd) => <div key={wd} style={{ font: '600 12px/1.35 var(--mono)', overflowWrap: 'anywhere', color: wd === last ? 'var(--red)' : 'var(--ink)' }}>{wd}</div>)}
+          </div>
+        ))}
+      </div>
+      <div className="readout" style={{ display: 'grid', gap: 4 }}>
+        {explainLast && <span>{explainLast}</span>}
+        <span>{words.length} sleutels in {m} laatjes · vullingsgraad <b>{(words.length / m).toFixed(2).replace('.', ',')}</b> · langste rij <b className={longest > 1 ? 'r' : undefined}>{longest}</b></span>
+      </div>
+      <div className="field" style={{ margin: '6px 4px 0' }}>
+        <label htmlFor="hash-in">Eigen woord</label>
+        <div style={{ display: 'flex', gap: 6 }}>
+          <input id="hash-in" className="input" value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { add(txt); setTxt(''); } }} autoComplete="off" spellCheck={false} />
+        </div>
+      </div>
+      <div className="seg">
+        <button onClick={() => { add(txt); setTxt(''); }} disabled={!txt.trim()}>Voeg toe</button>
+        <button onClick={() => nextWord && add(nextWord)} disabled={!nextWord}>{nextWord ? `+ ${nextWord}` : 'Alle woorden erin'}</button>
+        <button onClick={() => setWords([])}>Leeg</button>
+      </div>
+      <Seg options={[{ v: 'som', label: 'Som van letters' }, { v: 'beter', label: '31·h + letter' }]} value={fn} onChange={setFn} />
+      <Seg options={[10, 13, 29].map((v) => ({ v, label: `${v} laatjes` }))} value={m} onChange={setM} />
+    </Frame>
+  );
+}
+
+// ---------- minimale opspannende boom (Kruskal) ----------
+
+const MST_POS: [number, number][] = [[30, 60], [110, 25], [200, 40], [305, 30], [60, 175], [150, 120], [240, 150], [318, 178]];
+const MST_EDGES: [number, number, number][] = [[0, 1, 4], [0, 4, 6], [0, 5, 7], [1, 2, 5], [1, 5, 3], [2, 3, 6], [2, 5, 4], [2, 6, 5], [3, 6, 4], [3, 7, 8], [4, 5, 5], [5, 6, 6], [6, 7, 3]];
+
+/** Kruskal: neem de kanten van kort naar lang, behalve als ze een kringetje maken. */
+export function Kruskal() {
+  const [k, setK] = useState(0);
+  const sorted = useMemo(() => [...MST_EDGES].map((e, i) => ({ e, i })).sort((a, b) => a.e[2] - b.e[2] || a.i - b.i).map((x) => x.e), []);
+  const verdict = useMemo(() => {
+    const p = MST_POS.map((_, i) => i);
+    const find = (x: number): number => (p[x] === x ? x : (p[x] = find(p[x])));
+    return sorted.map(([a, b]) => { const ra = find(a), rb = find(b); if (ra === rb) return false; p[ra] = rb; return true; });
+  }, [sorted]);
+  const taken = sorted.filter((_, i) => i < k && verdict[i]);
+  const total = taken.reduce((s, e) => s + e[2], 0);
+  const cur = k < sorted.length ? sorted[k] : null;
+  const prevE = k > 0 ? sorted[k - 1] : null;
+  const prevOk = k > 0 ? verdict[k - 1] : null;
+  const done = taken.length === MST_POS.length - 1;
+  const state = (i: number) => (i >= k ? 'open' : verdict[i] ? 'in' : 'uit');
+  return (
+    <Frame caption="Acht dorpen en mogelijke kabels met hun lengte. Kruskal bekijkt de kabels van kort naar lang. Rood: aangelegd. Gestippeld: overgeslagen, want die zou een kringetje maken.">
+      <svg className="fig" viewBox="0 0 340 205" role="img" aria-label="Graaf met minimale opspannende boom" style={{ maxHeight: 300 }}>
+        {sorted.map(([a, b, wt], i) => {
+          const [x1, y1] = MST_POS[a], [x2, y2] = MST_POS[b];
+          const st = state(i), isCur = !done && cur && cur[0] === a && cur[1] === b;
+          return (
+            <g key={`${a}-${b}`}>
+              <line x1={x1} y1={y1} x2={x2} y2={y2} stroke={st === 'in' ? 'var(--red)' : isCur ? 'var(--blue)' : 'var(--ink-3)'} strokeWidth={st === 'in' ? 4 : isCur ? 3 : 1.5} strokeDasharray={st === 'uit' ? '4 4' : undefined} opacity={st === 'uit' ? 0.6 : 1} />
+              <rect x={(x1 + x2) / 2 - 9} y={(y1 + y2) / 2 - 9} width={18} height={18} rx={4} fill="var(--paper-2)" />
+              <text x={(x1 + x2) / 2} y={(y1 + y2) / 2 + 4.5} textAnchor="middle" style={{ fontSize: 12, fontWeight: 700, fill: isCur ? 'var(--blue)' : 'var(--ink-2)' }}>{wt}</text>
+            </g>
+          );
+        })}
+        {MST_POS.map(([x, y], i) => <g key={i}><circle cx={x} cy={y} r={12} fill="var(--paper)" stroke="var(--ink)" strokeWidth={2} /><text x={x} y={y + 4.5} textAnchor="middle" style={{ fontSize: 12, fontWeight: 800, fill: 'var(--ink)' }}>{i + 1}</text></g>)}
+      </svg>
+      <div className="readout" style={{ display: 'grid', gap: 4 }} aria-live="polite">
+        <span>{prevE ? `Kabel ${prevE[0] + 1}–${prevE[1] + 1} (${prevE[2]}): ${prevOk ? 'verbindt twee losse stukken, dus aanleggen.' : 'beide dorpen zijn al verbonden, dus overslaan.'}` : 'Druk op "Volgende kabel".'}</span>
+        <span>aangelegd: <b>{taken.length}</b> van de {MST_POS.length - 1} kabels · totale lengte <b className="r">{total}</b>{done ? ' · klaar' : ''}</span>
+      </div>
+      <div className="seg">
+        <button onClick={() => setK((v) => Math.min(v + 1, sorted.length))} disabled={k >= sorted.length}>Volgende kabel</button>
+        <button onClick={() => setK(sorted.length)}>Alles</button>
+        <button onClick={() => setK(0)}>Opnieuw</button>
+      </div>
+    </Frame>
+  );
+}
+
+// ---------- stroomnetwerken ----------
+
+const FL_POS: Record<string, [number, number]> = { s: [25, 110], a: [125, 40], b: [125, 180], c: [225, 40], d: [225, 180], t: [315, 110] };
+const FL_EDGES: [string, string, number][] = [['s', 'a', 9], ['s', 'b', 8], ['a', 'c', 6], ['a', 'd', 4], ['b', 'd', 7], ['c', 't', 8], ['d', 'c', 3], ['d', 't', 9]];
+type FlFrame = { flow: Record<string, number>; path: string[]; push: number; total: number; cut: string[] | null };
+
+function flowFrames(): FlFrame[] {
+  const rest: Record<string, Record<string, number>> = {};
+  for (const n of Object.keys(FL_POS)) rest[n] = {};
+  for (const [u, v, c] of FL_EDGES) { rest[u][v] = c; rest[v][u] = rest[v][u] ?? 0; }
+  const flow: Record<string, number> = Object.fromEntries(FL_EDGES.map(([u, v]) => [u + v, 0]));
+  const frames: FlFrame[] = [{ flow: { ...flow }, path: [], push: 0, total: 0, cut: null }];
+  let total = 0;
+  for (let guard = 0; guard < 50; guard++) {
+    const prev: Record<string, string | null> = { s: null };
+    const q = ['s'];
+    while (q.length && !('t' in prev)) {
+      const u = q.shift()!;
+      for (const [v, c] of Object.entries(rest[u])) if (c > 0 && !(v in prev)) { prev[v] = u; q.push(v); }
+    }
+    if (!('t' in prev)) {
+      return [...frames, { flow: { ...flow }, path: [], push: 0, total, cut: Object.keys(prev) }];
+    }
+    const path = ['t'];
+    let k = Infinity;
+    for (let v = 't'; prev[v] !== null; v = prev[v]!) { k = Math.min(k, rest[prev[v]!][v]); path.unshift(prev[v]!); }
+    for (let i = 0; i + 1 < path.length; i++) {
+      const u = path[i], v = path[i + 1];
+      rest[u][v] -= k; rest[v][u] += k;
+      if (u + v in flow) flow[u + v] += k; else flow[v + u] -= k;
+    }
+    total += k;
+    frames.push({ flow: { ...flow }, path, push: k, total, cut: null });
+  }
+  return frames;
+}
+
+/** Ford–Fulkerson (met BFS): steeds een pad met ruimte vinden en vol duwen; aan het eind de minimale snede. */
+export function FlowNet() {
+  const frames = useMemo(flowFrames, []);
+  const [k, setK] = useState(0);
+  const f = frames[k];
+  const onPath = new Set(f.path.slice(0, -1).map((u, i) => u + f.path[i + 1]));
+  const cutSet = f.cut ? new Set(f.cut) : null;
+  const isCut = (u: string, v: string) => !!cutSet && cutSet.has(u) && !cutSet.has(v);
+  return (
+    <Frame caption="Bij elke pijl: stroom / capaciteit. Van bron s naar put t. Elke stap zoekt een pad waar nog ruimte is en duwt er zoveel doorheen als het smalste stuk toelaat.">
+      <svg className="fig" viewBox="0 0 340 222" role="img" aria-label="Stroomnetwerk" style={{ maxHeight: 320 }}>
+        <defs>
+          <marker id="fl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke" /></marker>
+        </defs>
+        {FL_EDGES.map(([u, v, c]) => {
+          const [x1, y1] = FL_POS[u], [x2, y2] = FL_POS[v];
+          const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L;
+          const fl = f.flow[u + v], hot = onPath.has(u + v), cut = isCut(u, v);
+          const col = hot ? 'var(--red)' : cut ? 'var(--red)' : fl > 0 ? 'var(--blue)' : 'var(--ink-3)';
+          const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+          const lx = u === 'd' && v === 'c' ? mx + 22 : u === 'a' && v === 'd' ? mx - 18 : mx;
+          return (
+            <g key={u + v}>
+              <line x1={x1 + ux * 17} y1={y1 + uy * 17} x2={x2 - ux * 19} y2={y2 - uy * 19} stroke={col} strokeWidth={hot ? 4 : fl === c ? 3 : 2} strokeDasharray={cut ? '6 4' : undefined} markerEnd="url(#fl-arrow)" />
+              <rect x={lx - 17} y={my - 10} width={34} height={20} rx={5} fill="var(--paper-2)" />
+              <text x={lx} y={my + 5} textAnchor="middle" style={{ fontSize: 12.5, fontWeight: fl === c ? 800 : 600, fill: hot ? 'var(--red)' : 'var(--ink-2)' }}>{fl}/{c}</text>
+            </g>
+          );
+        })}
+        {Object.entries(FL_POS).map(([n, [x, y]]) => {
+          const side = cutSet ? cutSet.has(n) : null;
+          return <g key={n}><circle cx={x} cy={y} r={16} fill={side === true ? 'var(--blue)' : 'var(--paper)'} stroke="var(--ink)" strokeWidth={2} /><text x={x} y={y + 5} textAnchor="middle" style={{ fontWeight: 800, fontSize: 15, fill: side === true ? '#fff' : 'var(--ink)' }}>{n}</text></g>;
+        })}
+      </svg>
+      <div className="readout" style={{ display: 'grid', gap: 4 }} aria-live="polite">
+        <span>{f.cut ? `Geen pad met ruimte meer. Blauw: wat vanuit s nog bereikbaar is. De gestippelde pijlen vormen de minimale snede: samen ${FL_EDGES.filter(([u, v]) => isCut(u, v)).reduce((s, e) => s + e[2], 0)}.` : f.path.length ? `Pad ${f.path.join(' → ')}: het smalste stuk laat ${f.push} door.` : 'Nog niets stroomt. Druk op "Volgend pad".'}</span>
+        <span>totale stroom: <b className="r">{f.total}</b></span>
+      </div>
+      <div className="seg">
+        <button onClick={() => setK((v) => Math.min(v + 1, frames.length - 1))} disabled={k >= frames.length - 1}>Volgend pad</button>
+        <button onClick={() => setK(0)}>Opnieuw</button>
+      </div>
+    </Frame>
+  );
+}
