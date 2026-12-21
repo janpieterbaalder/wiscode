@@ -143,3 +143,246 @@ export function Gates({ mode0 = 'gate' }: { mode0?: 'gate' | 'adder' }) {
     </Frame>
   );
 }
+
+// ---------- geheugen: latch, flipflop, register ----------
+
+const nor = (a: number, b: number) => 1 - (a | b);
+function settle(s: number, r: number, q: number): [number, number] {
+  let qb = 1 - q;
+  for (let i = 0; i < 4; i++) { q = nor(r, qb); qb = nor(s, q); }
+  return [q, qb];
+}
+
+/** SR-latch van twee NOR-poorten, een D-latch en een 4-bitsregister met klok. */
+export function Latch({ mode0 = 'sr' }: { mode0?: 'sr' | 'd' | 'register' }) {
+  const [mode, setMode] = useState(mode0);
+  const [s, setS] = useState(0);
+  const [r, setR] = useState(0);
+  const [d, setD] = useState(1);
+  const [c, setC] = useState(0);
+  const [q, setQ] = useState(0);
+  const [dr, setDr] = useState([0, 1, 0, 1]);
+  const [qr, setQr] = useState([0, 0, 1, 1]);
+  const [ticks, setTicks] = useState(0);
+  const S = mode === 'd' ? d & c : s, R = mode === 'd' ? (1 - d) & c : r;
+  const [qq, qb] = settle(S, R, q);
+  const apply = (ns: number, nr: number) => setQ(settle(ns, nr, q)[0]);
+  const W = (v: number) => (v ? 'var(--red)' : 'var(--ink-3)');
+  const num = (bits: number[]) => bits.reduce((a, b) => 2 * a + b, 0);
+  const input = (label: string, v: number, y: number, onClick?: () => void) => (
+    <g style={{ cursor: onClick ? 'pointer' : 'default' }} onClick={onClick}>
+      <rect x="8" y={y} width="50" height="32" rx="8" fill={v ? 'var(--red)' : 'var(--paper)'} stroke="var(--ink)" strokeDasharray={onClick ? undefined : '3 3'} />
+      <text x="33" y={y + 21} textAnchor="middle" style={{ fill: v ? '#fff' : 'var(--ink)', fontWeight: 800, fontSize: 15 }}>{label}={v}</text>
+    </g>
+  );
+  const out = (cy: number, v: number) => <g><circle cx="300" cy={cy} r="18" fill={v ? 'var(--red)' : 'var(--paper)'} stroke="var(--ink)" strokeWidth="2" /><text x="300" y={cy + 6} textAnchor="middle" style={{ fill: v ? '#fff' : 'var(--ink)', fontWeight: 800, fontSize: 16 }}>{v}</text></g>;
+  let status: string;
+  if (mode === 'd') status = c ? `C = 1: Q volgt D, dus Q = ${qq}` : `C = 0: Q blijft ${qq}, wat D ook doet`;
+  else if (S && R) status = 'S = R = 1: beide uitgangen 0. Dat is de verboden toestand.';
+  else if (S) status = 'S = 1 (set): Q wordt 1.';
+  else if (R) status = 'R = 1 (reset): Q wordt 0.';
+  else status = `S = R = 0: Q blijft ${qq}. De schakeling onthoudt.`;
+  const caption = mode === 'sr' ? 'Twee NOR-poorten die elkaars uitgang terugkrijgen. Tik op R (reset) en S (set).'
+    : mode === 'd' ? 'Een D-latch: dezelfde schakeling, maar S en R worden gemaakt uit D en C. Zolang C = 1 volgt Q de ingang D.'
+    : 'Vier flipflops met één klok. Zet de bits van D en laat de klok tikken: pas dan nemen ze de waarde over.';
+  return (
+    <Frame caption={caption}>
+      {mode !== 'register' ? (<>
+        <svg className="fig" viewBox="0 0 340 190" role="img" aria-label={`Latch met Q = ${qq}`} style={{ maxHeight: 300 }}>
+          {input('R', R, 22, mode === 'sr' ? () => { const v = 1 - r; setR(v); apply(s, v); } : undefined)}
+          {input('S', S, 136, mode === 'sr' ? () => { const v = 1 - s; setS(v); apply(v, r); } : undefined)}
+          <path d="M58 38H130" stroke={W(R)} strokeWidth="2.5" fill="none" />
+          <path d="M58 152H130" stroke={W(S)} strokeWidth="2.5" fill="none" />
+          <path d="M235 50V90L115 108V128H130" stroke={W(qq)} strokeWidth="2" fill="none" />
+          <path d="M250 140V100L105 82V62H130" stroke={W(qb)} strokeWidth="2" fill="none" />
+          <rect x="130" y="25" width="70" height="50" rx="12" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
+          <text x="165" y="55" textAnchor="middle" style={{ fontWeight: 800, fontSize: 15, fill: 'var(--ink)' }}>NOR</text>
+          <rect x="130" y="115" width="70" height="50" rx="12" fill="var(--paper)" stroke="var(--ink)" strokeWidth="2" />
+          <text x="165" y="145" textAnchor="middle" style={{ fontWeight: 800, fontSize: 15, fill: 'var(--ink)' }}>NOR</text>
+          <path d="M200 50H282" stroke={W(qq)} strokeWidth="3" />
+          <path d="M200 140H282" stroke={W(qb)} strokeWidth="3" />
+          <circle cx="235" cy="50" r="4" fill={W(qq)} /><circle cx="250" cy="140" r="4" fill={W(qb)} />
+          {out(50, qq)}{out(140, qb)}
+          <text x="300" y="22" textAnchor="middle" style={{ fontSize: 12, fontWeight: 700, fill: 'var(--ink)' }}>Q</text>
+          <text x="300" y="176" textAnchor="middle" style={{ fontSize: 12, fontWeight: 700, fill: 'var(--ink)' }}>niet Q</text>
+        </svg>
+        {mode === 'd' && (
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, padding: '4px 4px 0' }}>
+            <button style={box(d === 1)} onClick={() => { const v = 1 - d; setD(v); apply(v & c, (1 - v) & c); }} aria-label={`D is ${d}`}>D = {d}</button>
+            <button style={box(c === 1, true)} onClick={() => { const v = 1 - c; setC(v); apply(d & v, (1 - d) & v); }} aria-label={`C is ${c}`}>C = {c}</button>
+          </div>
+        )}
+        <div className="readout">
+          <span style={{ color: S && R ? 'var(--red)' : undefined }}>{status}</span>
+          {mode === 'd' && <span>S = D AND C = {S} · R = (NOT D) AND C = {R}</span>}
+        </div>
+      </>) : (<>
+        <div style={{ display: 'grid', gap: 8, padding: '4px' }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-2)' }}>ingang D (tik om te wisselen)</div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+            {dr.map((v, i) => <button key={i} style={box(v === 1)} aria-label={`D-bit ${i + 1} is ${v}`} onClick={() => setDr(dr.map((x, j) => (j === i ? 1 - x : x)))}>{v}</button>)}
+          </div>
+          <div style={{ fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', marginTop: 4 }}>opgeslagen Q</div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+            {qr.map((v, i) => <div key={i} style={{ ...box(v === 1, true), display: 'grid', placeItems: 'center', cursor: 'default' }}>{v}</div>)}
+          </div>
+        </div>
+        <div className="readout">
+          <span>D = <b>{dr.join('')}</b> = {num(dr)}</span>
+          <span>Q = <b className="r">{qr.join('')}</b> = {num(qr)}</span>
+          <span>klok getikt: <b>{ticks}</b> keer</span>
+        </div>
+        <div className="seg"><button onClick={() => { setQr(dr.slice()); setTicks(ticks + 1); }}>Klok tikt ↑</button></div>
+      </>)}
+      <Seg options={[{ v: 'sr', label: 'SR-latch' }, { v: 'd', label: 'D-latch' }, { v: 'register', label: 'Register' }]} value={mode} onChange={setMode} />
+    </Frame>
+  );
+}
+
+// ---------- een mini-processor ----------
+
+type Ins = (string | number)[];
+const PROGS: Record<string, { label: string; code: Ins[] }> = {
+  optellen: { label: '2 + 3', code: [['LOAD', 'A', 2], ['LOAD', 'B', 3], ['ADD', 'A', 'B'], ['OUT', 'A'], ['HALT']] },
+  aftellen: { label: 'Aftellen', code: [['LOAD', 'A', 5], ['OUT', 'A'], ['SUB', 'A', 1], ['JZ', 'A', 5], ['JUMP', 1], ['HALT']] },
+  keer: { label: '4 × 3', code: [['LOAD', 'A', 0], ['LOAD', 'C', 3], ['ADD', 'A', 4], ['SUB', 'C', 1], ['JZ', 'C', 6], ['JUMP', 2], ['OUT', 'A'], ['HALT']] },
+};
+type Cpu = { pc: number; reg: Record<string, number>; out: number[]; phase: 0 | 1 | 2; ir: Ins | null; halted: boolean; count: number; msg: string };
+const cpu0 = (): Cpu => ({ pc: 0, reg: { A: 0, B: 0, C: 0 }, out: [], phase: 0, ir: null, halted: false, count: 0, msg: 'Druk op "Volgende fase" om de eerste instructie op te halen.' });
+const insText = (i: Ins) => i.join(' ');
+function describe(i: Ins): string {
+  const [op, x, y] = i;
+  if (op === 'LOAD') return `zet ${y} in register ${x}`;
+  if (op === 'ADD') return `tel ${y} op bij ${x}`;
+  if (op === 'SUB') return `trek ${y} af van ${x}`;
+  if (op === 'JUMP') return `ga verder bij instructie ${x}`;
+  if (op === 'JZ') return `als ${x} nul is, ga verder bij instructie ${y}`;
+  if (op === 'OUT') return `laat ${x} zien`;
+  return 'stop';
+}
+function phaseStep(m: Cpu, code: Ins[]): Cpu {
+  if (m.halted) return m;
+  if (m.phase === 0) {
+    if (m.pc >= code.length) return { ...m, halted: true, msg: 'Het programma is op.' };
+    const ir = code[m.pc];
+    return { ...m, ir, pc: m.pc + 1, phase: 1, msg: `Ophalen: lees instructie ${m.pc} (${insText(ir)}). De programmateller gaat naar ${m.pc + 1}.` };
+  }
+  const ir = m.ir!;
+  if (m.phase === 1) return { ...m, phase: 2, msg: `Ontcijferen: ${insText(ir)} betekent: ${describe(ir)}.` };
+  const [op, x, y] = ir;
+  const reg = { ...m.reg };
+  const val = (v: string | number) => (typeof v === 'number' ? v : reg[v]);
+  let pc = m.pc, out = m.out, halted = false, msg: string;
+  if (op === 'LOAD') { reg[x as string] = y as number; msg = `${x} wordt ${y}.`; }
+  else if (op === 'ADD' || op === 'SUB') {
+    const a = reg[x as string], b = val(y);
+    reg[x as string] = op === 'ADD' ? a + b : a - b;
+    msg = `De ALU rekent ${a} ${op === 'ADD' ? '+' : '−'} ${b} = ${reg[x as string]}. Dat komt in ${x}.`;
+  } else if (op === 'JUMP') { pc = x as number; msg = `De programmateller wordt ${x}.`; }
+  else if (op === 'JZ') {
+    if (reg[x as string] === 0) { pc = y as number; msg = `${x} is 0, dus de programmateller wordt ${y}.`; }
+    else msg = `${x} is ${reg[x as string]}, niet 0. Er gebeurt niets.`;
+  } else if (op === 'OUT') { out = [...out, reg[x as string]]; msg = `Uitvoer: ${reg[x as string]}.`; }
+  else { halted = true; msg = 'De processor stopt.'; }
+  return { ...m, reg, pc, out, halted, phase: 0, count: m.count + 1, msg: `Uitvoeren: ${msg}` };
+}
+
+/** Een mini-processor met drie registers: ophalen, ontcijferen, uitvoeren. */
+export function MiniCpu({ prog0 = 'optellen' }: { prog0?: string }) {
+  const [key, setKey] = useState(prog0);
+  const [m, setM] = useState<Cpu>(cpu0);
+  const code = (PROGS[key] ?? PROGS.optellen).code;
+  const next = () => setM((v) => phaseStep(v, code));
+  const whole = () => setM((v) => { let w = phaseStep(v, code); while (w.phase !== 0 && !w.halted) w = phaseStep(w, code); return w; });
+  const all = () => setM((v) => { let w = v; for (let i = 0; i < 2000 && !w.halted; i++) w = phaseStep(w, code); return w; });
+  const current = m.phase === 0 ? m.pc : m.pc - 1;
+  const phases = ['Ophalen', 'Ontcijferen', 'Uitvoeren'];
+  const cell: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '6px 10px', borderRadius: 8, background: 'var(--paper)', boxShadow: 'inset 0 0 0 1.5px var(--line)', font: '700 15px var(--mono)' };
+  return (
+    <Frame caption="Links het programma in het geheugen, rechts de registers. De pijl wijst de instructie aan waar de programmateller (PC) staat.">
+      <div style={{ display: 'grid', gridTemplateColumns: '1.25fr 1fr', gap: 10, padding: 4 }}>
+        <ol style={{ listStyle: 'none', margin: 0, padding: 0, font: '13.5px/1.55 var(--mono)' }} aria-label="Programma">
+          {code.map((ins, i) => {
+            const on = i === current && !m.halted;
+            return (
+              <li key={i} style={{ display: 'flex', gap: 6, padding: '1px 6px', borderRadius: 6, background: on ? (m.phase === 0 ? 'var(--blue-fill)' : 'var(--red-fill)') : 'transparent', fontWeight: on ? 700 : 400 }}>
+                <span style={{ color: 'var(--ink-3)', width: 14, textAlign: 'right' }}>{i}</span>
+                <span style={{ width: 12, color: 'var(--red)' }}>{on ? '▶' : ''}</span>
+                <span>{insText(ins)}</span>
+              </li>
+            );
+          })}
+        </ol>
+        <div style={{ display: 'grid', gap: 6, alignContent: 'start' }}>
+          {(['A', 'B', 'C'] as const).map((r) => <div key={r} style={cell}><span style={{ color: 'var(--ink-3)' }}>{r}</span><span>{m.reg[r]}</span></div>)}
+          <div style={{ ...cell, boxShadow: 'inset 0 0 0 1.5px var(--blue)' }}><span style={{ color: 'var(--blue)' }}>PC</span><span>{m.pc}</span></div>
+        </div>
+      </div>
+      <div style={{ display: 'flex', gap: 6, padding: '8px 4px 0', flexWrap: 'wrap' }} aria-label="Fase">
+        {phases.map((p, i) => <span key={p} style={{ padding: '3px 10px', borderRadius: 12, fontSize: 13, fontWeight: 700, background: !m.halted && m.phase === i ? 'var(--ink)' : 'var(--paper)', color: !m.halted && m.phase === i ? 'var(--paper)' : 'var(--ink-3)', boxShadow: 'inset 0 0 0 1.5px var(--line)' }}>{i + 1}. {p}</span>)}
+      </div>
+      <div className="readout" style={{ display: 'grid', gap: 4 }} aria-live="polite">
+        <span>{m.msg}</span>
+        <span>uitvoer: <b className="r">{m.out.length ? m.out.join(', ') : '–'}</b> · instructies uitgevoerd: <b>{m.count}</b></span>
+      </div>
+      <div className="seg">
+        <button onClick={next} disabled={m.halted}>Volgende fase</button>
+        <button onClick={whole} disabled={m.halted}>Hele instructie</button>
+        <button onClick={all} disabled={m.halted}>Tot HALT</button>
+        <button onClick={() => setM(cpu0())}>Opnieuw</button>
+      </div>
+      <Seg options={Object.entries(PROGS).map(([v, p]) => ({ v, label: p.label }))} value={key} onChange={(v) => { setKey(v); setM(cpu0()); }} />
+    </Frame>
+  );
+}
+
+// ---------- tekst en UTF-8 ----------
+
+function prefixLen(b: number) {
+  if (b < 0x80) return 1;
+  if ((b & 0xc0) === 0x80) return 2;
+  if ((b & 0xe0) === 0xc0) return 3;
+  if ((b & 0xf0) === 0xe0) return 4;
+  return 5;
+}
+
+/** Van tekst naar code points en UTF-8-bytes. */
+export function Utf8({ text0 = 'café' }: { text0?: string }) {
+  const [t, setT] = useState(text0);
+  const chars = Array.from(t);
+  const enc = new TextEncoder();
+  const total = enc.encode(t).length;
+  const shown = chars.slice(0, 12);
+  return (
+    <Frame caption="Elk teken is een getal (code point). UTF-8 schrijft dat getal in 1 tot 4 bytes. Rood: de kopbits die zeggen hoeveel bytes er bij elkaar horen.">
+      <div className="field" style={{ marginBottom: 8 }}>
+        <label htmlFor="utf-in">Tekst</label>
+        <input id="utf-in" className="input" value={t} onChange={(e) => setT(e.target.value)} autoComplete="off" spellCheck={false} />
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, padding: '0 4px' }}>
+        {shown.map((ch, i) => {
+          const cp = ch.codePointAt(0)!;
+          const bytes = Array.from(enc.encode(ch));
+          return (
+            <div key={i} style={{ padding: '6px 8px', borderRadius: 10, boxShadow: 'inset 0 0 0 1.5px var(--line)', background: 'var(--paper)', minWidth: 84 }}>
+              <div style={{ fontSize: 24, lineHeight: 1.2, textAlign: 'center' }}>{ch === ' ' ? '␣' : ch}</div>
+              <div style={{ font: '700 12px var(--mono)', textAlign: 'center', color: 'var(--blue)' }}>U+{cp.toString(16).toUpperCase().padStart(4, '0')}</div>
+              <div style={{ font: '11px var(--mono)', textAlign: 'center', color: 'var(--ink-3)' }}>= {cp}</div>
+              {bytes.map((b, j) => {
+                const bits = b.toString(2).padStart(8, '0'), k = prefixLen(b);
+                return <div key={j} style={{ font: '12px/1.5 var(--mono)', textAlign: 'center' }}><span style={{ color: 'var(--red)', fontWeight: 700 }}>{bits.slice(0, k)}</span><span>{bits.slice(k)}</span></div>;
+              })}
+            </div>
+          );
+        })}
+      </div>
+      <div className="readout">
+        <span><b>{chars.length}</b> {chars.length === 1 ? 'code point' : 'code points'}{chars.length > shown.length ? ` (eerste ${shown.length} getoond)` : ''}</span>
+        <span><b className="r">{total}</b> bytes in UTF-8</span>
+      </div>
+      <div className="seg">
+        {['A', 'é', '€', '😀', 'café', '👍🏽'].map((s) => <button key={s} aria-pressed={t === s} onClick={() => setT(s)}>{s}</button>)}
+      </div>
+    </Frame>
+  );
+}
