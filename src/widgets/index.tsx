@@ -6,6 +6,7 @@ import { WIDGETS, type Group } from './registry';
 type Loader = () => Promise<Record<string, unknown>>;
 const groups: Record<Group, Loader> = {
   basis: () => import('./basis'),
+  discreet: () => import('./discreet'),
   calculus: () => import('./calculus'),
   linalg: () => import('./linalg'),
   complex: () => import('./complex'),

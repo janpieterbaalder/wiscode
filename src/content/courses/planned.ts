@@ -5,25 +5,6 @@ import type { Course } from '../../types';
 
 export const planned: Course[] = [
   {
-    id: 'discreet',
-    track: 'wiskunde',
-    title: 'Logica, bewijs en grafen',
-    tagline: 'Leer bewijzen lezen en schrijven — de taal van alle hogere wiskunde.',
-    description: 'Discrete wiskunde is de wiskunde van de informatica: logica, verzamelingen, inductie, combinatoriek en grafentheorie. Je leert niet alleen rekenen, maar vooral redeneren: hoe je zeker weet dat iets waar is.',
-    level: 'midden',
-    art: 'logic',
-    prereq: ['fundamenten'],
-    lessons: [],
-    planned: [
-      { title: 'Uitspraken en waarheidstabellen', summary: 'Implicatie, equivalentie en de wetten van De Morgan.' },
-      { title: 'Kwantoren', summary: '"Voor alle" en "er bestaat", en hoe je ze ontkent.' },
-      { title: 'Volledige inductie', summary: 'Eén domino, en de rest valt vanzelf.' },
-      { title: 'Het duivenhokprincipe', summary: 'Eenvoudig, maar verrassend krachtig.' },
-      { title: 'Grafen: Euler en Hamilton', summary: 'De bruggen van Koningsbergen en het handelsreizigersprobleem.' },
-      { title: 'Bomen en kleuringen', summary: 'De vierkleurenstelling en wat een computer bewees.' },
-    ],
-  },
-  {
     id: 'dv',
     track: 'wiskunde',
     title: 'Differentiaalvergelijkingen',
