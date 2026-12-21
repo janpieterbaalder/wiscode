@@ -7,6 +7,11 @@ export function normText(s: string): string {
   return s.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.!]$/, '');
 }
 
+/** Tekstantwoorden vergelijken zonder op spaties, keertekens of schrijfwijze van min en kwadraat te letten. */
+export function compactText(s: string): string {
+  return normText(s).replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/²/g, '^2').replace(/³/g, '^3').replace(/[·*×]/g, '');
+}
+
 export function gradeChoice(step: ChoiceStep, picked: number[]): boolean {
   const correct = step.options.map((o, i) => (o.correct ? i : -1)).filter((i) => i >= 0);
   if (picked.length !== correct.length) return false;
@@ -22,7 +27,7 @@ export function gradeInput(step: InputStep, given: string): boolean {
     case 'expr':
       return answers.some((a) => exprsEquivalent(given, String(a), step.vars ?? ['x']));
     case 'text':
-      return answers.some((a) => normText(String(a)) === normText(given));
+      return answers.some((a) => compactText(String(a)) === compactText(given));
   }
 }
 

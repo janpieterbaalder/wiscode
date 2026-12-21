@@ -1,6 +1,6 @@
 import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
-import { wiscodeCatalog } from './vite-catalog';
+import { wiscodeCatalog } from './vite-catalog.ts';
 
 // Relatieve base: de build draait zowel op GitHub Pages (/wiscode/) als in een
 // claude.ai-artifact of elke andere statische host.

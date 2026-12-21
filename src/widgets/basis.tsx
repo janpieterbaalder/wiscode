@@ -311,34 +311,35 @@ export function Balance({ a0 = 2, b0 = 3, c0 = 11, xmax = 10 }: { a0?: number; b
   const end = (s: number) => [cx + s * arm * Math.cos(rad), pivotY + s * arm * Math.sin(rad)];
   const [lx, ly] = end(-1), [rx, ry] = end(1);
   const s = clamp(arm / 6.5, 16, 26);
+  const per = 5;
+  const left: ('x' | 1)[] = [...Array(a).fill('x'), ...Array(b).fill(1)];
+  const right: (1)[] = Array(c).fill(1);
+  const rows = Math.max(Math.ceil(left.length / per), Math.ceil(right.length / per), 1);
+  const drop = Math.max(40, rows * (s + 3) + 18);
   const pan = (px: number, py: number, items: ('x' | 1)[], key: string) => {
-    const per = 5;
     return <g key={key}>
-      <line x1={px} y1={py} x2={px - arm * 0.42} y2={py + 34} stroke="var(--ink-3)" />
-      <line x1={px} y1={py} x2={px + arm * 0.42} y2={py + 34} stroke="var(--ink-3)" />
-      <rect x={px - arm * 0.46} y={py + 34} width={arm * 0.92} height={5} rx={2.5} fill="var(--ink)" />
+      <line x1={px} y1={py} x2={px - arm * 0.42} y2={py + drop} stroke="var(--ink-3)" />
+      <line x1={px} y1={py} x2={px + arm * 0.42} y2={py + drop} stroke="var(--ink-3)" />
+      <rect x={px - arm * 0.46} y={py + drop} width={arm * 0.92} height={5} rx={2.5} fill="var(--ink)" />
       {items.map((it, i) => {
         const col = i % per, row = Math.floor(i / per);
         const ix = px - (Math.min(items.length, per) * (s + 3)) / 2 + col * (s + 3);
-        const iy = py + 34 - (row + 1) * (s + 3);
+        const iy = py + drop - (row + 1) * (s + 3);
         return it === 'x'
           ? <g key={i}><rect x={ix} y={iy} width={s} height={s} rx={4} fill="var(--blue-soft)" stroke="var(--blue)" strokeWidth={1.6} /><text x={ix + s / 2} y={iy + s / 2 + 4} textAnchor="middle" style={{ fontWeight: 800, fill: 'var(--blue)', fontStyle: 'italic' }}>x</text></g>
           : <rect key={i} x={ix + 2} y={iy + 2} width={s - 4} height={s - 4} rx={2} fill="var(--ink)" />;
       })}
     </g>;
   };
-  const left: ('x' | 1)[] = [...Array(a).fill('x'), ...Array(b).fill(1)];
-  const right: (1)[] = Array(c).fill(1);
-  const rows = Math.max(Math.ceil(left.length / 5), Math.ceil(right.length / 5));
-  const H = pivotY + 60 + Math.max(0, rows - 2) * (s + 3) + 40;
+  const H = Math.round(pivotY + drop + arm * Math.sin((14 * Math.PI) / 180) + 16);
   const solved = a === 1 && b === 0;
   const canDiv = b === 0 && a > 1 && c % a === 0;
   const eqText = `${a === 1 ? '' : a}x${b ? ` + ${b}` : ''} = ${c}`;
   return (
     <Frame caption={solved ? `Opgelost: x = ${c}. Controle: zet x = ${c} in de oorspronkelijke vergelijking.` : 'Een vergelijking is een weegschaal in evenwicht. Haal aan beide kanten hetzelfde weg, of deel beide kanten door hetzelfde getal.'}>
       <div ref={ref}>
-        <svg className="fig" width={w} height={H + (rows > 2 ? 0 : 0)} role="img" aria-label={`Weegschaal: ${eqText}, met x = ${x}`}>
-          <g transform={`translate(0 ${Math.max(0, rows - 2) * (s + 3)})`}>
+        <svg className="fig" width={w} height={H} role="img" aria-label={`Weegschaal: ${eqText}, met x = ${x}`}>
+          <g>
             <polygon points={`${cx},${pivotY} ${cx - 16},${pivotY + 46} ${cx + 16},${pivotY + 46}`} fill="var(--paper-3)" stroke="var(--ink-3)" />
             <line x1={lx} y1={ly} x2={rx} y2={ry} stroke="var(--ink)" strokeWidth={4} strokeLinecap="round" />
             <circle cx={cx} cy={pivotY} r={5} fill="var(--red)" />

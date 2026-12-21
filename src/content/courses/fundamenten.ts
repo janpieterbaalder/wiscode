@@ -8,6 +8,7 @@ export const fundamenten: Course = {
   description: 'Elke cursus op Wiscode bouwt op een handvol ideeën: priemgetallen als bouwstenen van de gehele getallen, het verschil tussen rationale en irrationale getallen, machten en logaritmen, en functies als machines die getallen omzetten. Ook als je dit al kent: hier leer je het waarom, met bewijzen die je in één minuut kunt navertellen.',
   level: 'basis',
   art: 'numbers',
+  prereq: ['algebra'],
   lessons: [
     {
       id: 'fu-priem',
