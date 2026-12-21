@@ -299,7 +299,7 @@ Een basis is $1, x, x^2$, dus de dimensie is $3$, en het polynoom hoort bij de c
       title: 'Van basis wisselen',
       body: `Zet de basispijlen als kolommen in een matrix $P$. Dan geldt:
 
-$$\\text{punt} = P \\cdot \\text{coördinaten}, \\qquad \\text{coördinaten} = P^{-1} \\cdot \\text{punt}.$$
+$$\\begin{gathered} \\text{punt} = P \\cdot \\text{coördinaten} \\\\ \\text{coördinaten} = P^{-1} \\cdot \\text{punt} \\end{gathered}$$
 
 Met $\\mathbf b_1 = (2, 1)$ en $\\mathbf b_2 = (0, 1)$ is $P = \\begin{pmatrix} 2 & 0 \\\\ 1 & 1 \\end{pmatrix}$, en inderdaad $P\\binom23 = \\binom45$.`,
     },
@@ -410,7 +410,7 @@ heeft geen oplossing. Wat nu? Zoek de lijn waarvoor de **som van de gekwadrateer
       title: 'Kleinste kwadraten is projecteren',
       body: `Schrijf het stelsel als $A\\mathbf x = \\mathbf b$. Alle mogelijke $A\\mathbf x$ vormen een vlak; $\\mathbf b$ ligt ernaast. De beste benadering is de **projectie** van $\\mathbf b$ op dat vlak. De fout staat dan loodrecht op elke kolom van $A$:
 
-$$A^{\\mathsf T}(\\mathbf b - A\\mathbf x) = \\mathbf 0 \\quad\\Longleftrightarrow\\quad A^{\\mathsf T}A\\,\\mathbf x = A^{\\mathsf T}\\mathbf b.$$
+$$\\begin{aligned} & A^{\\mathsf T}(\\mathbf b - A\\mathbf x) = \\mathbf 0 \\\\ \\Longleftrightarrow\\quad & A^{\\mathsf T}A\\,\\mathbf x = A^{\\mathsf T}\\mathbf b. \\end{aligned}$$
 
 Dit zijn de **normaalvergelijkingen**.`,
     },
@@ -432,7 +432,7 @@ Dit zijn de **normaalvergelijkingen**.`,
       title: 'De best passende lijn',
       body: `Schrijf \`fit(xs, ys)\` die $(c, m)$ teruggeeft voor de lijn $y = c + mx$ met de kleinste kwadratensom. Meet je $x$ vanaf het gemiddelde $\\bar x$, dan staan de kolommen van $A$ loodrecht en splitsen de normaalvergelijkingen vanzelf. Dat geeft
 
-$$m = \\frac{\\sum (x - \\bar x)(y - \\bar y)}{\\sum (x - \\bar x)^2}, \\qquad c = \\bar y - m\\bar x.$$`,
+$$\\begin{gathered} m = \\frac{\\sum (x - \\bar x)(y - \\bar y)}{\\sum (x - \\bar x)^2}, \\\\ c = \\bar y - m\\bar x. \\end{gathered}$$`,
       lang: 'python',
       starter: `def fit(xs, ys):
     n = len(xs)
@@ -523,7 +523,7 @@ Samen: $M = U\\Sigma V^{\\mathsf T}$. Dit kan voor **elke** matrix, ook voor nie
       title: 'Uitrekenen',
       body: `De kwadraten $\\sigma^2$ zijn de eigenwaarden van $M^{\\mathsf T}M$. Voor de afschuiving $M = \\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$:
 
-$$M^{\\mathsf T}M = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}, \\qquad \\lambda^2 - 3\\lambda + 1 = 0.$$
+$$\\begin{gathered} M^{\\mathsf T}M = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\end{pmatrix}, \\\\ \\lambda^2 - 3\\lambda + 1 = 0. \\end{gathered}$$
 
 Dus $\\lambda = \\tfrac{3 \\pm \\sqrt5}{2}$, en $\\sigma_1 = \\sqrt{\\lambda_1}$.`,
     },
