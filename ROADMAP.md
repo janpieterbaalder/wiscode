@@ -20,7 +20,7 @@ Nieuwe cursussen: Logica, bewijs en grafen · Differentiaalvergelijkingen · Gro
 
 ## Product
 
-- Inhoud per cursus als aparte chunk laden (hoofdbundel is nu ~850 kB, ~270 kB gzip)
+- Hoofdbundel verder verkleinen: KaTeX (~270 kB) en marked pas laden als er wiskunde of Markdown op het scherm staat (inhoud laadt sinds december 2026 al per cursus)
 - Pyodide optioneel zelf hosten in de build (nu via CDN, overschrijfbaar met `VITE_PYODIDE_URL`)
 - Bewijsstappen als nieuw staptype (bewijs in volgorde zetten met gaten invullen)
 - Grafische invoer: punt of lijn in een figuur laten aanwijzen als antwoord

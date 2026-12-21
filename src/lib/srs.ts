@@ -1,6 +1,6 @@
 import type { QuestionStep, Step } from '../types';
 import { addDays, dayKey, setState, type State } from './store';
-import { allLessons } from '../content';
+import { fullLesson, lessonById } from '../content';
 
 // Leitner-systeem: elke vraag uit een voltooide les wordt een kaart.
 // Goed → volgende doos (langer interval), fout → terug naar doos 1.
@@ -40,18 +40,28 @@ export function gradeCard(id: string, ok: boolean) {
   });
 }
 
+/** Cursussen waarvan de stappen nodig zijn om kaarten en voltooide lessen te tonen. */
+export function cardCourses(s: State): string[] {
+  const ids = new Set<string>();
+  for (const id of [...Object.keys(s.cards).map((k) => k.split('#')[0]), ...Object.keys(s.lessons)]) {
+    const c = lessonById(id)?.course;
+    if (c) ids.add(c.id);
+  }
+  return [...ids];
+}
+
+/** Vereist dat de cursussen uit cardCourses geladen zijn; kaarten van niet-geladen lessen worden overgeslagen. */
 export function dueCards(s: State, limit = 12): Card[] {
   const today = dayKey();
   const out: Card[] = [];
-  const byId = new Map(allLessons.map((l) => [l.lesson.id, l]));
   const entries = Object.entries(s.cards)
     .filter(([, c]) => c.due <= today)
     .sort((a, b) => a[1].box - b[1].box || a[1].due.localeCompare(b[1].due));
   for (const [id, _c] of entries) {
     void _c;
     const [lessonId, idx] = id.split('#');
-    const ref = byId.get(lessonId);
-    const step = ref?.lesson.steps[Number(idx)];
+    const ref = lessonById(lessonId);
+    const step = fullLesson(lessonId)?.steps[Number(idx)];
     if (!ref || !step || !isQuestion(step)) continue;
     out.push({ id, lessonId, courseId: ref.course.id, step });
     if (out.length >= limit) break;

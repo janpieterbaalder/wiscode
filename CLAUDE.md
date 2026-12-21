@@ -13,8 +13,9 @@ Draai na elke inhoudswijziging `npm test` en `npx tsc -b`.
 ## Structuur
 
 - `src/types.ts` — inhoudsmodel (Course, Lesson, Step-types)
-- `src/content/courses/*.ts` — één bestand per cursus; registratie en volgorde in `src/content/index.ts`
+- `src/content/courses/*.ts` — één bestand per cursus (named export van een `Course`, of een array); worden automatisch gevonden. Volgorde in `src/content/order.ts` — elke nieuwe cursus daar toevoegen
 - `src/content/courses/planned.ts` — cursussen die alleen nog op de roadmap staan (`lessons: []` + `planned`)
+- Laden: `vite-catalog.ts` maakt tijdens dev/build de virtuele module `virtual:wiscode-catalog` (cursussen en lessen zónder stappen). De app (`src/content/index.ts`) toont alles uit die catalogus en laadt de stappen per cursus als aparte chunk (`loadCourse`, `useCourses`, `fullLesson`). Tests en de generator gebruiken `src/content/all.ts` (volledige inhoud). Cursusbestanden mogen alleen `import type` gebruiken.
 - `src/widgets/` — interactieve figuren, gegroepeerd per bestand en lazy geladen; registratie in `registry.ts` (`type` → [groep, export])
 - `src/lib/` — expressieparser (`expr.ts`), nakijken (`grade.ts`), opslag (`store.ts`), herhaling (`srs.ts`), code-runners (`runner.ts`), Markdown/KaTeX (`md.ts`)
 - `src/pages/`, `src/steps/`, `src/components/` — UI

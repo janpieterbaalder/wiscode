@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { courses, tracks, lessonById, LEVELS, LEVEL_LABEL, allLessons } from '../content';
+import { useEffect, useState } from 'react';
+import { courses, tracks, lessonById, LEVELS, LEVEL_LABEL, allLessons, prefetchCourse, type CourseMeta } from '../content';
 import { useStore, streak, dayKey } from '../lib/store';
 import { Plate } from '../components/Plate';
 import { Hero } from '../components/Hero';
@@ -27,7 +27,7 @@ export function Level({ level }: { level: Course['level'] }) {
   return <span className="level" title={LEVEL_LABEL[level]}>{[1, 2, 3, 4].map((i) => <i key={i} className={i <= n ? 'on' : ''} />)}<span style={{ marginLeft: 4 }}>{LEVEL_LABEL[level]}</span></span>;
 }
 
-export function CourseCard({ c }: { c: Course }) {
+export function CourseCard({ c }: { c: CourseMeta }) {
   const lessons = useStore((s) => s.lessons);
   const done = c.lessons.filter((l) => lessons[l.id]?.done).length;
   const soon = c.lessons.length === 0;
@@ -59,6 +59,8 @@ function Continue() {
     const next = target.course.lessons.find((l) => !lessons[l.id]?.done);
     target = next ? lessonById(next.id) : undefined;
   }
+  const cid = target?.course.id;
+  useEffect(() => prefetchCourse(cid), [cid]);
   if (!target) return null;
   const c = target.course;
   const done = c.lessons.filter((l) => lessons[l.id]?.done).length;
@@ -80,7 +82,7 @@ export function Home() {
   const started = Object.keys(s.lessons).length > 0;
   const due = countDue(s);
   const lessonCount = allLessons.length;
-  const exerciseCount = allLessons.reduce((a, l) => a + l.lesson.steps.filter((st) => st.kind !== 'learn').length, 0);
+  const exerciseCount = allLessons.reduce((a, l) => a + l.lesson.exercises, 0);
   const shown = tracks.filter((t) => filter === 'alles' || t.id === filter);
   return (
     <>

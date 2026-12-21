@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { lessonById, nextLesson } from '../content';
-import type { CodeStep, QuestionStep, Step } from '../types';
+import { fullLesson, lessonById, nextLesson, useCourses } from '../content';
+import type { CodeStep, Lesson, QuestionStep, Step } from '../types';
 import { Md } from '../components/Md';
 import { Widget } from '../widgets';
 import { ChoiceView, InputView, OrderView } from '../steps/QuestionViews';
@@ -31,14 +31,38 @@ function initState(step: Step, seed: string): StepState {
 
 export function LessonPlayer({ id }: { id: string }) {
   const ref = lessonById(id);
+  const { ready, error } = useCourses(ref ? [ref.course.id] : []);
   if (!ref) {
     return <div className="wrap empty"><h2>Les niet gevonden</h2><a className="btn" href="#leren">Naar het overzicht</a></div>;
   }
-  return <Player lessonId={id} />;
+  if (error) {
+    return (
+      <div className="wrap empty">
+        <h2>Les kon niet laden</h2>
+        <p className="muted">Controleer je verbinding. Staat er net een nieuwe versie van Wiscode online, dan helpt herladen.</p>
+        <button className="btn" onClick={() => location.reload()}>Opnieuw laden</button>
+      </div>
+    );
+  }
+  if (!ready) {
+    return (
+      <div className="player">
+        <div className="player-top"><a className="iconbtn" href={`#cursus-${ref.course.id}`} aria-label="Les sluiten"><IconClose /></a><div className="progress" /></div>
+        <div className="player-body"><p className="muted small" style={{ marginTop: 24 }}>Les laden…</p></div>
+      </div>
+    );
+  }
+  return <Player lessonId={id} lesson={fullLessonOf(id)} />;
 }
 
-function Player({ lessonId }: { lessonId: string }) {
-  const { lesson, course } = lessonById(lessonId)!;
+function fullLessonOf(id: string): Lesson {
+  const l = fullLesson(id);
+  if (!l) throw new Error(`Les ${id} is niet geladen`);
+  return l;
+}
+
+function Player({ lessonId, lesson }: { lessonId: string; lesson: Lesson }) {
+  const { course } = lessonById(lessonId)!;
   const steps = lesson.steps;
   const [idx, setIdx] = useState(0);
   const [states, setStates] = useState<StepState[]>(() => steps.map((s, i) => initState(s, `${lessonId}-${i}`)));

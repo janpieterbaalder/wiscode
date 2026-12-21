@@ -15,7 +15,7 @@ export function Search() {
     const hit = (text: string) => { const t = norm(text); return terms.every((x) => t.includes(x)); };
     return {
       cs: courses.filter((c) => hit(`${c.title} ${c.tagline} ${c.description}`)),
-      ls: allLessons.filter(({ lesson, course }) => hit(`${lesson.title} ${lesson.summary} ${course.title} ${lesson.steps.map((s) => s.title ?? '').join(' ')}`)).slice(0, 40),
+      ls: allLessons.filter(({ lesson, course }) => hit(`${lesson.title} ${lesson.summary} ${course.title} ${lesson.keywords}`)).slice(0, 40),
     };
   }, [q]);
   return (

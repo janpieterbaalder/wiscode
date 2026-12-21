@@ -5,7 +5,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import vm from 'node:vm';
 import katex from 'katex';
-import { courses, allLessons } from '../src/content';
+import { courses, allLessons, entries } from '../src/content/all';
+import { toCatalog } from '../src/content/catalog';
 import { WIDGETS } from '../src/widgets/registry';
 import { gradeInput } from '../src/lib/grade';
 import { numberValue, parse } from '../src/lib/expr';
@@ -42,6 +43,20 @@ describe('cursusstructuur', () => {
   });
 });
 const cids = () => courses.map((c) => c.id);
+
+describe('catalogus', () => {
+  const cat = toCatalog(entries);
+  it('beschrijft elke cursus en les zonder stappen', () => {
+    expect(cat.map((c) => c.id)).toEqual(courses.map((c) => c.id));
+    expect(cat.flatMap((c) => c.lessons.map((l) => l.id))).toEqual(allLessons.map((l) => l.lesson.id));
+    expect(JSON.stringify(cat)).not.toContain('"steps"');
+    for (const c of cat) expect(c.file, c.id).toMatch(/^\.\/courses\/[a-z0-9-]+\.ts$/);
+  });
+  it('blijft klein ten opzichte van de inhoud', () => {
+    const full = JSON.stringify(courses).length;
+    expect(JSON.stringify(cat).length).toBeLessThan(full / 5);
+  });
+});
 
 for (const { lesson, course } of allLessons) {
   describe(`${course.id} / ${lesson.id}`, () => {
