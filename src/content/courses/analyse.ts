@@ -72,7 +72,7 @@ Controle: differentiëren geeft $(x^2 + 1)^3 \\cdot 2x$.`,
       title: 'Grenzen meenemen',
       body: `Je hoeft niet terug te zetten als je de grenzen meevertaalt. Bij $u = x^2 + 1$ hoort $x = 0$ bij $u = 1$, en $x = 1$ bij $u = 2$:
 
-$$\\int_0^1 2x(x^2 + 1)^3\\,dx = \\int_1^2 u^3\\,du = \\tfrac14(16 - 1) = 3{,}75.$$`,
+$$\\begin{aligned} \\int_0^1 2x(x^2 + 1)^3\\,dx &= \\int_1^2 u^3\\,du \\\\ &= \\tfrac14(16 - 1) = 3{,}75. \\end{aligned}$$`,
     },
     {
       kind: 'input',
@@ -91,7 +91,7 @@ $$\\int f\\,g'\\,dx = f\\,g - \\int f'\\,g\\,dx.$$
 
 Voorbeeld: $\\int x\\,e^x\\,dx$. Kies $f = x$ (wordt simpeler: $f' = 1$) en $g' = e^x$ (dus $g = e^x$):
 
-$$\\int x\\,e^x\\,dx = x\\,e^x - \\int e^x\\,dx = (x - 1)\\,e^x + C.$$`,
+$$\\begin{aligned} \\int x\\,e^x\\,dx &= x\\,e^x - \\int e^x\\,dx \\\\ &= (x - 1)\\,e^x + C. \\end{aligned}$$`,
     },
     {
       kind: 'input',
@@ -124,7 +124,7 @@ $$\\int x\\,e^x\\,dx = x\\,e^x - \\int e^x\\,dx = (x - 1)\\,e^x + C.$$`,
       title: 'Een truc voor ln x',
       body: `Hoe primitiveer je $\\ln x$? Lees het als $\\ln x \\cdot 1$ en kies $f = \\ln x$, $g' = 1$:
 
-$$\\int \\ln x\\,dx = x\\ln x - \\int x \\cdot \\frac1x\\,dx = x\\ln x - x + C.$$`,
+$$\\begin{aligned} \\int \\ln x\\,dx &= x\\ln x - \\int x \\cdot \\frac1x\\,dx \\\\ &= x\\ln x - x + C. \\end{aligned}$$`,
     },
     {
       kind: 'input',

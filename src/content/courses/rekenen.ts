@@ -227,7 +227,7 @@ Zo kun je elke aftrekking controleren — en ontbrekende getallen vinden.`,
       title: 'Grote getallen: per plaats',
       body: `Bij grotere getallen tel je de tientallen en de eenheden apart op:
 
-$$34 + 25 = (30 + 20) + (4 + 5) = 50 + 9 = 59.$$
+$$\\begin{aligned} 34 + 25 &= (30 + 20) + (4 + 5) \\\\ &= 50 + 9 = 59. \\end{aligned}$$
 
 Worden de eenheden samen meer dan tien, dan schuift er een tiental door: $38 + 25 = 50 + 13 = 63$.`,
     },
@@ -416,7 +416,7 @@ Keer honderd: twee nullen erachter. $7 \\times 100 = 700$.`,
       title: 'Splitsen maakt het makkelijk',
       body: `Hoeveel is $7 \\times 12$? Splits de $12$ in $10$ en $2$. De rechthoek valt dan uiteen in twee stukken die je makkelijk uitrekent:
 
-$$7 \\times 12 = 7 \\times 10 + 7 \\times 2 = 70 + 14 = 84.$$
+$$\\begin{aligned} 7 \\times 12 &= 7 \\times 10 + 7 \\times 2 \\\\ &= 70 + 14 = 84. \\end{aligned}$$
 
 Schuif met het schuifje "splits" en zie dat de hokjes samen altijd hetzelfde blijven.`,
       widget: { type: 'area', props: { a0: 7, b0: 12, max: 12, split0: 10 } },
@@ -522,7 +522,7 @@ Zo maken delen en vermenigvuldigen elkaar ongedaan, net als aftrekken en optelle
       title: 'Als het niet precies uitkomt',
       body: `Veertien snoepjes over vier kinderen: ieder krijgt er drie, en er blijven er twee over. Die twee zijn de **rest**:
 
-$$14 : 4 = 3 \\text{ rest } 2, \\quad \\text{want } 4 \\times 3 + 2 = 14.$$`,
+$$\\begin{gathered} 14 : 4 = 3 \\text{ rest } 2, \\\\ \\text{want } 4 \\times 3 + 2 = 14. \\end{gathered}$$`,
       widget: { type: 'share', props: { total0: 14, groups0: 4 } },
     },
     {
@@ -577,7 +577,7 @@ Delen door honderd: twee nullen weg.`,
       title: 'Delen met mintekens',
       body: `Voor de tekens gelden dezelfde regels als bij keer, omdat delen terugrekenen is:
 
-$$(-12) : 3 = -4, \\quad \\text{want } 3 \\times (-4) = -12.$$
+$$\\begin{gathered} (-12) : 3 = -4, \\\\ \\text{want } 3 \\times (-4) = -12. \\end{gathered}$$
 
 Twee gelijke tekens geven plus, twee verschillende geven min.`,
     },
@@ -640,7 +640,7 @@ Waarom keer vóór plus? Denk aan geld: "$2$ euro plus $3$ boekjes van $4$ euro"
       title: 'Gelijke rang: van links naar rechts',
       body: `Keer en delen zijn even sterk; plus en min ook. Staan ze naast elkaar, dan reken je van **links naar rechts**:
 
-$$10 - 3 + 2 = 7 + 2 = 9, \\qquad 12 : 2 \\times 3 = 6 \\times 3 = 18.$$`,
+$$\\begin{gathered} 10 - 3 + 2 = 7 + 2 = 9, \\\\ 12 : 2 \\times 3 = 6 \\times 3 = 18. \\end{gathered}$$`,
     },
     {
       kind: 'input',
