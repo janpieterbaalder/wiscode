@@ -619,146 +619,212 @@ print(sigma1([[1, 1], [0, 1]]))
   ],
 };
 
-export const linalg: Course = {
-  id: 'lineaire-algebra',
-  track: 'wiskunde',
-  title: 'Lineaire algebra als meetkunde',
-  tagline: 'Vectoren, matrices en eigenwaarden — gezien als bewegingen van de ruimte.',
-  description: 'Lineaire algebra is de taal van computergraphics, kwantummechanica, statistiek en machine learning. Hier leer je haar zoals ze bedoeld is: een matrix is een transformatie van de ruimte, de determinant meet hoeveel oppervlakte er verandert, en eigenvectoren zijn de richtingen die niet van koers veranderen. Daarna los je stelsels op met de veegmethode, zoek je de best passende lijn door meetpunten en ontleed je elke matrix in draaien, rekken en draaien.',
-  level: 'midden',
-  art: 'matrix',
-  prereq: ['fundamenten'],
-  lessons: [
+// De vijf meetkundige basislessen: één idee per stap, eerst een voorbeeld, dan de regel.
+
+const vectoren: Lesson = {
+  id: 'la-vectoren',
+  title: 'Vectoren',
+  summary: 'Pijlen met lengte en richting: optellen, schalen en combineren.',
+  minutes: 13,
+  steps: [
     {
-      id: 'la-vectoren',
-      title: 'Vectoren',
-      summary: 'Pijlen met lengte en richting: optellen, schalen en combineren.',
-      minutes: 11,
-      steps: [
-        {
-          kind: 'learn',
-          title: 'Een pijl, of een lijstje getallen',
-          body: `Een **vector** in het vlak is een verplaatsing: zoveel naar rechts, zoveel omhoog. We schrijven
+      kind: 'learn',
+      title: 'Een verplaatsing',
+      body: `Een **vector** in het vlak is een verplaatsing: zoveel naar rechts, zoveel omhoog. "Drie naar rechts en één omhoog" schrijf je als
 
 $$\\mathbf a = \\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}.$$
 
-Natuurkundigen zien een pijl, informatici een lijst van twee getallen, wiskundigen een element van $\\mathbb R^2$. Het mooie is dat al die beelden hetzelfde rekenwerk geven.
-
-**Optellen** doe je coördinaat voor coördinaat, en meetkundig is het "kop aan staart": eerst $\\mathbf a$ lopen, dan $\\mathbf b$.`,
-          widget: { type: 'vectors', props: { mode0: 'sum' } },
-        },
-        {
-          kind: 'input',
-          question: 'Wat is de eerste coördinaat van $\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix} + \\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$?',
-          mode: 'number',
-          answer: -2,
-          explain: '$3 + (-5) = -2$; de tweede coördinaat is $1 + 2 = 3$.',
-        },
-        {
-          kind: 'learn',
-          title: 'Schalen',
-          body: `Vermenigvuldig je een vector met een getal $k$ (een **scalair**), dan wordt hij $|k|$ keer zo lang. Is $k$ negatief, dan draait hij bovendien om:
-
-$$k\\,\\mathbf a = \\begin{pmatrix} k a_1 \\\\ k a_2 \\end{pmatrix}.$$`,
-          widget: { type: 'vectors', props: { mode0: 'scale' } },
-        },
-        {
-          kind: 'learn',
-          title: 'Lineaire combinaties',
-          body: `Met optellen en schalen samen maak je **lineaire combinaties**: $s\\,\\mathbf a + t\\,\\mathbf b$. Een centrale vraag van het hele vak:
-
-> Welke vectoren kun je bereiken als combinatie van $\\mathbf a$ en $\\mathbf b$?
-
-Wijzen $\\mathbf a$ en $\\mathbf b$ in verschillende richtingen, dan bereik je **elk** punt in het vlak: ze **overspannen** $\\mathbb R^2$. Liggen ze op één lijn, dan blijf je op die lijn steken.`,
-        },
-        {
-          kind: 'choice',
-          question: 'Welk paar vectoren overspant het vlak **niet**?',
-          options: [
-            { text: '$\\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix}$ en $\\begin{pmatrix} -1 \\\\ -2 \\end{pmatrix}$', correct: true, why: 'De tweede is $-\\tfrac12$ keer de eerste: ze liggen op één lijn.' },
-            { text: '$\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$ en $\\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}$', why: 'Dit is de standaardbasis: alles is $x\\,\\mathbf e_1 + y\\,\\mathbf e_2$.' },
-            { text: '$\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ en $\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$', why: 'Twee loodrechte richtingen: die overspannen alles.' },
-          ],
-          explain: 'Vectoren die op één lijn liggen heten **lineair afhankelijk**: de een is een veelvoud van de ander.',
-        },
-        {
-          kind: 'input',
-          title: 'Een combinatie zoeken',
-          body: 'Schrijf $\\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix} = s \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} + t \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$. Dat geeft $s + t = 5$ en $s - t = 1$.',
-          question: 'Wat is $s$?',
-          mode: 'number',
-          answer: 3,
-          explain: 'Optellen geeft $2s = 6$, dus $s = 3$ en $t = 2$. Dit is het oplossen van een stelsel van twee lineaire vergelijkingen — de kern van het vak.',
-        },
-        {
-          kind: 'input',
-          question: 'Hoe lang is de vector $\\begin{pmatrix} 6 \\\\ 8 \\end{pmatrix}$?',
-          mode: 'number',
-          answer: 10,
-          explain: 'Met Pythagoras: $\\|\\mathbf v\\| = \\sqrt{6^2 + 8^2} = \\sqrt{100} = 10$.',
-        },
-      ],
+Je tekent hem als een pijl. Waar de pijl begint, maakt niet uit: alleen de lengte en de richting tellen.`,
     },
     {
-      id: 'la-inproduct',
-      title: 'Het inproduct',
-      summary: 'Eén getal dat lengte, hoek en loodrechtheid vangt.',
-      minutes: 11,
-      steps: [
-        {
-          kind: 'learn',
-          title: 'Twee definities die hetzelfde zijn',
-          body: `Het **inproduct** (dot product) van twee vectoren is
+      kind: 'choice',
+      question: 'Welke vector is "twee naar links en vier omhoog"?',
+      options: [
+        { text: '$\\begin{pmatrix} -2 \\\\ 4 \\end{pmatrix}$', correct: true, why: 'Eerst de beweging naar rechts (negatief is naar links), dan de beweging omhoog.' },
+        { text: '$\\begin{pmatrix} 4 \\\\ -2 \\end{pmatrix}$', why: 'De volgorde is omgedraaid: bovenaan staat de horizontale beweging.' },
+        { text: '$\\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix}$', why: 'Dit is twee naar **rechts**.' },
+      ],
+      explain: 'Bovenaan de horizontale coördinaat, onderaan de verticale.',
+    },
+    {
+      kind: 'learn',
+      title: 'Optellen',
+      body: `Twee verplaatsingen na elkaar zijn samen weer een verplaatsing. Eerst $\\mathbf a$ lopen, dan $\\mathbf b$: "kop aan staart". In getallen tel je per coördinaat op:
 
-$$\\mathbf a \\cdot \\mathbf b = a_1 b_1 + a_2 b_2.$$
+$$\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix} + \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} = \\begin{pmatrix} 4 \\\\ 3 \\end{pmatrix}.$$
 
-Algebraïsch is dat simpel vermenigvuldigen en optellen. Meetkundig blijkt
+Sleep de punten van de pijlen hieronder.`,
+      widget: { type: 'vectors', props: { mode0: 'sum' } },
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de eerste coördinaat van $\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix} + \\begin{pmatrix} -5 \\\\ 2 \\end{pmatrix}$?',
+      mode: 'number',
+      answer: -2,
+      explain: '$3 + (-5) = -2$. De tweede coördinaat is $1 + 2 = 3$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Schalen',
+      body: `Vermenigvuldig je een vector met een getal $k$, dan wordt hij $k$ keer zo lang:
+
+$$2\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} 6 \\\\ 2 \\end{pmatrix}.$$
+
+Is $k$ negatief, dan draait de pijl bovendien om. Zo'n getal heet een **scalair**: het schaalt.`,
+      widget: { type: 'vectors', props: { mode0: 'scale' } },
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de eerste coördinaat van $-2\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix}$?',
+      mode: 'number',
+      answer: -6,
+      explain: '$-2 \\cdot 3 = -6$. De hele vector is $\\binom{-6}{-2}$: twee keer zo lang, en omgedraaid.',
+    },
+    {
+      kind: 'learn',
+      title: 'De lengte',
+      body: `De lengte van een vector vind je met Pythagoras. De pijl is de schuine zijde van een rechthoekige driehoek:
+
+$$\\left\\| \\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix} \\right\\| = \\sqrt{3^2 + 4^2} = 5.$$`,
+    },
+    {
+      kind: 'input',
+      question: 'Hoe lang is de vector $\\begin{pmatrix} 6 \\\\ 8 \\end{pmatrix}$?',
+      mode: 'number',
+      answer: 10,
+      explain: '$\\sqrt{36 + 64} = \\sqrt{100} = 10$. Logisch: het is twee keer $\\binom34$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Lineaire combinaties',
+      body: `Met optellen en schalen samen maak je **lineaire combinaties**: $s\\,\\mathbf a + t\\,\\mathbf b$, met getallen $s$ en $t$. Een centrale vraag van het hele vak:
+
+> Welke vectoren kun je maken als combinatie van $\\mathbf a$ en $\\mathbf b$?
+
+Wijzen $\\mathbf a$ en $\\mathbf b$ in verschillende richtingen, dan bereik je **elk** punt in het vlak: ze **overspannen** het vlak. Liggen ze op één lijn, dan blijf je op die lijn steken.`,
+    },
+    {
+      kind: 'choice',
+      question: 'Welk paar vectoren overspant het vlak **niet**?',
+      options: [
+        { text: '$\\begin{pmatrix} 2 \\\\ 4 \\end{pmatrix}$ en $\\begin{pmatrix} -1 \\\\ -2 \\end{pmatrix}$', correct: true, why: 'De tweede is $-\\tfrac12$ keer de eerste: ze liggen op één lijn.' },
+        { text: '$\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$ en $\\begin{pmatrix} 0 \\\\ 1 \\end{pmatrix}$', why: 'Hiermee maak je elk punt: $\\binom xy = x\\binom10 + y\\binom01$.' },
+        { text: '$\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$ en $\\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$', why: 'Twee loodrechte richtingen: die overspannen alles.' },
+      ],
+      explain: 'Vectoren die op één lijn liggen, heten **lineair afhankelijk**: de een is een veelvoud van de ander.',
+    },
+    {
+      kind: 'input',
+      title: 'Een combinatie zoeken',
+      body: 'Schrijf $\\begin{pmatrix} 5 \\\\ 1 \\end{pmatrix} = s \\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix} + t \\begin{pmatrix} 1 \\\\ -1 \\end{pmatrix}$. Per coördinaat geeft dat $s + t = 5$ en $s - t = 1$.',
+      question: 'Wat is $s$?',
+      mode: 'number',
+      answer: 3,
+      hint: 'Tel de twee vergelijkingen bij elkaar op.',
+      explain: 'Optellen geeft $2s = 6$, dus $s = 3$ en $t = 2$. Een combinatie zoeken is een stelsel vergelijkingen oplossen: de kern van het vak.',
+    },
+  ],
+};
+
+const inproduct: Lesson = {
+  id: 'la-inproduct',
+  title: 'Het inproduct',
+  summary: 'Eén getal dat lengte, hoek en loodrechtheid vangt.',
+  minutes: 13,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Vermenigvuldigen en optellen',
+      body: `Het **inproduct** van twee vectoren is één getal. Vermenigvuldig de coördinaten paarsgewijs en tel op:
+
+$$\\begin{pmatrix} 3 \\\\ 1 \\end{pmatrix} \\cdot \\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix} = 3 \\cdot 1 + 1 \\cdot 2 = 5.$$
+
+In het algemeen: $\\mathbf a \\cdot \\mathbf b = a_1 b_1 + a_2 b_2$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $\\begin{pmatrix} 2 \\\\ -3 \\end{pmatrix} \\cdot \\begin{pmatrix} 4 \\\\ 1 \\end{pmatrix}$.',
+      mode: 'number',
+      answer: 5,
+      explain: '$2 \\cdot 4 + (-3) \\cdot 1 = 8 - 3 = 5$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Wat het meet',
+      body: `Meetkundig blijkt hetzelfde getal ook gelijk aan
 
 $$\\mathbf a \\cdot \\mathbf b = \\|\\mathbf a\\|\\,\\|\\mathbf b\\| \\cos\\theta,$$
 
-waarbij $\\theta$ de hoek tussen de pijlen is. Sleep hieronder en zie beide uitkomsten samen bewegen.`,
-          widget: { type: 'vectors', props: { mode0: 'dot', a0: [3, 1], b0: [1, 2.5] } },
-        },
-        {
-          kind: 'input',
-          question: 'Bereken $\\begin{pmatrix} 2 \\\\ -3 \\end{pmatrix} \\cdot \\begin{pmatrix} 4 \\\\ 1 \\end{pmatrix}$.',
-          mode: 'number',
-          answer: 5,
-          explain: '$2 \\cdot 4 + (-3) \\cdot 1 = 8 - 3 = 5$.',
-        },
-        {
-          kind: 'choice',
-          question: 'Wanneer is $\\mathbf a \\cdot \\mathbf b = 0$ (voor vectoren die niet nul zijn)?',
-          options: [
-            { text: 'Als ze loodrecht op elkaar staan', correct: true, why: '$\\cos 90^\\circ = 0$.' },
-            { text: 'Als ze in tegengestelde richting wijzen', why: 'Dan is $\\cos 180^\\circ = -1$: het inproduct is juist zo negatief mogelijk.' },
-            { text: 'Als ze even lang zijn', why: 'De lengte zegt niets over de hoek.' },
-          ],
-          explain: 'Loodrecht staan heet **orthogonaal**. Dit eenvoudige criterium is overal: van kleinste-kwadratenregressie tot de kolommen van een rotatiematrix.',
-        },
-        {
-          kind: 'learn',
-          title: 'Projectie',
-          body: `Het inproduct vertelt hoeveel van $\\mathbf a$ in de richting van $\\mathbf b$ wijst. De **projectie** van $\\mathbf a$ op $\\mathbf b$ is
+met $\\theta$ de hoek tussen de pijlen. Het inproduct meet dus hoeveel de twee pijlen dezelfde kant op wijzen. Sleep hieronder en zie beide uitkomsten samen bewegen.`,
+      widget: { type: 'vectors', props: { mode0: 'dot', a0: [3, 1], b0: [1, 2.5] } },
+    },
+    {
+      kind: 'choice',
+      question: 'Wanneer is $\\mathbf a \\cdot \\mathbf b = 0$, voor vectoren die niet nul zijn?',
+      options: [
+        { text: 'Als ze loodrecht op elkaar staan', correct: true, why: '$\\cos 90^\\circ = 0$.' },
+        { text: 'Als ze in tegengestelde richting wijzen', why: 'Dan is $\\cos 180^\\circ = -1$: het inproduct is juist zo negatief mogelijk.' },
+        { text: 'Als ze even lang zijn', why: 'De lengte zegt niets over de hoek.' },
+      ],
+      explain: 'Loodrecht heet ook **orthogonaal**. Dit eenvoudige criterium kom je overal tegen.',
+    },
+    {
+      kind: 'input',
+      question: 'Voor welke $k$ staat $\\begin{pmatrix} 2 \\\\ k \\end{pmatrix}$ loodrecht op $\\begin{pmatrix} 3 \\\\ -6 \\end{pmatrix}$?',
+      mode: 'number',
+      answer: 1,
+      explain: 'Het inproduct moet $0$ zijn: $2 \\cdot 3 + k \\cdot (-6) = 6 - 6k = 0$, dus $k = 1$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Het inproduct van twee vectoren is **negatief**. Wat weet je over de hoek ertussen?',
+      options: [
+        { text: 'Hij is groter dan $90^\\circ$', correct: true, why: 'Lengtes zijn positief, dus het teken komt van $\\cos\\theta$. Die is negatief tussen $90^\\circ$ en $180^\\circ$.' },
+        { text: 'Hij is kleiner dan $90^\\circ$', why: 'Dan is $\\cos\\theta$ positief, en het inproduct ook.' },
+        { text: 'Hij is precies $180^\\circ$', why: 'Dat kan, maar elke hoek boven $90^\\circ$ geeft een negatief inproduct.' },
+      ],
+      explain: 'Positief: ongeveer dezelfde kant op. Nul: loodrecht. Negatief: ongeveer tegengesteld.',
+    },
+    {
+      kind: 'learn',
+      title: 'Hoeken uitrekenen',
+      body: `Andersom kun je met het inproduct een hoek vinden:
+
+$$\\cos\\theta = \\frac{\\mathbf a \\cdot \\mathbf b}{\\|\\mathbf a\\|\\,\\|\\mathbf b\\|}.$$
+
+Voorbeeld: $\\binom10$ en $\\binom01$ hebben inproduct $0$, dus $\\cos\\theta = 0$ en $\\theta = 90^\\circ$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de hoek (in graden) tussen $\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$ en $\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$?',
+      mode: 'number',
+      answer: 45,
+      unit: '°',
+      hint: 'Het inproduct is $1$, de lengtes zijn $1$ en $\\sqrt2$.',
+      explain: '$\\cos\\theta = \\dfrac{1}{1 \\cdot \\sqrt2} \\approx 0{,}707$, dus $\\theta = 45^\\circ$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Projectie',
+      body: `Het inproduct vertelt ook hoeveel van $\\mathbf a$ in de richting van $\\mathbf b$ wijst. Die "schaduw" van $\\mathbf a$ op $\\mathbf b$, als het licht loodrecht op $\\mathbf b$ valt, heet de **projectie**:
 
 $$\\text{proj}_{\\mathbf b}\\,\\mathbf a = \\frac{\\mathbf a \\cdot \\mathbf b}{\\mathbf b \\cdot \\mathbf b}\\,\\mathbf b.$$
 
-In de figuur hierboven is dat de zwarte pijl langs $\\mathbf b$: de "schaduw" van $\\mathbf a$ als het licht loodrecht op $\\mathbf b$ valt.`,
-        },
-        {
-          kind: 'input',
-          question: 'Wat is de hoek (in graden) tussen $\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$ en $\\begin{pmatrix} 1 \\\\ 1 \\end{pmatrix}$?',
-          mode: 'number',
-          answer: 45,
-          unit: '°',
-          explain: '$\\cos\\theta = \\dfrac{1}{1 \\cdot \\sqrt2}$, dus $\\theta = 45^\\circ$.',
-        },
-        {
-          kind: 'code',
-          title: 'Hoeken uitrekenen',
-          body: 'Schrijf `inproduct(a, b)` voor vectoren van willekeurige lengte (als lijsten) en `hoek(a, b)` die de hoek in graden teruggeeft. Gebruik `math.acos` en `math.degrees`.',
-          lang: 'python',
-          starter: `import math
+In de figuur hierboven is dat de zwarte pijl langs $\\mathbf b$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Projecteer $\\begin{pmatrix} 3 \\\\ 4 \\end{pmatrix}$ op $\\begin{pmatrix} 1 \\\\ 0 \\end{pmatrix}$. Wat is de eerste coördinaat van de projectie?',
+      mode: 'number',
+      answer: 3,
+      explain: '$\\dfrac{3}{1}\\binom10 = \\binom30$. De schaduw op de horizontale as is gewoon de horizontale coördinaat.',
+    },
+    {
+      kind: 'code',
+      title: 'Hoeken uitrekenen',
+      body: 'Schrijf `inproduct(a, b)` voor vectoren van willekeurige lengte (als lijsten), en `hoek(a, b)` die de hoek in graden teruggeeft. Gebruik `math.acos` en `math.degrees`.',
+      lang: 'python',
+      starter: `import math
 
 def inproduct(a, b):
     return 0
@@ -766,7 +832,7 @@ def inproduct(a, b):
 def hoek(a, b):
     return 0
 `,
-          solution: `import math
+      solution: `import math
 
 def inproduct(a, b):
     return sum(x * y for x, y in zip(a, b))
@@ -775,91 +841,123 @@ def hoek(a, b):
     c = inproduct(a, b) / math.sqrt(inproduct(a, a) * inproduct(b, b))
     return math.degrees(math.acos(max(-1.0, min(1.0, c))))
 `,
-          tests: [
-            { name: 'inproduct in 2D', code: 'assert_equal(inproduct([2, -3], [4, 1]), 5)' },
-            { name: 'inproduct in 3D', code: 'assert_equal(inproduct([1, 2, 3], [4, 5, 6]), 32)' },
-            { name: 'loodrecht = 90°', code: 'assert abs(hoek([1, 0], [0, 5]) - 90) < 1e-9' },
-            { name: '45°', code: 'assert abs(hoek([1, 0], [1, 1]) - 45) < 1e-9' },
-          ],
-          hint: '`zip(a, b)` loopt de twee lijsten gelijk op.',
-          explain: 'Zo meet je ook "hoeken" tussen documenten of zoekvragen in 1000 dimensies: de **cosinusgelijkenis** in zoekmachines en taalmodellen is precies deze formule.',
-        },
+      tests: [
+        { name: 'inproduct in 2D', code: 'assert_equal(inproduct([2, -3], [4, 1]), 5)' },
+        { name: 'inproduct in 3D', code: 'assert_equal(inproduct([1, 2, 3], [4, 5, 6]), 32)' },
+        { name: 'loodrecht = 90°', code: 'assert abs(hoek([1, 0], [0, 5]) - 90) < 1e-9' },
+        { name: '45°', code: 'assert abs(hoek([1, 0], [1, 1]) - 45) < 1e-9' },
       ],
+      hint: '`zip(a, b)` loopt de twee lijsten gelijk op. De lengte van `a` is `math.sqrt(inproduct(a, a))`.',
+      explain: 'Zo meet je ook "hoeken" tussen documenten of zoekvragen in duizend dimensies: de **cosinusgelijkenis** in zoekmachines en taalmodellen is precies deze formule.',
     },
+  ],
+};
+
+const matrices: Lesson = {
+  id: 'la-matrices',
+  title: 'Matrices als transformaties',
+  summary: 'Een matrix vertelt waar de basisvectoren heen gaan; de rest volgt vanzelf.',
+  minutes: 16,
+  steps: [
     {
-      id: 'la-matrices',
-      title: 'Matrices als transformaties',
-      summary: 'Een matrix vertelt waar de basisvectoren heen gaan; de rest volgt vanzelf.',
-      minutes: 14,
-      steps: [
-        {
-          kind: 'learn',
-          title: 'Lineair betekent: het raster blijft recht',
-          body: `Een **lineaire transformatie** van het vlak vervormt de ruimte zó dat
+      kind: 'learn',
+      title: 'Het vlak vervormen',
+      body: `Stel je het vlak voor als een rubberen vel met een ruitjespatroon. Een **lineaire transformatie** rekt, draait, spiegelt of schuift dat vel, maar zo dat
 
 - rechte lijnen recht blijven;
-- evenwijdige lijnen evenwijdig blijven, met gelijke onderlinge afstanden;
+- evenwijdige lijnen evenwijdig blijven, op gelijke afstanden;
 - de oorsprong op zijn plek blijft.
 
-Daardoor ligt alles vast zodra je weet waar twee basisvectoren heen gaan: $\\hat\\imath = \\binom10$ en $\\hat\\jmath = \\binom01$.`,
-          widget: { type: 'matrix', props: { m0: [1, 1, 0, 1], showDet: false } },
-        },
-        {
-          kind: 'learn',
-          title: 'De kolommen zijn de beelden',
-          body: `Schrijf die twee beelden als kolommen naast elkaar en je hebt de **matrix**:
+Schuif hieronder aan "van identiteit naar M" en kijk hoe het raster vervormt.`,
+      widget: { type: 'matrix', props: { m0: [1, 1, 0, 1], showDet: false } },
+    },
+    {
+      kind: 'learn',
+      title: 'Twee pijlen zijn genoeg',
+      body: `Omdat het raster recht blijft, ligt alles vast zodra je weet waar twee pijlen heen gaan: $\\hat\\imath = \\binom10$ (rood) en $\\hat\\jmath = \\binom01$ (blauw).
 
-$$M = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}, \\qquad \\hat\\imath \\mapsto \\binom{a}{c}, \\quad \\hat\\jmath \\mapsto \\binom{b}{d}.$$
+Neem $\\binom{4}{-1}$: dat is $4\\hat\\imath - \\hat\\jmath$. Gaat $\\hat\\imath$ naar $\\binom20$ en $\\hat\\jmath$ naar $\\binom13$, dan gaat $\\binom{4}{-1}$ naar
 
-Een willekeurige vector $\\binom xy = x\\,\\hat\\imath + y\\,\\hat\\jmath$ gaat dus naar $x\\binom ac + y\\binom bd$:
+$$4\\binom20 - \\binom13 = \\binom{7}{-3}.$$`,
+    },
+    {
+      kind: 'input',
+      question: 'Met dezelfde transformatie: waar gaat $\\binom{1}{1}$ heen? Geef de tweede coördinaat.',
+      mode: 'number',
+      answer: 3,
+      explain: '$\\binom11 = \\hat\\imath + \\hat\\jmath$ gaat naar $\\binom20 + \\binom13 = \\binom33$.',
+    },
+    {
+      kind: 'learn',
+      title: 'De matrix',
+      body: `Zet de beelden van $\\hat\\imath$ en $\\hat\\jmath$ als kolommen naast elkaar, en je hebt de **matrix**:
+
+$$M = \\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix}.$$
+
+Eerste kolom: waar $\\hat\\imath$ heen gaat. Tweede kolom: waar $\\hat\\jmath$ heen gaat.`,
+    },
+    {
+      kind: 'learn',
+      title: 'Matrix keer vector',
+      body: `Algemeen gaat $\\binom xy = x\\,\\hat\\imath + y\\,\\hat\\jmath$ naar $x$ keer de eerste kolom plus $y$ keer de tweede:
 
 $$\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}\\binom xy = \\binom{ax + by}{cx + dy}.$$
 
-Dat is matrix-vectorvermenigvuldiging — geen trucje, maar gewoon *lineaire combinatie van de kolommen*.`,
-        },
-        {
-          kind: 'input',
-          question: 'Bereken de eerste coördinaat van $\\begin{pmatrix} 2 & 1 \\\\ 0 & 3 \\end{pmatrix}\\binom{4}{-1}$.',
-          mode: 'number',
-          answer: 7,
-          explain: '$4 \\binom20 + (-1)\\binom13 = \\binom{8 - 1}{0 - 3} = \\binom{7}{-3}$.',
-        },
-        {
-          kind: 'choice',
-          question: 'Welke matrix draait het vlak $90^\\circ$ tegen de klok in?',
-          options: [
-            { text: '$\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$', correct: true, why: '$\\hat\\imath$ gaat naar $\\binom01$ (omhoog) en $\\hat\\jmath$ naar $\\binom{-1}0$ (links).' },
-            { text: '$\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$', why: 'Deze draait $90^\\circ$ **met** de klok mee.' },
-            { text: '$\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}$', why: 'Dit is een draaiing over $180^\\circ$.' },
-          ],
-          explain: 'Algemeen: draaien over hoek $\\theta$ is $\\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$. Probeer de knop *Draaiing 45°* in de figuur.',
-        },
-        {
-          kind: 'learn',
-          title: 'Na elkaar uitvoeren = vermenigvuldigen',
-          body: `Eerst $B$ toepassen en dan $A$ is weer lineair. De matrix daarvan is het **product** $AB$ (let op: van rechts naar links lezen, net als bij functies $f(g(x))$).
+Dat is matrix-vectorvermenigvuldiging. Geen trucje, maar gewoon een lineaire combinatie van de kolommen.`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken de eerste coördinaat van $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}\\binom{5}{1}$.',
+      mode: 'number',
+      answer: 7,
+      explain: '$5\\binom13 + 1\\binom24 = \\binom{5 + 2}{15 + 4} = \\binom{7}{19}$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Welke matrix draait het vlak $90^\\circ$ tegen de klok in?',
+      options: [
+        { text: '$\\begin{pmatrix} 0 & -1 \\\\ 1 & 0 \\end{pmatrix}$', correct: true, why: '$\\hat\\imath$ gaat naar $\\binom01$ (omhoog) en $\\hat\\jmath$ naar $\\binom{-1}0$ (links).' },
+        { text: '$\\begin{pmatrix} 0 & 1 \\\\ -1 & 0 \\end{pmatrix}$', why: 'Deze draait $90^\\circ$ **met** de klok mee.' },
+        { text: '$\\begin{pmatrix} -1 & 0 \\\\ 0 & -1 \\end{pmatrix}$', why: 'Dit is een draaiing over $180^\\circ$.' },
+      ],
+      explain: 'Kijk gewoon waar $\\hat\\imath$ en $\\hat\\jmath$ heen moeten. Algemeen is draaien over hoek $\\theta$ de matrix $\\begin{pmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{pmatrix}$. Probeer de knop *Draaiing 45°* in de figuur.',
+    },
+    {
+      kind: 'learn',
+      title: 'Na elkaar uitvoeren',
+      body: `Eerst $B$ toepassen en dan $A$ is weer een lineaire transformatie. De matrix daarvan heet het **product** $AB$. Lees van rechts naar links, net als bij functies $f(g(x))$.
 
-De kolommen van $AB$ zijn $A$ toegepast op de kolommen van $B$. Daarom is matrixvermenigvuldiging **niet commutatief**: eerst draaien en dan afschuiven is iets anders dan eerst afschuiven en dan draaien.`,
-        },
-        {
-          kind: 'input',
-          question: 'Bereken het element linksboven van $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}\\begin{pmatrix} 5 & 6 \\\\ 7 & 8 \\end{pmatrix}$.',
-          mode: 'number',
-          answer: 19,
-          explain: 'Rij 1 maal kolom 1: $1 \\cdot 5 + 2 \\cdot 7 = 19$. Het hele product is $\\begin{pmatrix} 19 & 22 \\\\ 43 & 50 \\end{pmatrix}$.',
-        },
-        {
-          kind: 'code',
-          title: 'Matrixvermenigvuldiging',
-          body: 'Schrijf `matmul(A, B)` voor matrices als lijsten van rijen. Element $(i, j)$ van het product is het inproduct van rij $i$ van $A$ met kolom $j$ van $B$.',
-          lang: 'python',
-          starter: `def matmul(A, B):
+De kolommen van $AB$ zijn $A$ toegepast op de kolommen van $B$. Zo komt de regel "rij keer kolom" tevoorschijn: element $(i, j)$ van $AB$ is rij $i$ van $A$ maal kolom $j$ van $B$.`,
+    },
+    {
+      kind: 'input',
+      question: 'Bereken het element linksboven van $\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}\\begin{pmatrix} 5 & 6 \\\\ 7 & 8 \\end{pmatrix}$.',
+      mode: 'number',
+      answer: 19,
+      explain: 'Rij 1 maal kolom 1: $1 \\cdot 5 + 2 \\cdot 7 = 19$. Het hele product is $\\begin{pmatrix} 19 & 22 \\\\ 43 & 50 \\end{pmatrix}$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Is eerst draaien en dan afschuiven hetzelfde als eerst afschuiven en dan draaien?',
+      options: [
+        { text: 'Nee: bij matrices is $AB$ meestal niet gelijk aan $BA$', correct: true, why: 'Probeer het met een boek: eerst kantelen en dan duwen geeft iets anders dan eerst duwen en dan kantelen.' },
+        { text: 'Ja: vermenigvuldigen mag je altijd omdraaien', why: 'Bij gewone getallen wel, bij matrices niet.' },
+        { text: 'Alleen als beide matrices draaiingen zijn', why: 'Twee draaiingen in het vlak mag je inderdaad omwisselen, maar een afschuiving is geen draaiing.' },
+      ],
+      explain: 'Matrixvermenigvuldiging is **niet commutatief**. De volgorde doet ertoe.',
+    },
+    {
+      kind: 'code',
+      title: 'Matrixvermenigvuldiging',
+      body: 'Schrijf `matmul(A, B)` voor matrices als lijsten van rijen. Element $(i, j)$ van het product is het inproduct van rij $i$ van $A$ met kolom $j$ van $B$.',
+      lang: 'python',
+      starter: `def matmul(A, B):
     n, m, p = len(A), len(B), len(B[0])
     C = [[0] * p for _ in range(n)]
     # vul C[i][j] in
     return C
 `,
-          solution: `def matmul(A, B):
+      solution: `def matmul(A, B):
     n, m, p = len(A), len(B), len(B[0])
     C = [[0] * p for _ in range(n)]
     for i in range(n):
@@ -867,173 +965,214 @@ De kolommen van $AB$ zijn $A$ toegepast op de kolommen van $B$. Daarom is matrix
             C[i][j] = sum(A[i][k] * B[k][j] for k in range(m))
     return C
 `,
-          tests: [
-            { name: '2×2-voorbeeld', code: 'assert_equal(matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]]), [[19, 22], [43, 50]])' },
-            { name: 'niet commutatief', code: 'assert matmul([[1, 1], [0, 1]], [[0, -1], [1, 0]]) != matmul([[0, -1], [1, 0]], [[1, 1], [0, 1]])' },
-            { name: 'niet-vierkant: (2×3)(3×1)', code: 'assert_equal(matmul([[1, 2, 3], [4, 5, 6]], [[1], [0], [-1]]), [[-2], [-2]])' },
-          ],
-          explain: 'Drie geneste lussen: $n \\cdot m \\cdot p$ vermenigvuldigingen. Voor grote matrices bestaan slimmere algoritmen (Strassen, 1969), en GPU’s zijn in wezen machines voor precies deze bewerking.',
-        },
+      tests: [
+        { name: '2×2-voorbeeld', code: 'assert_equal(matmul([[1, 2], [3, 4]], [[5, 6], [7, 8]]), [[19, 22], [43, 50]])' },
+        { name: 'niet commutatief', code: 'assert matmul([[1, 1], [0, 1]], [[0, -1], [1, 0]]) != matmul([[0, -1], [1, 0]], [[1, 1], [0, 1]])' },
+        { name: 'niet-vierkant: (2×3)(3×1)', code: 'assert_equal(matmul([[1, 2, 3], [4, 5, 6]], [[1], [0], [-1]]), [[-2], [-2]])' },
       ],
+      hint: 'Twee lussen over `i` en `j`, en daarbinnen `sum(A[i][k] * B[k][j] for k in range(m))`.',
+      explain: 'Drie geneste lussen: $n \\cdot m \\cdot p$ vermenigvuldigingen. Voor grote matrices bestaan slimmere algoritmen (Strassen, $1969$), en grafische kaarten zijn in wezen machines voor precies deze bewerking.',
     },
-    stelsels,
+  ],
+};
+
+const determinant: Lesson = {
+  id: 'la-determinant',
+  title: 'De determinant',
+  summary: 'Hoeveel keer groter of kleiner wordt oppervlakte?',
+  minutes: 13,
+  steps: [
     {
-      id: 'la-determinant',
-      title: 'De determinant',
-      summary: 'Hoeveel keer groter of kleiner wordt oppervlakte?',
-      minutes: 11,
-      steps: [
-        {
-          kind: 'learn',
-          title: 'De oppervlaktefactor',
-          body: `Volg het rode eenheidsvierkant. Na de transformatie is het een parallellogram. Omdat de transformatie lineair is, worden **alle** oppervlaktes met dezelfde factor vermenigvuldigd. Die factor heet de **determinant**:
+      kind: 'learn',
+      title: 'Hoeveel groter?',
+      body: `Neem de matrix $\\begin{pmatrix} 2 & 0 \\\\ 0 & 3 \\end{pmatrix}$. Die rekt alles $2$ keer uit in de breedte en $3$ keer in de hoogte. Het eenheidsvierkant wordt een rechthoek van $2$ bij $3$: oppervlakte $6$.
 
-$$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc.$$`,
-          widget: { type: 'matrix', props: { m0: [2, 1, 0.5, 1.5], showDet: true } },
-        },
-        {
-          kind: 'input',
-          question: 'Bereken $\\det\\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\end{pmatrix}$.',
-          mode: 'number',
-          answer: 10,
-          explain: '$3 \\cdot 4 - 1 \\cdot 2 = 10$: elk gebied wordt tien keer zo groot.',
-        },
-        {
-          kind: 'choice',
-          question: 'Wat betekent een **negatieve** determinant?',
-          options: [
-            { text: 'De ruimte wordt gespiegeld: de oriëntatie draait om', correct: true, why: 'Na de transformatie ligt $\\hat\\jmath$ rechts van $\\hat\\imath$ in plaats van links.' },
-            { text: 'De oppervlakte wordt negatief', why: 'Oppervlakte wordt geschaald met $|\\det|$; het teken gaat over oriëntatie.' },
-            { text: 'De matrix is fout', why: 'Een spiegeling heeft gewoon $\\det = -1$.' },
-          ],
-          explain: 'Probeer de knop *Spiegeling* in de figuur: $\\det = -1$.',
-        },
-        {
-          kind: 'learn',
-          title: 'Determinant nul: de ruimte klapt in',
-          body: `Is $\\det M = 0$, dan wordt het eenheidsvierkant platgedrukt tot een lijnstuk (of een punt). Het hele vlak valt op een lijn. Gevolgen:
+Omdat het raster recht blijft, wordt **elk** gebied $6$ keer zo groot. Dat getal heet de **determinant**.`,
+    },
+    {
+      kind: 'learn',
+      title: 'De formule',
+      body: `Volg het rode eenheidsvierkant hieronder. Na de transformatie is het een parallellogram. Zijn oppervlakte is
 
-- er zijn verschillende vectoren met hetzelfde beeld, dus je kunt de transformatie niet terugdraaien: $M$ heeft **geen inverse**;
-- de kolommen liggen op één lijn: ze zijn **lineair afhankelijk**;
-- het stelsel $M\\mathbf x = \\mathbf b$ heeft geen of oneindig veel oplossingen.
+$$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc.$$
 
-Probeer de knop *Projectie*.`,
-        },
-        {
-          kind: 'input',
-          question: 'Voor welke $k$ is $\\begin{pmatrix} 2 & 6 \\\\ 1 & k \\end{pmatrix}$ niet inverteerbaar?',
-          mode: 'number',
-          answer: 3,
-          explain: '$2k - 6 = 0$ geeft $k = 3$. Dan is de tweede kolom $3$ keer de eerste.',
-        },
-        {
-          kind: 'choice',
-          question: 'Welke eigenschap volgt direct uit "de determinant is de oppervlaktefactor"?',
-          options: [
-            { text: '$\\det(AB) = \\det A \\cdot \\det B$', correct: true, why: 'Eerst schaalt $B$ de oppervlakte met $\\det B$, dan $A$ nog eens met $\\det A$.' },
-            { text: '$\\det(A + B) = \\det A + \\det B$', why: 'Dit is in het algemeen onwaar; probeer $A = B = I$.' },
-            { text: '$\\det(2A) = 2\\det A$', why: 'In 2D is $\\det(2A) = 4 \\det A$: beide richtingen worden verdubbeld.' },
-          ],
-          explain: 'Met algebra alleen is $\\det(AB) = \\det A \\det B$ een vervelende berekening. Met het meetkundige beeld is het vanzelfsprekend.',
-        },
-        {
-          kind: 'input',
-          title: 'De inverse',
-          body: 'Voor $\\det M \\neq 0$ geldt $M^{-1} = \\dfrac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$.',
-          question: 'Wat is het element linksboven van de inverse van $\\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\end{pmatrix}$?',
-          mode: 'number',
-          answer: '4/10',
-          explain: '$\\dfrac{d}{\\det} = \\dfrac{4}{10} = 0{,}4$.',
-        },
+Controle: bij $\\begin{pmatrix} 2 & 0 \\\\ 0 & 3 \\end{pmatrix}$ geeft dat $2 \\cdot 3 - 0 \\cdot 0 = 6$.`,
+      widget: { type: 'matrix', props: { m0: [2, 1, 0.5, 1.5], showDet: true } },
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $\\det\\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\end{pmatrix}$.',
+      mode: 'number',
+      answer: 10,
+      explain: '$3 \\cdot 4 - 1 \\cdot 2 = 10$: elk gebied wordt tien keer zo groot.',
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de determinant van de afschuiving $\\begin{pmatrix} 1 & 1 \\\\ 0 & 1 \\end{pmatrix}$?',
+      mode: 'number',
+      answer: 1,
+      explain: '$1 \\cdot 1 - 1 \\cdot 0 = 1$. Het vierkant wordt scheef geduwd, maar houdt dezelfde oppervlakte: zelfde basis, zelfde hoogte.',
+    },
+    {
+      kind: 'choice',
+      question: 'Wat betekent een **negatieve** determinant?',
+      options: [
+        { text: 'De ruimte wordt gespiegeld: de oriëntatie draait om', correct: true, why: 'Na de transformatie ligt $\\hat\\jmath$ rechts van $\\hat\\imath$ in plaats van links.' },
+        { text: 'De oppervlakte wordt negatief', why: 'Oppervlakte wordt geschaald met $|\\det|$; het teken gaat over spiegelen.' },
+        { text: 'De matrix is fout', why: 'Een spiegeling heeft gewoon $\\det = -1$.' },
       ],
+      explain: 'Probeer de knop *Spiegeling* in de figuur: $\\det = -1$.',
     },
-    basis,
     {
-      id: 'la-eigen',
-      title: 'Eigenvectoren en eigenwaarden',
-      summary: 'De richtingen die een transformatie alleen uitrekt — en wat je ermee kunt.',
-      minutes: 16,
-      steps: [
-        {
-          kind: 'learn',
-          title: 'Richtingen die blijven',
-          body: `De meeste vectoren worden door een matrix van richting veranderd. Maar sommige blijven op hun eigen lijn liggen en worden alleen uitgerekt (of gekrompen, of omgedraaid):
+      kind: 'learn',
+      title: 'Determinant nul',
+      body: `Is $\\det M = 0$, dan wordt het eenheidsvierkant platgedrukt tot een lijnstuk of een punt. Het hele vlak valt op een lijn. Probeer de knop *Projectie*.
+
+Gevolgen:
+
+- Verschillende punten komen op dezelfde plek terecht. Je kunt de transformatie dus niet terugdraaien: $M$ heeft **geen inverse**.
+- De kolommen liggen op één lijn: ze zijn **lineair afhankelijk**.`,
+    },
+    {
+      kind: 'input',
+      question: 'Voor welke $k$ is $\\begin{pmatrix} 2 & 6 \\\\ 1 & k \\end{pmatrix}$ niet terug te draaien?',
+      mode: 'number',
+      answer: 3,
+      explain: '$2k - 6 = 0$ geeft $k = 3$. Dan is de tweede kolom $3$ keer de eerste.',
+    },
+    {
+      kind: 'choice',
+      question: 'Welke eigenschap volgt direct uit "de determinant is de oppervlaktefactor"?',
+      options: [
+        { text: '$\\det(AB) = \\det A \\cdot \\det B$', correct: true, why: 'Eerst schaalt $B$ de oppervlakte met $\\det B$, dan $A$ nog eens met $\\det A$.' },
+        { text: '$\\det(A + B) = \\det A + \\det B$', why: 'Dit is in het algemeen onwaar. Probeer $A = B = I$: links $4$, rechts $2$.' },
+        { text: '$\\det(2A) = 2\\det A$', why: 'In het vlak is $\\det(2A) = 4 \\det A$: beide richtingen worden verdubbeld.' },
+      ],
+      explain: 'Met alleen algebra is $\\det(AB) = \\det A \\det B$ een vervelende berekening. Met het meetkundige beeld is het vanzelfsprekend.',
+    },
+    {
+      kind: 'learn',
+      title: 'De inverse',
+      body: `Is $\\det M \\neq 0$, dan kun je $M$ terugdraaien. De **inverse** $M^{-1}$ doet precies het omgekeerde:
+
+$$M^{-1} = \\frac{1}{ad - bc}\\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}.$$
+
+Je ziet meteen waarom $\\det M = 0$ niet mag: dan zou je door nul delen.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is het element linksboven van de inverse van $\\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\end{pmatrix}$?',
+      mode: 'number',
+      answer: '4/10',
+      explain: '$\\dfrac{d}{\\det} = \\dfrac{4}{10} = 0{,}4$.',
+    },
+  ],
+};
+
+const eigen: Lesson = {
+  id: 'la-eigen',
+  title: 'Eigenvectoren en eigenwaarden',
+  summary: 'De richtingen die een transformatie alleen uitrekt, en wat je ermee kunt.',
+  minutes: 18,
+  steps: [
+    {
+      kind: 'learn',
+      title: 'Richtingen die blijven',
+      body: `De meeste vectoren worden door een matrix van richting veranderd. Maar sommige blijven op hun eigen lijn liggen. Ze worden alleen uitgerekt, gekrompen of omgedraaid:
 
 $$A\\mathbf v = \\lambda\\mathbf v.$$
 
-Zo'n $\\mathbf v \\neq \\mathbf 0$ heet een **eigenvector**, en de rekfactor $\\lambda$ de **eigenwaarde**. Zet *Eigenvectoren* aan en kijk: de zwarte pijlen blijven op de gestippelde lijnen.`,
-          widget: { type: 'matrix', props: { m0: [2, 1, 1, 2], showEigen: true } },
-        },
-        {
-          kind: 'choice',
-          question: 'Voor $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$: wat is $A\\binom11$?',
-          options: [
-            { text: '$\\binom33$, dus $\\binom11$ is een eigenvector met $\\lambda = 3$', correct: true },
-            { text: '$\\binom21$, dus het is geen eigenvector', why: 'Reken rij maal vector: $2 + 1 = 3$ voor beide rijen.' },
-            { text: '$\\binom11$, dus $\\lambda = 1$', why: 'De vector wordt wel degelijk uitgerekt.' },
-          ],
-          explain: 'En $\\binom{1}{-1}$ gaat naar $\\binom{1}{-1}$: een eigenvector met $\\lambda = 1$.',
-        },
-        {
-          kind: 'learn',
-          title: 'Eigenwaarden uitrekenen',
-          body: `$A\\mathbf v = \\lambda\\mathbf v$ betekent $(A - \\lambda I)\\mathbf v = \\mathbf 0$ met $\\mathbf v \\neq \\mathbf 0$. Dat kan alleen als $A - \\lambda I$ de ruimte platdrukt, dus
+Zo'n $\\mathbf v \\neq \\mathbf 0$ heet een **eigenvector**, en de rekfactor $\\lambda$ (lambda) de **eigenwaarde**. In de figuur blijven de zwarte pijlen op de gestippelde lijnen.`,
+      widget: { type: 'matrix', props: { m0: [2, 1, 1, 2], showEigen: true } },
+    },
+    {
+      kind: 'choice',
+      question: 'Voor $A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$: wat is $A\\binom11$?',
+      options: [
+        { text: '$\\binom33$, dus $\\binom11$ is een eigenvector met $\\lambda = 3$', correct: true, why: 'Rij maal vector: $2 + 1 = 3$ en $1 + 2 = 3$. Dat is $3\\binom11$.' },
+        { text: '$\\binom21$, dus het is geen eigenvector', why: 'Reken rij maal vector: $2 + 1 = 3$ voor beide rijen.' },
+        { text: '$\\binom11$, dus $\\lambda = 1$', why: 'De vector wordt wel degelijk uitgerekt.' },
+      ],
+      explain: 'De pijl blijft op zijn lijn en wordt drie keer zo lang.',
+    },
+    {
+      kind: 'input',
+      question: 'Bereken $A\\binom{1}{-1}$ voor dezelfde $A$. Met welke eigenwaarde is $\\binom{1}{-1}$ een eigenvector?',
+      mode: 'number',
+      answer: 1,
+      explain: '$\\binom{2 - 1}{1 - 2} = \\binom{1}{-1}$: de vector blijft precies gelijk, dus $\\lambda = 1$.',
+    },
+    {
+      kind: 'learn',
+      title: 'Eigenwaarden vinden',
+      body: `Hoe vind je eigenwaarden zonder te raden? $A\\mathbf v = \\lambda\\mathbf v$ kun je schrijven als
 
-$$\\det(A - \\lambda I) = 0.$$
+$$(A - \\lambda I)\\mathbf v = \\mathbf 0, \\qquad \\mathbf v \\neq \\mathbf 0.$$
 
-Voor een $2 \\times 2$-matrix is dat een kwadratische vergelijking, de **karakteristieke vergelijking**:
+Hier is $I$ de eenheidsmatrix. Er wordt dus een vector die geen nul is op nul afgebeeld. Dat kan alleen als $A - \\lambda I$ de ruimte platdrukt. Dus moet $\\det(A - \\lambda I) = 0$.`,
+    },
+    {
+      kind: 'learn',
+      title: 'De karakteristieke vergelijking',
+      body: `Voor $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$ is $\\det(A - \\lambda I) = (a - \\lambda)(d - \\lambda) - bc$. Uitgewerkt:
 
 $$\\lambda^2 - (a + d)\\lambda + (ad - bc) = 0.$$
 
-Het **spoor** $a + d$ is de som van de eigenwaarden; de **determinant** hun product.`,
-        },
-        {
-          kind: 'input',
-          question: 'Wat is de grootste eigenwaarde van $\\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$?',
-          mode: 'number',
-          answer: 5,
-          hint: 'Spoor $7$, determinant $10$: $\\lambda^2 - 7\\lambda + 10 = 0$.',
-          explain: '$(\\lambda - 5)(\\lambda - 2) = 0$, dus $\\lambda = 5$ en $\\lambda = 2$. Controle: $5 + 2 = 7$ en $5 \\cdot 2 = 10$.',
-        },
-        {
-          kind: 'choice',
-          question: 'Een draaiing over $45^\\circ$ heeft geen reële eigenvectoren. Waarom niet?',
-          options: [
-            { text: 'Elke vector verandert van richting, dus geen enkele lijn blijft liggen', correct: true, why: 'De eigenwaarden zijn complex: $e^{\\pm i\\pi/4}$. Complexe getallen en draaiingen horen bij elkaar — zie de cursus Complexe getallen.' },
-            { text: 'Omdat de determinant nul is', why: 'Een draaiing heeft $\\det = 1$.' },
-            { text: 'Omdat alle vectoren eigenvectoren zijn', why: 'Dat geldt alleen voor veelvouden van de identiteit.' },
-          ],
-        },
-        {
-          kind: 'learn',
-          title: 'Toepassing: Fibonacci in één formule',
-          body: `De Fibonaccigetallen $0, 1, 1, 2, 3, 5, 8, \\ldots$ voldoen aan $F_{n+1} = F_n + F_{n-1}$. In matrixvorm:
+Het getal $a + d$ heet het **spoor**: de som van de eigenwaarden. De determinant $ad - bc$ is hun product.`,
+    },
+    {
+      kind: 'input',
+      question: 'Wat is de grootste eigenwaarde van $\\begin{pmatrix} 4 & 1 \\\\ 2 & 3 \\end{pmatrix}$?',
+      mode: 'number',
+      answer: 5,
+      hint: 'Spoor $7$, determinant $10$: $\\lambda^2 - 7\\lambda + 10 = 0$.',
+      explain: '$(\\lambda - 5)(\\lambda - 2) = 0$, dus $\\lambda = 5$ en $\\lambda = 2$. Controle: $5 + 2 = 7$ en $5 \\cdot 2 = 10$.',
+    },
+    {
+      kind: 'choice',
+      question: 'Een draaiing over $45^\\circ$ heeft geen reële eigenvectoren. Waarom niet?',
+      options: [
+        { text: 'Elke vector verandert van richting, dus geen enkele lijn blijft liggen', correct: true, why: 'De eigenwaarden zijn complex: $e^{\\pm i\\pi/4}$. Complexe getallen en draaiingen horen bij elkaar; zie de cursus Complexe getallen.' },
+        { text: 'Omdat de determinant nul is', why: 'Een draaiing heeft $\\det = 1$.' },
+        { text: 'Omdat alle vectoren eigenvectoren zijn', why: 'Dat geldt alleen voor een veelvoud van de eenheidsmatrix.' },
+      ],
+      explain: 'De karakteristieke vergelijking heeft dan geen reële oplossingen.',
+    },
+    {
+      kind: 'learn',
+      title: 'Fibonacci als matrix',
+      body: `De Fibonaccigetallen $0, 1, 1, 2, 3, 5, 8, \\ldots$ voldoen aan $F_{n+1} = F_n + F_{n-1}$: elk getal is de som van de vorige twee. Met een matrix:
 
 $$\\binom{F_{n+1}}{F_n} = \\begin{pmatrix} 1 & 1 \\\\ 1 & 0 \\end{pmatrix}\\binom{F_n}{F_{n-1}}.$$
 
-Dus $\\binom{F_{n+1}}{F_n} = A^n \\binom10$. De eigenwaarden van $A$ zijn de wortels van $\\lambda^2 - \\lambda - 1 = 0$:
+Elke stap in de rij is dus één keer vermenigvuldigen met dezelfde matrix $A$. Na $n$ stappen staat er $A^n \\binom10$.`,
+      widget: { type: 'matrix', props: { m0: [1, 1, 1, 0], showEigen: true } },
+    },
+    {
+      kind: 'learn',
+      title: 'Langs de eigenvectoren',
+      body: `De eigenwaarden van $A$ zijn de oplossingen van $\\lambda^2 - \\lambda - 1 = 0$:
 
-$$\\varphi = \\frac{1 + \\sqrt5}{2} \\approx 1{,}618, \\qquad \\psi = \\frac{1 - \\sqrt5}{2} \\approx -0{,}618.$$
+$$\\begin{gathered} \\varphi = \\frac{1 + \\sqrt5}{2} \\approx 1{,}618, \\\\ \\psi = \\frac{1 - \\sqrt5}{2} \\approx -0{,}618. \\end{gathered}$$
 
-Langs de eigenvectoren is $A^n$ gewoon $\\varphi^n$ en $\\psi^n$. Dat geeft de **formule van Binet**: $F_n = \\dfrac{\\varphi^n - \\psi^n}{\\sqrt5}$.`,
-          widget: { type: 'matrix', props: { m0: [1, 1, 1, 0], showEigen: true } },
-        },
-        {
-          kind: 'input',
-          question: 'De verhouding $F_{n+1}/F_n$ nadert voor grote $n$ een vast getal. Welk? (Typ een uitdrukking of een decimaal getal.)',
-          mode: 'number',
-          answer: '(1+sqrt(5))/2',
-          tolerance: 1e-4,
-          explain: 'De gulden snede $\\varphi$. Omdat $|\\psi| < 1$ verdwijnt $\\psi^n$, en groeit $F_n$ als $\\varphi^n / \\sqrt5$. De grootste eigenwaarde bepaalt het langetermijngedrag — hetzelfde principe zit achter Google’s PageRank.',
-        },
-        {
-          kind: 'code',
-          title: 'Snel machtsverheffen',
-          body: `Bereken $F_n$ via $A^n$ met **herhaald kwadrateren**: $A^{2k} = (A^k)^2$ en $A^{2k+1} = A \\cdot A^{2k}$. Zo heb je maar $\\approx 2\\log_2 n$ vermenigvuldigingen nodig, in plaats van $n$.
+Langs de eigenvectoren is $n$ keer vermenigvuldigen met $A$ gewoon $n$ keer rekken: met $\\varphi^n$ en $\\psi^n$. Dat geeft de **formule van Binet**: $F_n = \\dfrac{\\varphi^n - \\psi^n}{\\sqrt5}$.`,
+    },
+    {
+      kind: 'input',
+      question: 'De verhouding $F_{n+1}/F_n$ nadert voor grote $n$ een vast getal. Welk? Typ een uitdrukking of een kommagetal.',
+      mode: 'number',
+      answer: '(1+sqrt(5))/2',
+      tolerance: 1e-4,
+      explain: 'De gulden snede $\\varphi$. Omdat $|\\psi| < 1$, verdwijnt $\\psi^n$, en groeit $F_n$ als $\\varphi^n / \\sqrt5$. De grootste eigenwaarde bepaalt het gedrag op de lange duur. Hetzelfde principe zit achter PageRank van Google.',
+    },
+    {
+      kind: 'code',
+      title: 'Snel machtsverheffen',
+      body: `Bereken $F_n$ via $A^n$ met **herhaald kwadrateren**: $A^{2k} = (A^k)^2$ en $A^{2k+1} = A \\cdot A^{2k}$. Zo heb je maar ongeveer $2\\log_2 n$ vermenigvuldigingen nodig, in plaats van $n$.
 
-Schrijf \`mat_macht(A, n)\` voor $2 \\times 2$-matrices en daarmee \`fib(n)\`.`,
-          lang: 'python',
-          starter: `def mat_mul(A, B):
+Schrijf \`mat_macht(A, n)\` voor $2 \\times 2$-matrices. De functie \`fib(n)\` gebruikt hem al.`,
+      lang: 'python',
+      starter: `def mat_mul(A, B):
     return [[A[0][0]*B[0][0] + A[0][1]*B[1][0], A[0][0]*B[0][1] + A[0][1]*B[1][1]],
             [A[1][0]*B[0][0] + A[1][1]*B[1][0], A[1][0]*B[0][1] + A[1][1]*B[1][1]]]
 
@@ -1045,7 +1184,7 @@ def mat_macht(A, n):
 def fib(n):
     return mat_macht([[1, 1], [1, 0]], n)[0][1]
 `,
-          solution: `def mat_mul(A, B):
+      solution: `def mat_mul(A, B):
     return [[A[0][0]*B[0][0] + A[0][1]*B[1][0], A[0][0]*B[0][1] + A[0][1]*B[1][1]],
             [A[1][0]*B[0][0] + A[1][1]*B[1][0], A[1][0]*B[0][1] + A[1][1]*B[1][1]]]
 
@@ -1061,17 +1200,25 @@ def mat_macht(A, n):
 def fib(n):
     return mat_macht([[1, 1], [1, 0]], n)[0][1]
 `,
-          tests: [
-            { name: 'fib(10) = 55', code: 'assert_equal(fib(10), 55)' },
-            { name: 'fib(0) = 0 en fib(1) = 1', code: 'assert fib(0) == 0 and fib(1) == 1' },
-            { name: 'fib(300) exact (63 cijfers)', code: 'assert_equal(fib(300), 222232244629420445529739893461909967206666939096499764990979600)' },
-          ],
-          hint: 'Kijk naar de bits van `n`: is het laagste bit 1, vermenigvuldig dan het resultaat met `A`. Kwadrateer daarna `A` en halveer `n`.',
-          explain: 'Dit algoritme — *exponentiation by squaring* — gebruik je straks opnieuw om in RSA enorme machten modulo $n$ te berekenen.',
-        },
+      tests: [
+        { name: 'fib(10) = 55', code: 'assert_equal(fib(10), 55)' },
+        { name: 'fib(0) = 0 en fib(1) = 1', code: 'assert fib(0) == 0 and fib(1) == 1' },
+        { name: 'fib(300) exact (63 cijfers)', code: 'assert_equal(fib(300), 222232244629420445529739893461909967206666939096499764990979600)' },
       ],
+      hint: 'Kijk naar de bits van `n`: is het laagste bit 1, vermenigvuldig dan het resultaat met `A`. Kwadrateer daarna `A` en halveer `n`.',
+      explain: 'Dit algoritme, herhaald kwadrateren, gebruik je ook in RSA om enorme machten modulo $n$ te berekenen.',
     },
-    orthogonaal,
-    svd,
   ],
+};
+
+export const linalg: Course = {
+  id: 'lineaire-algebra',
+  track: 'wiskunde',
+  title: 'Lineaire algebra als meetkunde',
+  tagline: 'Vectoren, matrices en eigenwaarden, gezien als bewegingen van de ruimte.',
+  description: 'Lineaire algebra is de taal van computergraphics, kwantummechanica, statistiek en machine learning. Hier leer je haar zoals ze bedoeld is: een matrix is een transformatie van de ruimte, de determinant meet hoeveel oppervlakte er verandert, en eigenvectoren zijn de richtingen die niet van koers veranderen. Daarna los je stelsels op met de veegmethode, zoek je de best passende lijn door meetpunten en ontleed je elke matrix in draaien, rekken en draaien.',
+  level: 'midden',
+  art: 'matrix',
+  prereq: ['fundamenten'],
+  lessons: [vectoren, inproduct, matrices, stelsels, determinant, basis, eigen, orthogonaal, svd],
 };
