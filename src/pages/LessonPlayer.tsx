@@ -182,7 +182,7 @@ function Player({ lessonId, lesson }: { lessonId: string; lesson: Lesson }) {
         {idx === 0 && <div className="muted small" style={{ fontWeight: 600, marginTop: 6 }}>{course.title}</div>}
         <h2 className="step-title"><Md src={step.title ?? (idx === 0 ? lesson.title : defaultTitle(step))} inline /></h2>
         {step.body && <Md src={step.body} />}
-        {step.widget && <Widget spec={step.widget} />}
+        {step.widget && <Widget key={`${lesson.id}-${idx}`} spec={step.widget} />}
         {step.kind === 'choice' && <ChoiceView step={step} value={st.r as number[]} onChange={(v) => patch(idx, { r: v })} checked={st.status !== 'idle'} />}
         {step.kind === 'input' && <InputView step={step} value={st.r as string} onChange={(v) => patch(idx, { r: v })} checked={st.status !== 'idle'} correct={st.status === 'ok'} onSubmit={check} />}
         {step.kind === 'order' && <OrderView step={step} value={st.r as number[]} onChange={(v) => patch(idx, { r: v })} checked={st.status !== 'idle'} />}

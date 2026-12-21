@@ -18,6 +18,8 @@ export const WIDGETS: Record<string, [Group, string]> = {
   fourier: ['calculus', 'Fourier'],
   vectors: ['linalg', 'Vectors'],
   matrix: ['linalg', 'Matrix'],
+  gauss: ['linalg', 'Gauss'],
+  svd: ['linalg', 'Svd'],
   complexmul: ['complex', 'ComplexMul'],
   roots: ['complex', 'Roots'],
   euler: ['complex', 'EulerLimit'],

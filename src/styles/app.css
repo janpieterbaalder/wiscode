@@ -394,6 +394,14 @@ p { margin: 0 0 0.9em; }
 .ctl label { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; color: var(--ink-2); font-weight: 600; }
 .ctl label output { font-family: var(--mono); color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
 .ctl input[type='range'] { width: 100%; height: 32px; accent-color: var(--red); }
+.gmat { display: grid; gap: 4px 6px; align-items: center; font-family: var(--mono); font-size: 16px; padding: 12px 2px 4px; max-width: 440px; }
+.gmat .gh { text-align: center; color: var(--ink-3); font-size: 13px; font-style: italic; }
+.gmat .gl { font-size: 13px; color: var(--ink-3); padding-right: 4px; font-weight: 700; }
+.gmat .gc { text-align: center; padding: 7px 2px; border-radius: 6px; background: var(--paper); transition: background 0.2s; overflow-wrap: anywhere; }
+.gmat .gc.hot { background: var(--red-soft); }
+.gmat .gc.piv { box-shadow: inset 0 0 0 2px var(--red); }
+.gmat .gbar { align-self: stretch; border-left: 2px solid var(--ink-3); }
+@media (prefers-reduced-motion: reduce) { .gmat .gc { transition: none; } }
 .seg { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 4px 2px; }
 .seg button { height: 38px; padding: 0 14px; border-radius: 19px; border: 0; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 600; font-size: 14.5px; cursor: pointer; }
 .seg button[aria-pressed='true'] { background: var(--ink); color: var(--paper); box-shadow: none; }
