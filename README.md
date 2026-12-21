@@ -4,7 +4,7 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 
 ## Wat er in zit
 
-**17 cursussen met 97 lessen en 695 oefeningen** (en 21 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
+**18 cursussen met 103 lessen en 732 oefeningen** (en 20 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
 
 | Wiskunde | Code |
 |---|---|
@@ -13,6 +13,7 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 | Meetkunde en goniometrie — hoeken, Pythagoras, sinus, de aarde meten | Algoritmen — O-notatie, zoeken, sorteren, recursie, DP, grafen |
 | Rekenen met geld en groei — procenten, rente op rente, inflatie, lenen | Machine learning vanaf nul — tot backpropagation |
 | Cijfers kritisch lezen — gemiddelden, grafieken, samenhang, onderzoek | |
+| Wiskunde van muziek — trillingen, verhoudingen, stemmingen, ritme | |
 | Fundamenten — priemgetallen, breuken, machten, functies | |
 | Logica, bewijs en grafen — waarheidstabellen, inductie, Euler | |
 | Analyse — limieten, afgeleiden, integralen, integratietechnieken | |
@@ -22,7 +23,7 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 | Complexe getallen — Euler, Mandelbrot | |
 | Oneindige reeksen en Fourier — Taylor, Parseval, DFT | |
 
-Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (62 widgets), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (67) die in de browser draaien en automatisch getest worden.
+Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (69 widgets, sommige met geluid), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (68) die in de browser draaien en automatisch getest worden.
 
 Verder: herhaling met gespreide herhaling (Leitner), een Lab met code-speeltuin en functieplotter, zoeken, voortgang, reeksen en XP, licht/donker thema. Alles werkt zonder account; voortgang staat in `localStorage`.
 

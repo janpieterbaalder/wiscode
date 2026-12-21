@@ -135,25 +135,6 @@ export const planned: Course[] = [
   },
   // ---------- nieuw: wiskunde ----------
   {
-    id: 'muziek',
-    track: 'wiskunde',
-    title: 'Wiskunde van muziek',
-    tagline: 'Trillingen, verhoudingen en twaalf tonen: waarom muziek klinkt zoals ze klinkt.',
-    description: 'Muziek is wiskunde die je kunt horen. Een toon is een trilling, een octaaf is een verdubbeling, en de twaalf tonen van de piano zijn een slim compromis waar sinds Pythagoras over wordt gepuzzeld. Je ontdekt waarom sommige samenklanken mooi klinken, waarom een fluit en een viool dezelfde toon anders laten klinken, en hoe ritmes werken met breuken en delers.',
-    level: 'basis',
-    art: 'wave',
-    prereq: ['rekenen'],
-    lessons: [],
-    planned: [
-      { title: 'Geluid is trilling', summary: 'Frequentie, toonhoogte en waarom een korte snaar hoger klinkt.' },
-      { title: 'Verhoudingen en samenklank', summary: 'Octaaf 2 : 1, kwint 3 : 2: eenvoudige breuken klinken samen mooi.' },
-      { title: 'Het komma van Pythagoras', summary: 'Twaalf kwinten zijn bijna, maar net niet, zeven octaven.' },
-      { title: 'Gelijkzwevende stemming', summary: 'Elke halve toon keer $2^{1/12}$: logaritmen op het toetsenbord.' },
-      { title: 'Boventonen en klankkleur', summary: 'Waarom een fluit en een viool anders klinken: Fourier in je oor.' },
-      { title: 'Ritme en delers', summary: 'Maatsoorten, polyritmes en het kleinste gemene veelvoud.' },
-    ],
-  },
-  {
     id: 'oneindig',
     track: 'wiskunde',
     title: 'Oneindigheid',

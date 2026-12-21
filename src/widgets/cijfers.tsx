@@ -387,7 +387,7 @@ export function Sample({ p = 40, k0 = 1, bias0 = false, choose = false }: { p?: 
       <div className="controls">
         <Slider id="sa-n" label="mensen per peiling" value={k} min={0} max={SIZES.length - 1} step={1} onChange={setK} show={String(n)} />
       </div>
-      <div style={{ padding: '6px 4px 0' }}><button className="btn ghost small" onClick={() => setSeed((s) => s + 1)}>Nieuwe peilingen</button></div>
+      <div style={{ padding: '6px 4px 0' }}><button className="btn ghost" onClick={() => setSeed((s) => s + 1)}>Nieuwe peilingen</button></div>
     </Frame>
   );
 }
@@ -436,7 +436,7 @@ export function Trial({ way0 = 'zelf', effect = 0 }: { way0?: 'zelf' | 'loten'; 
         <span>conditie vooraf: <b>{nl(stats[0].fit * 10, 1)}</b> tegen <b>{nl(stats[1].fit * 10, 1)}</b> (op 10)</span>
       </div>
       <Seg options={[{ v: 'zelf' as const, label: 'patiënten kiezen zelf' }, { v: 'loten' as const, label: 'loten' }]} value={way} onChange={setWay} />
-      <div style={{ padding: '6px 4px 0' }}><button className="btn ghost small" onClick={() => setSeed((s) => s + 1)}>Nieuwe patiënten</button></div>
+      <div style={{ padding: '6px 4px 0' }}><button className="btn ghost" onClick={() => setSeed((s) => s + 1)}>Nieuwe patiënten</button></div>
     </Frame>
   );
 }
@@ -478,7 +478,7 @@ export function Studies({ k0 = 20, effect = 0 }: { k0?: number; effect?: number 
       <div className="controls">
         <Slider id="st-k" label="aantal onderzoeken" value={k} min={1} max={40} step={1} onChange={setK} show={String(k)} />
       </div>
-      <div style={{ padding: '6px 4px 0' }}><button className="btn ghost small" onClick={() => setSeed((s) => s + 1)}>Nieuwe onderzoeken</button></div>
+      <div style={{ padding: '6px 4px 0' }}><button className="btn ghost" onClick={() => setSeed((s) => s + 1)}>Nieuwe onderzoeken</button></div>
     </Frame>
   );
 }
