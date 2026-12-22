@@ -7,26 +7,6 @@ export const planned: Course[] = [
   // ---------- nieuw: wiskunde ----------
   // ---------- nieuw: code ----------
   {
-    id: 'taalmodellen',
-    track: 'code',
-    title: 'Hoe taalmodellen werken',
-    tagline: 'Van tekst naar getallen en terug: wat er gebeurt als een AI een zin afmaakt.',
-    description: 'Een taalmodel voorspelt steeds het volgende stukje tekst. Achter dat eenvoudige idee zit een keten van wiskunde die je stap voor stap nabouwt: tekst opknippen in tokens, woorden als vectoren waarin betekenis een richting is, een voorspeller die alleen telt, en attention, het mechanisme waarmee een model kiest op welke eerdere woorden het let. Je leert ook waar zulke modellen de mist in gaan.',
-    level: 'gevorderd',
-    art: 'attention',
-    prereq: ['ml'],
-    lessons: [],
-    planned: [
-      { title: 'Het volgende woord', summary: 'Tekst voorspellen door te tellen: een model op basis van woordparen.' },
-      { title: 'Tokens', summary: 'Waarom een model niet in woorden maar in stukjes woord rekent.' },
-      { title: 'Woorden als vectoren', summary: 'Betekenis als richting: koning − man + vrouw ≈ koningin.' },
-      { title: 'Attention', summary: 'Welke eerdere woorden zijn nu belangrijk? Gewogen gemiddelden met softmax.' },
-      { title: 'De transformer', summary: 'Lagen van attention en kleine netwerken, en hoe ze getraind worden.' },
-      { title: 'Kiezen uit kansen', summary: 'Temperatuur, en waarom hetzelfde model verschillende antwoorden geeft.' },
-      { title: 'Grenzen', summary: 'Verzinsels, vooroordelen uit de data en waarom controleren nodig blijft.' },
-    ],
-  },
-  {
     id: 'quantum',
     track: 'code',
     title: 'Quantumcomputing',

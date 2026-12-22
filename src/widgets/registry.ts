@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim' | 'beeld' | 'net' | 'struct' | 'func' | 'taal' | 'pnp';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim' | 'beeld' | 'net' | 'struct' | 'func' | 'taal' | 'pnp' | 'taalmodel';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -231,4 +231,13 @@ export const WIDGETS: Record<string, [Group, string]> = {
   slimzoeken: ['pnp', 'SatSolver'],
   wachters: ['pnp', 'Guards'],
   landkaart: ['pnp', 'ComplexityMap'],
+  woordteller: ['taalmodel', 'NextWord'],
+  tokenknip: ['taalmodel', 'TokenMerge'],
+  woordkaart: ['taalmodel', 'WordMap'],
+  letop: ['taalmodel', 'LookBack'],
+  softmax: ['taalmodel', 'SoftmaxBars'],
+  laagjes: ['taalmodel', 'TransformerFlow'],
+  gewichten: ['taalmodel', 'ParamCount'],
+  temperatuur: ['taalmodel', 'Temperature'],
+  plakker: ['taalmodel', 'FluentNonsense'],
 };
