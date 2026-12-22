@@ -58,7 +58,7 @@ a { color: inherit; }
 button { font: inherit; color: inherit; }
 pre, .scroll { overflow-x: auto; }
 code { font-family: var(--mono); font-size: 0.9em; overflow-wrap: anywhere; }
-code, pre, kbd, .editor, .cm-editor, textarea, input.answer { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; }
+code, pre, kbd, .editor, .cm-editor, textarea, input.answer, .input { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; }
 :focus-visible { outline: 2.5px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
 ::selection { background: var(--red); color: #fff; }
 
