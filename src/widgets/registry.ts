@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim' | 'beeld' | 'net' | 'struct';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim' | 'beeld' | 'net' | 'struct' | 'func';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -211,4 +211,10 @@ export const WIDGETS: Record<string, [Group, string]> = {
   zoekboom: ['struct', 'SearchTree'],
   heap: ['struct', 'HeapTree'],
   groepen: ['struct', 'UnionFind'],
+  zuiver: ['func', 'PureMachine'],
+  lopendeband: ['func', 'Pipeline'],
+  rugzakje: ['func', 'Backpack'],
+  delen: ['func', 'Sharing'],
+  sporen: ['func', 'TwoTracks'],
+  lambda: ['func', 'LambdaSteps'],
 };
