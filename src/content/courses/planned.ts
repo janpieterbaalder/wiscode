@@ -135,25 +135,6 @@ export const planned: Course[] = [
   },
   // ---------- nieuw: wiskunde ----------
   {
-    id: 'meerdim',
-    track: 'wiskunde',
-    title: 'Analyse in meer dimensies',
-    tagline: 'Hellingen, bergen en dalen als er meer dan één knop is om aan te draaien.',
-    description: 'De echte wereld hangt zelden van één getal af. Temperatuur hangt af van plaats én tijd, de fout van een neuraal netwerk van miljoenen gewichten. Je leert landschappen lezen met hoogtelijnen, de gradiënt vinden als de steilste weg omhoog, optimaliseren met een voorwaarde erbij, en volumes uitrekenen met meervoudige integralen.',
-    level: 'gevorderd',
-    art: 'contour',
-    prereq: ['analyse', 'lineaire-algebra'],
-    lessons: [],
-    planned: [
-      { title: 'Functies van twee variabelen', summary: 'Landschappen, hoogtelijnen en kleurenkaarten.' },
-      { title: 'Partiële afgeleiden', summary: 'De helling als je maar in één richting loopt.' },
-      { title: 'De gradiënt', summary: 'De steilste weg omhoog, en waarom die loodrecht op de hoogtelijnen staat.' },
-      { title: 'Maxima met een voorwaarde', summary: 'Lagrangevermenigvuldigers: het hoogste punt op een wandelpad.' },
-      { title: 'Dubbele integralen', summary: 'Het volume onder een landschap, in plakjes.' },
-      { title: 'Vectorvelden', summary: 'Stroming, divergentie en rotatie: bronnen en draaikolken.' },
-    ],
-  },
-  {
     id: 'optimalisatie',
     track: 'wiskunde',
     title: 'Optimalisatie: het beste kiezen',
