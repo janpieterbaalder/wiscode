@@ -134,26 +134,6 @@ export const planned: Course[] = [
     ],
   },
   // ---------- nieuw: wiskunde ----------
-  {
-    id: 'optimalisatie',
-    track: 'wiskunde',
-    title: 'Optimalisatie: het beste kiezen',
-    tagline: 'Roosters, routes en recepten: de wiskunde van de beste keuze binnen grenzen.',
-    description: 'Een bakker met beperkt meel, een vervoerder met honderd adressen, een ziekenhuis dat diensten moet roosteren: allemaal zoeken ze het beste binnen grenzen. Je leert zulke problemen in wiskunde vertalen, ziet waarom het beste antwoord van een lineair probleem altijd op een hoekpunt ligt, en ontdekt wanneer zoeken makkelijk is en wanneer je slimme benaderingen nodig hebt.',
-    level: 'midden',
-    art: 'polytope',
-    prereq: ['lineaire-algebra'],
-    lessons: [],
-    planned: [
-      { title: 'Problemen in formules vangen', summary: 'Doel, keuzes en beperkingen opschrijven.' },
-      { title: 'Lineair programmeren', summary: 'Het beste hoekpunt van een veelhoek, eerst met een tekening.' },
-      { title: 'De simplexmethode', summary: 'Van hoekpunt naar beter hoekpunt, tot het niet beter kan.' },
-      { title: 'Schaduwprijzen', summary: 'Wat een extra kilo meel oplevert: dualiteit.' },
-      { title: 'Convex en niet-convex', summary: 'Waarom één dal makkelijk is en een gebergte moeilijk.' },
-      { title: 'Gehele keuzes', summary: 'Ja of nee, één of twee: waarom roosters zo lastig zijn.' },
-      { title: 'Heuristieken', summary: 'Gesimuleerd uitgloeien en andere manieren om goed genoeg te zoeken.' },
-    ],
-  },
   // ---------- nieuw: code ----------
   {
     id: 'software',
