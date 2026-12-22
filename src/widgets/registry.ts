@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim' | 'beeld';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim' | 'beeld' | 'net';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -194,4 +194,12 @@ export const WIDGETS: Record<string, [Group, string]> = {
   bollicht: ['beeld', 'LitBall'],
   straalbol: ['beeld', 'RayBall'],
   raytracer: ['beeld', 'RayTracer'],
+  pakketten: ['net', 'PacketTrip'],
+  gerucht: ['net', 'Gossip'],
+  ipbits: ['net', 'IpBits'],
+  tcplijn: ['net', 'TcpLine'],
+  dnsweg: ['net', 'DnsWalk'],
+  paginaladen: ['net', 'PageLoad'],
+  certificaat: ['net', 'Certificate'],
+  meekijken: ['net', 'Eavesdrop'],
 };
