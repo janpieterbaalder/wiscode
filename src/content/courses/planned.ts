@@ -5,24 +5,6 @@ import type { Course } from '../../types';
 
 export const planned: Course[] = [
   {
-    id: 'functioneel',
-    track: 'code',
-    title: 'Functioneel programmeren',
-    tagline: 'Programmeren met functies als bouwstenen — van lambda tot monade.',
-    description: 'Functioneel programmeren vermijdt veranderlijke toestand en bouwt programma’s uit kleine, zuivere functies. Je leert map, filter en reduce, recursie, onveranderlijke data, en de lambdacalculus waarop het allemaal rust.',
-    level: 'gevorderd',
-    art: 'lambda',
-    prereq: ['python'],
-    lessons: [],
-    planned: [
-      { title: 'Zuivere functies', summary: 'Waarom geen bijwerkingen code begrijpelijk maakt.' },
-      { title: 'Map, filter en reduce', summary: 'Lussen vervangen door transformaties.' },
-      { title: 'Closures en currying', summary: 'Functies die functies maken.' },
-      { title: 'Onveranderlijke datastructuren', summary: 'Delen zonder kopiëren.' },
-      { title: 'De lambdacalculus', summary: 'Rekenen met alleen functies — zelfs getallen.' },
-    ],
-  },
-  {
     id: 'interpreter',
     track: 'code',
     title: 'Bouw je eigen programmeertaal',
