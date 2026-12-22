@@ -24,6 +24,7 @@ const groups: Record<Group, Loader> = {
   spel: () => import('./spel'),
   topo: () => import('./topo'),
   info: () => import('./info'),
+  meer: () => import('./meer'),
 };
 
 
