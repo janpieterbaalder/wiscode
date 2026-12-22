@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -169,4 +169,10 @@ export const WIDGETS: Record<string, [Group, string]> = {
   uniform: ['reeel', 'UniformBand'],
   popcorn: ['reeel', 'Popcorn'],
   monster: ['reeel', 'Monster'],
+  testbank: ['soft', 'TestBench'],
+  dekking: ['soft', 'Coverage'],
+  stapvoorstap: ['soft', 'Stepper'],
+  foutzoeker: ['soft', 'BugHunt'],
+  opknappen: ['soft', 'Refactor'],
+  takken: ['soft', 'Branches'],
 };

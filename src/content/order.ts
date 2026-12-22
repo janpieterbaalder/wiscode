@@ -4,10 +4,10 @@ export const ORDER: string[] = [
   // wiskunde
   'rekenen', 'algebra', 'meetkunde', 'geld', 'cijfers', 'muziek', 'fundamenten', 'discreet', 'oneindig', 'analyse', 'lineaire-algebra', 'getaltheorie', 'kansrekening', 'speltheorie', 'complexe-getallen', 'reeksen', 'topologie', 'informatie', 'meerdim', 'optimalisatie', 'dv', 'abstracte-algebra', 'reele-analyse',
   // code
-  'python', 'data', 'computers', 'algoritmen', 'ml',
+  'python', 'data', 'computers', 'algoritmen', 'software', 'ml',
   // in ontwikkeling: wiskunde
   
   // in ontwikkeling: code
-  'software', 'simulatie', 'graphics', 'netwerken', 'datastructuren', 'functioneel', 'interpreter',
+  'simulatie', 'graphics', 'netwerken', 'datastructuren', 'functioneel', 'interpreter',
   'complexiteit', 'taalmodellen', 'quantum',
 ];

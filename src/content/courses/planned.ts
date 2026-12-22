@@ -80,25 +80,6 @@ export const planned: Course[] = [
   // ---------- nieuw: wiskunde ----------
   // ---------- nieuw: code ----------
   {
-    id: 'software',
-    track: 'code',
-    title: 'Goed programmeren: testen en debuggen',
-    tagline: 'Code die werkt is stap één. Code die blijft werken is het echte vak.',
-    description: 'Programmeren is voor een groot deel fouten vinden en voorkomen. Je leert tests schrijven vóór de code, systematisch zoeken naar een fout in plaats van gokken, code leesbaar maken voor je toekomstige zelf en veilig veranderen met versiebeheer. Zo bouw je programma\'s die kunnen groeien zonder in te storten.',
-    level: 'midden',
-    art: 'tests',
-    prereq: ['python'],
-    lessons: [],
-    planned: [
-      { title: 'Eerst de test', summary: 'Beschrijf wat de code moet doen voordat je hem schrijft.' },
-      { title: 'Randgevallen', summary: 'Lege lijsten, nul en negatieve getallen: waar fouten zich verstoppen.' },
-      { title: 'Systematisch debuggen', summary: 'Halveren, printen en een vermoeden toetsen in plaats van gokken.' },
-      { title: 'Leesbare code', summary: 'Goede namen, kleine functies en commentaar dat uitlegt waarom.' },
-      { title: 'Refactoren', summary: 'Code verbeteren zonder het gedrag te veranderen, met tests als vangnet.' },
-      { title: 'Versiebeheer', summary: 'Git in begrippen: momentopnames, takken en samenvoegen.' },
-    ],
-  },
-  {
     id: 'simulatie',
     track: 'code',
     title: 'Simuleren met toeval',
