@@ -29,6 +29,7 @@ const groups: Record<Group, Loader> = {
   dv: () => import('./dv'),
   groep: () => import('./groep'),
   reeel: () => import('./reeel'),
+  soft: () => import('./soft'),
 };
 
 
