@@ -5,24 +5,6 @@ import type { Course } from '../../types';
 
 export const planned: Course[] = [
   {
-    id: 'interpreter',
-    track: 'code',
-    title: 'Bouw je eigen programmeertaal',
-    tagline: 'Van tekst naar boom naar uitvoering: schrijf een interpreter.',
-    description: 'In dit project bouw je stap voor stap een kleine programmeertaal: een tokenizer, een parser die een syntaxboom maakt, en een interpreter die hem uitvoert — met variabelen, functies en recursie. Daarna begrijp je elke programmeertaal beter.',
-    level: 'gevorderd',
-    art: 'parser',
-    prereq: ['python', 'algoritmen'],
-    lessons: [],
-    planned: [
-      { title: 'Tokens', summary: 'Tekst opknippen in woorden, getallen en symbolen.' },
-      { title: 'Recursive descent parsing', summary: 'Een grammatica omzetten in een boom.' },
-      { title: 'Een rekenmachine', summary: 'Expressies evalueren met voorrangsregels.' },
-      { title: 'Variabelen en omgevingen', summary: 'Waar wordt een naam opgezocht?' },
-      { title: 'Functies en closures', summary: 'Recursie en lexicale scope.' },
-    ],
-  },
-  {
     id: 'complexiteit',
     track: 'code',
     title: 'Berekenbaarheid en P vs NP',
