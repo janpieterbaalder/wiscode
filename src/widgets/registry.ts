@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim' | 'beeld';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -184,4 +184,14 @@ export const WIDGETS: Record<string, [Group, string]> = {
   regelrij: ['sim', 'RowRule'],
   leven: ['sim', 'Life'],
   herhalingen: ['sim', 'Replications'],
+  pixelbeeld: ['beeld', 'PixelArt'],
+  rgb: ['beeld', 'RgbMixer'],
+  lijnstuk: ['beeld', 'PixelLine'],
+  omvormen: ['beeld', 'Transform2D'],
+  ooglijn: ['beeld', 'EyeLine'],
+  kubus: ['beeld', 'CubeView'],
+  invalshoek: ['beeld', 'Incidence'],
+  bollicht: ['beeld', 'LitBall'],
+  straalbol: ['beeld', 'RayBall'],
+  raytracer: ['beeld', 'RayTracer'],
 };
