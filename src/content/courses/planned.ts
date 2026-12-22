@@ -80,26 +80,6 @@ export const planned: Course[] = [
   // ---------- nieuw: wiskunde ----------
   // ---------- nieuw: code ----------
   {
-    id: 'netwerken',
-    track: 'code',
-    title: 'Hoe het internet werkt',
-    tagline: 'Van jouw scherm naar een server aan de andere kant van de wereld, in een fractie van een seconde.',
-    description: 'Het internet is een netwerk van netwerken zonder centrale baas. Je volgt een bericht op zijn reis: opgeknipt in pakketjes, voorzien van adressen, doorgestuurd door routers die zelf de weg zoeken, gecontroleerd op fouten en onderweg versleuteld. Daarna weet je wat er allemaal gebeurt als je een webadres intypt.',
-    level: 'midden',
-    art: 'packets',
-    prereq: ['computers'],
-    lessons: [],
-    planned: [
-      { title: 'Pakketjes', summary: 'Waarom berichten in stukjes reizen, elk stukje langs zijn eigen weg.' },
-      { title: 'Adressen', summary: 'IP-adressen, poorten en waarom IPv6 nodig werd.' },
-      { title: 'De weg vinden', summary: 'Hoe routers zonder overzicht toch een korte route vinden.' },
-      { title: 'Betrouwbaar versturen', summary: 'TCP: nummeren, bevestigen en opnieuw sturen.' },
-      { title: 'Namen opzoeken', summary: 'DNS: het telefoonboek van het internet.' },
-      { title: 'Een webpagina openen', summary: 'HTTP, en wat er gebeurt tussen Enter en het beeld.' },
-      { title: 'Veilig verbinden', summary: 'TLS: een geheime sleutel afspreken terwijl iedereen meeluistert.' },
-    ],
-  },
-  {
     id: 'taalmodellen',
     track: 'code',
     title: 'Hoe taalmodellen werken',
