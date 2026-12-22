@@ -80,25 +80,6 @@ export const planned: Course[] = [
   // ---------- nieuw: wiskunde ----------
   // ---------- nieuw: code ----------
   {
-    id: 'simulatie',
-    track: 'code',
-    title: 'Simuleren met toeval',
-    tagline: 'Laat de computer duizend keer dobbelen en ontdek wat formules moeilijk vertellen.',
-    description: 'Sommige vragen zijn met formules lastig en met een simulatie kinderspel. Je leert hoe een computer toeval maakt, schat π met willekeurige stippen, laat een dronkenman wandelen, modelleert hoe een virus zich verspreidt en bouwt werelden uit een paar simpele regels, zoals Conways Game of Life. En je leert wanneer je een simulatie mag vertrouwen.',
-    level: 'midden',
-    art: 'walk',
-    prereq: ['python', 'kansrekening'],
-    lessons: [],
-    planned: [
-      { title: 'Toeval uit een rekenmachine', summary: 'Pseudotoeval: voorspelbare getallen die er willekeurig uitzien.' },
-      { title: 'Monte Carlo', summary: 'π schatten door stippen te gooien, en hoe de fout krimpt.' },
-      { title: 'De dronkenmanswandeling', summary: 'Willekeurige stappen, en hoe ver je gemiddeld komt.' },
-      { title: 'Een epidemie simuleren', summary: 'Vatbaar, besmet, hersteld: het SIR-model in stappen.' },
-      { title: 'Cellulaire automaten', summary: 'Conways Game of Life: leven uit een paar regels.' },
-      { title: 'Kun je het vertrouwen?', summary: 'Hoeveel herhalingen genoeg zijn, en hoe je een simulatie controleert.' },
-    ],
-  },
-  {
     id: 'graphics',
     track: 'code',
     title: 'Computergraphics: van pixel tot 3D',
