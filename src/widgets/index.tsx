@@ -36,6 +36,7 @@ const groups: Record<Group, Loader> = {
   struct: () => import('./struct'),
   func: () => import('./func'),
   taal: () => import('./taal'),
+  pnp: () => import('./pnp'),
 };
 
 
