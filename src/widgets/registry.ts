@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -153,4 +153,12 @@ export const WIDGETS: Record<string, [Group, string]> = {
   stelsel: ['dv', 'PhasePortrait'],
   logistisch: ['dv', 'LogisticMap'],
   lorenz: ['dv', 'Lorenz'],
+  vierkant: ['groep', 'SquareSym'],
+  groepstabel: ['groep', 'CayleyTable'],
+  permutatie: ['groep', 'Permutation'],
+  vijftien: ['groep', 'Fifteen'],
+  nevenklassen: ['groep', 'Cosets'],
+  homomorfisme: ['groep', 'Homomorphism'],
+  maaltabel: ['groep', 'ModTable'],
+  wortelrondje: ['groep', 'RootLoops'],
 };

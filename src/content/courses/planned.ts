@@ -5,25 +5,6 @@ import type { Course } from '../../types';
 
 export const planned: Course[] = [
   {
-    id: 'abstracte-algebra',
-    track: 'wiskunde',
-    title: 'Groepen en symmetrie',
-    tagline: 'De wiskunde van symmetrie — van de Rubiks kubus tot elementaire deeltjes.',
-    description: 'Een groep is een verzameling bewegingen die je kunt combineren en terugdraaien. Dat eenvoudige idee verbindt kristallen, cryptografie, puzzels en natuurkunde, en het verklaart waarom er geen formule bestaat voor vergelijkingen van de vijfde graad.',
-    level: 'expert',
-    art: 'group',
-    prereq: ['getaltheorie', 'lineaire-algebra'],
-    lessons: [],
-    planned: [
-      { title: 'Symmetrieën van een vierkant', summary: 'De dihedrale groep en de groepsaxioma’s.' },
-      { title: 'Permutaties', summary: 'Cykels, pariteit en de 15-puzzel.' },
-      { title: 'Ondergroepen en Lagrange', summary: 'Waarom de orde van een ondergroep de groepsorde deelt.' },
-      { title: 'Homomorfismen', summary: 'Structuurbehoudende afbeeldingen.' },
-      { title: 'Ringen en lichamen', summary: 'Rekenen modulo $p$ en eindige lichamen.' },
-      { title: 'Galoistheorie in vogelvlucht', summary: 'Waarom de vijfdegraadsvergelijking geen formule heeft.' },
-    ],
-  },
-  {
     id: 'reele-analyse',
     track: 'wiskunde',
     title: 'Reële analyse',
