@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -161,4 +161,12 @@ export const WIDGETS: Record<string, [Group, string]> = {
   homomorfisme: ['groep', 'Homomorphism'],
   maaltabel: ['groep', 'ModTable'],
   wortelrondje: ['groep', 'RootLoops'],
+  insluiten: ['reeel', 'Enclose'],
+  bovengrens: ['reeel', 'Supremum'],
+  epsilonrij: ['reeel', 'EpsilonBand'],
+  epsilondelta: ['reeel', 'EpsilonDelta'],
+  halveren: ['reeel', 'Bisect'],
+  uniform: ['reeel', 'UniformBand'],
+  popcorn: ['reeel', 'Popcorn'],
+  monster: ['reeel', 'Monster'],
 };
