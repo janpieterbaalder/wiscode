@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim' | 'beeld' | 'net' | 'struct' | 'func' | 'taal' | 'pnp' | 'taalmodel';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim' | 'beeld' | 'net' | 'struct' | 'func' | 'taal' | 'pnp' | 'taalmodel' | 'quantum';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -240,4 +240,13 @@ export const WIDGETS: Record<string, [Group, string]> = {
   gewichten: ['taalmodel', 'ParamCount'],
   temperatuur: ['taalmodel', 'Temperature'],
   plakker: ['taalmodel', 'FluentNonsense'],
+  qubitpijl: ['quantum', 'QubitArrow'],
+  filters: ['quantum', 'PolarFilters'],
+  poortpijl: ['quantum', 'GateArrow'],
+  tweewegen: ['quantum', 'TwoPaths'],
+  tweequbits: ['quantum', 'TwoQubits'],
+  kansspel: ['quantum', 'CoopGame'],
+  zwartedoos: ['quantum', 'DeutschBox'],
+  naald: ['quantum', 'GroverBars'],
+  restritme: ['quantum', 'RemainderRhythm'],
 };
