@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim' | 'beeld' | 'net';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv' | 'groep' | 'reeel' | 'soft' | 'sim' | 'beeld' | 'net' | 'struct';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -202,4 +202,13 @@ export const WIDGETS: Record<string, [Group, string]> = {
   paginaladen: ['net', 'PageLoad'],
   certificaat: ['net', 'Certificate'],
   meekijken: ['net', 'Eavesdrop'],
+  geheugen: ['struct', 'MemoryGrid'],
+  groeien: ['struct', 'GrowCost'],
+  stapelrij: ['struct', 'StackQueue'],
+  haakjes: ['struct', 'BracketCheck'],
+  ring: ['struct', 'RingBuffer'],
+  doorschuiven: ['struct', 'Probing'],
+  zoekboom: ['struct', 'SearchTree'],
+  heap: ['struct', 'HeapTree'],
+  groepen: ['struct', 'UnionFind'],
 };
