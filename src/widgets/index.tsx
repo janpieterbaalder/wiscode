@@ -31,6 +31,7 @@ const groups: Record<Group, Loader> = {
   reeel: () => import('./reeel'),
   soft: () => import('./soft'),
   sim: () => import('./sim'),
+  beeld: () => import('./beeld'),
 };
 
 

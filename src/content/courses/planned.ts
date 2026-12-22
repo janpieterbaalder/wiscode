@@ -80,25 +80,6 @@ export const planned: Course[] = [
   // ---------- nieuw: wiskunde ----------
   // ---------- nieuw: code ----------
   {
-    id: 'graphics',
-    track: 'code',
-    title: 'Computergraphics: van pixel tot 3D',
-    tagline: 'Hoe een computer met alleen getallen een driedimensionale wereld op je scherm tovert.',
-    description: 'Elke game, film en kaartapp rekent met vectoren en matrices. Je begint bij één pixel en een kleur, tekent lijnen en vormen, draait en schaalt ze met matrices, brengt 3D terug naar een plat scherm met perspectief, en schrijft tot slot een kleine raytracer die licht en schaduw uitrekent.',
-    level: 'midden',
-    art: 'cube',
-    prereq: ['lineaire-algebra', 'python'],
-    lessons: [],
-    planned: [
-      { title: 'Pixels en kleuren', summary: 'Een scherm als rooster van getallen; rood, groen en blauw mengen.' },
-      { title: 'Lijnen tekenen', summary: 'Welke pixels horen bij een schuine lijn? Het algoritme van Bresenham.' },
-      { title: 'Verplaatsen, draaien, schalen', summary: 'Transformaties als matrices, en waarom de volgorde telt.' },
-      { title: 'Perspectief', summary: 'Verder weg is kleiner: 3D afbeelden op een plat vlak.' },
-      { title: 'Licht en schaduw', summary: 'Het inproduct bepaalt hoe fel een vlak oplicht.' },
-      { title: 'Een raytracer', summary: 'Een straal door elke pixel sturen en kijken wat hij raakt.' },
-    ],
-  },
-  {
     id: 'netwerken',
     track: 'code',
     title: 'Hoe het internet werkt',
