@@ -1,5 +1,5 @@
 // Welke visualisatie zit in welke module. Gedeeld door de app en de inhoudstests.
-export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt';
+export type Group = 'basis' | 'discreet' | 'calculus' | 'linalg' | 'complex' | 'numbers' | 'prob' | 'algo' | 'computer' | 'ml' | 'meetkunde' | 'geld' | 'cijfers' | 'muziek' | 'data' | 'oneindig' | 'spel' | 'topo' | 'info' | 'meer' | 'opt' | 'dv';
 
 export const WIDGETS: Record<string, [Group, string]> = {
   numberline: ['basis', 'NumberLine'],
@@ -145,4 +145,12 @@ export const WIDGETS: Record<string, [Group, string]> = {
   geheel: ['opt', 'IntegerGrid'],
   rugzak: ['opt', 'Knapsack'],
   rondreis: ['opt', 'RoundTrip'],
+  richtingsveld: ['dv', 'SlopeField'],
+  groeiverval: ['dv', 'GrowthDecay'],
+  eulerstap: ['dv', 'EulerSteps'],
+  veer: ['dv', 'Spring'],
+  jagers: ['dv', 'PredatorPrey'],
+  stelsel: ['dv', 'PhasePortrait'],
+  logistisch: ['dv', 'LogisticMap'],
+  lorenz: ['dv', 'Lorenz'],
 };

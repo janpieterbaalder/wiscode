@@ -5,25 +5,6 @@ import type { Course } from '../../types';
 
 export const planned: Course[] = [
   {
-    id: 'dv',
-    track: 'wiskunde',
-    title: 'Differentiaalvergelijkingen',
-    tagline: 'De wetten van de natuur, geschreven als verandering.',
-    description: 'Van vallende appels tot epidemieën en klimaatmodellen: bijna elke natuurwet is een differentiaalvergelijking. Je leert ze oplossen, maar vooral begrijpen met richtingsvelden en simulaties — en waarom het weer onvoorspelbaar is.',
-    level: 'gevorderd',
-    art: 'ode',
-    prereq: ['analyse', 'lineaire-algebra'],
-    lessons: [],
-    planned: [
-      { title: 'Richtingsvelden', summary: 'Een differentiaalvergelijking als stroming.' },
-      { title: 'Exponentiële groei en verval', summary: '$y\' = ky$ en zijn oplossingen.' },
-      { title: 'De methode van Euler', summary: 'Numeriek oplossen in een paar regels code.' },
-      { title: 'De harmonische oscillator', summary: 'Veren, slingers en complexe exponenten.' },
-      { title: 'Stelsels en eigenwaarden', summary: 'Roofdier en prooi, en de stabiliteit van evenwichten.' },
-      { title: 'Chaos', summary: 'De Lorenz-attractor en het vlindereffect.' },
-    ],
-  },
-  {
     id: 'abstracte-algebra',
     track: 'wiskunde',
     title: 'Groepen en symmetrie',
