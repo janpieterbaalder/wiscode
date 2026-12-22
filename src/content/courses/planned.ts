@@ -4,24 +4,6 @@ import type { Course } from '../../types';
 // "In ontwikkeling", met hun geplande lessen op de cursuspagina.
 
 export const planned: Course[] = [
-  {
-    id: 'complexiteit',
-    track: 'code',
-    title: 'Berekenbaarheid en P vs NP',
-    tagline: 'Wat kan een computer in principe — en wat in redelijke tijd?',
-    description: 'Sommige problemen kan geen enkel programma oplossen, hoe lang je ook wacht. Andere zijn oplosbaar maar lijken hopeloos traag. Je ontmoet Turingmachines, het stopprobleem, NP-volledigheid en de beroemdste open vraag van de informatica.',
-    level: 'expert',
-    art: 'pnp',
-    prereq: ['algoritmen', 'discreet'],
-    lessons: [],
-    planned: [
-      { title: 'Turingmachines', summary: 'Het eenvoudigste model van een computer.' },
-      { title: 'Het stopprobleem', summary: 'Een bewijs dat sommige vragen onbeslisbaar zijn.' },
-      { title: 'De klassen P en NP', summary: 'Snel oplossen tegenover snel controleren.' },
-      { title: 'NP-volledigheid', summary: 'SAT, reducties en de stelling van Cook–Levin.' },
-      { title: 'Leven met moeilijke problemen', summary: 'Benaderingen, heuristieken en SAT-solvers.' },
-    ],
-  },
   // ---------- nieuw: wiskunde ----------
   // ---------- nieuw: code ----------
   {
