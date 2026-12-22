@@ -5,25 +5,6 @@ import type { Course } from '../../types';
 
 export const planned: Course[] = [
   {
-    id: 'datastructuren',
-    track: 'code',
-    title: 'Datastructuren',
-    tagline: 'De juiste structuur maakt een traag programma razendsnel.',
-    description: 'Lijsten, stapels, wachtrijen, hashtabellen, bomen en heaps: je bouwt ze allemaal zelf, meet hun snelheid, en leert wanneer je welke kiest.',
-    level: 'midden',
-    art: 'tree',
-    prereq: ['python', 'algoritmen'],
-    lessons: [],
-    planned: [
-      { title: 'Arrays en gekoppelde lijsten', summary: 'Geheugen, indexeren en invoegen.' },
-      { title: 'Stapels en wachtrijen', summary: 'Haakjes controleren en BFS.' },
-      { title: 'Hashtabellen', summary: 'Hoe een dictionary in constante tijd zoekt.' },
-      { title: 'Binaire zoekbomen', summary: 'Gesorteerd bewaren en snel zoeken.' },
-      { title: 'Heaps en prioriteitswachtrijen', summary: 'Altijd snel bij het kleinste element.' },
-      { title: 'Union-find', summary: 'Groepen samenvoegen in bijna constante tijd.' },
-    ],
-  },
-  {
     id: 'functioneel',
     track: 'code',
     title: 'Functioneel programmeren',

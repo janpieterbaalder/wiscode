@@ -4,7 +4,7 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 
 ## Wat er in zit
 
-**32 cursussen met 218 lessen en 1585 oefeningen** (en 6 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
+**33 cursussen met 224 lessen en 1631 oefeningen** (en 5 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
 
 | Wiskunde | Code |
 |---|---|
@@ -17,7 +17,7 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 | Fundamenten — priemgetallen, breuken, machten, functies | Simuleren met toeval — Monte Carlo, wandelingen, epidemie, Game of Life |
 | Logica, bewijs en grafen — waarheidstabellen, inductie, Euler, kleuringen | Computergraphics — pixels, lijnen, matrices, perspectief, een raytracer |
 | Oneindigheid — Hilbert, aftelbaar, het diagonaalbewijs, Gödel | Hoe het internet werkt — pakketjes, adressen, routes, TCP, DNS, HTTP, TLS |
-| Analyse — limieten, afgeleiden, integralen, integratietechnieken | |
+| Analyse — limieten, afgeleiden, integralen, integratietechnieken | Datastructuren — ketens, stapels, hashtabellen, zoekbomen, heaps, union-find |
 | Lineaire algebra als meetkunde — van vectoren tot SVD | |
 | Getaltheorie en cryptografie — RSA, Diffie–Hellman, elliptische krommen | |
 | Kansrekening en statistiek — Bayes, CLT, Markovketens, toetsen | |
@@ -32,7 +32,7 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 | Complexe getallen — Euler, Mandelbrot, Julia, fasoren | |
 | Oneindige reeksen en Fourier — Taylor, FFT, warmtevergelijking | |
 
-Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (200 widgets, sommige met geluid), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (212) die in de browser draaien en automatisch getest worden.
+Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (209 widgets, sommige met geluid), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (227) die in de browser draaien en automatisch getest worden.
 
 Verder: herhaling met gespreide herhaling (Leitner), een Lab met code-speeltuin en functieplotter, zoeken, voortgang, reeksen en XP, licht/donker thema. Alles werkt zonder account; voortgang staat in `localStorage`.
 

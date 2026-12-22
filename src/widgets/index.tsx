@@ -33,6 +33,7 @@ const groups: Record<Group, Loader> = {
   sim: () => import('./sim'),
   beeld: () => import('./beeld'),
   net: () => import('./net'),
+  struct: () => import('./struct'),
 };
 
 
