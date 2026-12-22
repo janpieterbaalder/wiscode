@@ -25,6 +25,7 @@ const groups: Record<Group, Loader> = {
   topo: () => import('./topo'),
   info: () => import('./info'),
   meer: () => import('./meer'),
+  opt: () => import('./opt'),
 };
 
 
