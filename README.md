@@ -4,7 +4,7 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 
 ## Wat er in zit
 
-**27 cursussen met 188 lessen en 1360 oefeningen** (en 11 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
+**28 cursussen met 193 lessen en 1403 oefeningen** (en 10 cursussen in ontwikkeling). Wie geen voorkennis heeft, begint bij *Rekenen vanaf nul*.
 
 | Wiskunde | Code |
 |---|---|
@@ -28,10 +28,11 @@ Interactieve lessen wiskunde en programmeren, in het Nederlands. Je leert door t
 | Optimalisatie — lineair programmeren, simplex, schaduwprijzen, gehele keuzes, uitgloeien | |
 | Differentiaalvergelijkingen — richtingsvelden, groei, Euler, trillingen, stelsels, chaos | |
 | Groepen en symmetrie — vierkant, permutaties, Lagrange, homomorfismen, lichamen, Galois | |
+| Reële analyse — supremum, epsilon, continuïteit, uniforme convergentie, monsterfuncties | |
 | Complexe getallen — Euler, Mandelbrot, Julia, fasoren | |
 | Oneindige reeksen en Fourier — Taylor, FFT, warmtevergelijking | |
 
-Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (159 widgets, sommige met geluid), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (163) die in de browser draaien en automatisch getest worden.
+Elke les combineert uitleg (Markdown + KaTeX), interactieve figuren (167 widgets, sommige met geluid), vragen (meerkeuze, getal, algebraïsche expressie, volgorde) en code-oefeningen (168) die in de browser draaien en automatisch getest worden.
 
 Verder: herhaling met gespreide herhaling (Leitner), een Lab met code-speeltuin en functieplotter, zoeken, voortgang, reeksen en XP, licht/donker thema. Alles werkt zonder account; voortgang staat in `localStorage`.
 

@@ -5,24 +5,6 @@ import type { Course } from '../../types';
 
 export const planned: Course[] = [
   {
-    id: 'reele-analyse',
-    track: 'wiskunde',
-    title: 'Reële analyse',
-    tagline: 'Epsilon en delta: calculus, maar dan waterdicht.',
-    description: 'Wat is een limiet nu precies? Waarom bestaat $\\sqrt2$ wel in de reële getallen maar niet in de rationale? Reële analyse zet de calculus op een fundament van precieze definities en bewijzen, en laat zien hoe vreemd functies kunnen zijn.',
-    level: 'expert',
-    art: 'epsilon',
-    prereq: ['analyse', 'discreet'],
-    lessons: [],
-    planned: [
-      { title: 'De volledigheid van ℝ', summary: 'Supremum, infimum en waarom ℚ gaten heeft.' },
-      { title: 'Rijen en de ε-definitie', summary: 'Convergentie precies gemaakt.' },
-      { title: 'Continuïteit', summary: 'De tussenwaardestelling bewezen.' },
-      { title: 'Uniforme convergentie', summary: 'Wanneer je limieten en integralen mag verwisselen.' },
-      { title: 'Monsterfuncties', summary: 'Overal continu, nergens differentieerbaar: de functie van Weierstrass.' },
-    ],
-  },
-  {
     id: 'datastructuren',
     track: 'code',
     title: 'Datastructuren',
