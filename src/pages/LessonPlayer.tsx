@@ -9,6 +9,7 @@ import { IconClose, IconCheckCircle, IconAlert, IconBack, IconArrow } from '../c
 import { canCheck, grade, shuffledOrder, type Response } from '../lib/grade';
 import { addXp, setState, getState, useStore, streak } from '../lib/store';
 import { enrollLesson, isQuestion } from '../lib/srs';
+import { useEnter } from '../lib/useEnter';
 
 type Status = 'idle' | 'ok' | 'bad';
 
@@ -112,18 +113,7 @@ function Player({ lessonId, lesson }: { lessonId: string; lesson: Lesson }) {
   };
 
   // Enter = controleer / verder
-  const primary = useRef<() => void>(() => {});
-  useEffect(() => {
-    const on = (e: KeyboardEvent) => {
-      if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
-      const t = e.target as HTMLElement;
-      if (t.closest('.cm-editor') || t.tagName === 'TEXTAREA' || t.tagName === 'BUTTON') return;
-      e.preventDefault();
-      primary.current();
-    };
-    addEventListener('keydown', on);
-    return () => removeEventListener('keydown', on);
-  }, []);
+  const primary = useEnter();
 
   if (finished) return <Done lessonId={lessonId} states={states} steps={steps} secs={Math.round((Date.now() - t0.current) / 1000)} />;
 
@@ -184,7 +174,7 @@ function Player({ lessonId, lesson }: { lessonId: string; lesson: Lesson }) {
         {step.body && <Md src={step.body} />}
         {step.widget && <Widget key={`${lesson.id}-${idx}`} spec={step.widget} />}
         {step.kind === 'choice' && <ChoiceView step={step} value={st.r as number[]} onChange={(v) => patch(idx, { r: v })} checked={st.status !== 'idle'} />}
-        {step.kind === 'input' && <InputView step={step} value={st.r as string} onChange={(v) => patch(idx, { r: v })} checked={st.status !== 'idle'} correct={st.status === 'ok'} onSubmit={check} />}
+        {step.kind === 'input' && <InputView key={idx} step={step} value={st.r as string} onChange={(v) => patch(idx, { r: v })} checked={st.status !== 'idle'} correct={st.status === 'ok'} onSubmit={check} />}
         {step.kind === 'order' && <OrderView step={step} value={st.r as number[]} onChange={(v) => patch(idx, { r: v })} checked={st.status !== 'idle'} />}
         {step.kind === 'code' && <CodeStepView key={idx} step={step} st={st} onPatch={(p) => patch(idx, p)} />}
       </div>

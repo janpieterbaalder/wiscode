@@ -1,12 +1,12 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useRoute, href, type Route } from '../lib/router';
 import { useStore } from '../lib/store';
-import { countDue } from '../lib/srs';
+import { countDue, type Card } from '../lib/srs';
 import { IconLearn, IconReview, IconLab, IconUser, Logo } from './Icons';
 import { Home } from '../pages/Home';
 import { CoursePage } from '../pages/CoursePage';
 import { LessonPlayer } from '../pages/LessonPlayer';
-import { Review } from '../pages/Review';
+import { Review, Session } from '../pages/Review';
 import { Lab } from '../pages/Lab';
 import { Profile } from '../pages/Profile';
 import { Search } from '../pages/Search';
@@ -50,25 +50,36 @@ function Nav({ route }: { route: Route }) {
   );
 }
 
+function Shell({ route, children }: { route: Route; children: ReactNode }) {
+  return (
+    <div className="app">
+      <Nav route={route} />
+      <main className="main" id="main">{children}</main>
+    </div>
+  );
+}
+
+/** Een herhaalsessie vult het hele scherm, net als een les: de menubalk zou anders over de knop Controleer liggen. */
+function ReviewRoute({ route }: { route: Route }) {
+  const [session, setSession] = useState<Card[] | null>(null);
+  if (session) return <Session cards={session} onEnd={() => setSession(null)} />;
+  return <Shell route={route}><Review onStart={setSession} /></Shell>;
+}
+
 export function App() {
   const route = useRoute();
   useTheme();
 
   if (route.name === 'lesson') return <LessonPlayer key={route.id} id={route.id} />;
+  if (route.name === 'review') return <ReviewRoute route={route} />;
 
   let page: ReactNode;
   switch (route.name) {
     case 'course': page = <CoursePage id={route.id} />; break;
-    case 'review': page = <Review />; break;
     case 'lab': page = <Lab />; break;
     case 'profile': page = <Profile />; break;
     case 'search': page = <Search />; break;
     default: page = <Home />;
   }
-  return (
-    <div className="app">
-      <Nav route={route} />
-      <main className="main" id="main">{page}</main>
-    </div>
-  );
+  return <Shell route={route}>{page}</Shell>;
 }

@@ -274,9 +274,10 @@ p { margin: 0 0 0.9em; }
 .progress i { flex: 1; background: var(--paper-3); border-radius: 4px; transition: background .25s; }
 .progress i.on { background: var(--ink); }
 .progress i.cur { background: var(--red); }
-.player-body { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 14px 18px 150px; }
+.player-body { flex: 1; width: 100%; max-width: 720px; margin: 0 auto; padding: 14px 18px 36px; }
+/* sticky, niet fixed: zo neemt de balk ruimte in en dekt lange uitleg nooit het laatste antwoord af */
 .player-foot {
-  position: fixed; inset: auto 0 0 0; z-index: 35;
+  position: sticky; bottom: 0; z-index: 35;
   padding: 12px max(18px, env(safe-area-inset-right, 0px)) calc(var(--safe-b) + 14px) max(18px, env(safe-area-inset-left, 0px));
   background: var(--paper); border-top: 1px solid var(--line);
 }
